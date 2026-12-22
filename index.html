@@ -61,9 +61,7 @@ letter-spacing:3px;
 }
 
 nav{display:flex;gap:23px;flex-wrap:wrap}
-
 nav a{font-size:14px;font-weight:700}
-
 nav a:hover{color:var(--burgundy)}
 
 .hero{
@@ -308,32 +306,200 @@ line-height:2.2;
 footer span{color:#e4c18a}
 
 /* سلة المشتريات */
+
 .cart-toggle{
-background:var(--burgundy);color:#fff;border:0;border-radius:8px;padding:10px 16px;
-font-family:inherit;font-weight:800;cursor:pointer;font-size:14px;
+background:var(--burgundy);
+color:#fff;
+border:0;
+border-radius:8px;
+padding:10px 16px;
+font-family:inherit;
+font-weight:800;
+cursor:pointer;
+font-size:14px;
 }
-.cart-toggle span{background:#fff;color:var(--burgundy);border-radius:50%;padding:1px 7px;margin-right:5px}
-.add-cart-btn{display:block;width:100%;text-align:center;background:var(--burgundy);color:#fff;
-padding:10px;border:0;border-radius:7px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+
+.cart-toggle span{
+background:#fff;
+color:var(--burgundy);
+border-radius:50%;
+padding:1px 7px;
+margin-right:5px;
+}
+
+.add-cart-btn{
+display:block;
+width:100%;
+text-align:center;
+background:var(--burgundy);
+color:#fff;
+padding:10px;
+border:0;
+border-radius:7px;
+font-family:inherit;
+font-size:13px;
+font-weight:800;
+cursor:pointer;
+}
+
 .add-cart-btn:hover,.cart-toggle:hover{background:var(--dark)}
-.cart-overlay{position:fixed;inset:0;background:#1c1016a8;z-index:1000;display:none;align-items:center;justify-content:center;padding:15px}
-.cart-panel{background:var(--white);width:min(100%,620px);max-height:90vh;overflow:auto;border-radius:15px;padding:22px;box-shadow:0 15px 50px #0003}
-.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.cart-head h2{color:var(--burgundy);font-size:23px}
-.cart-close{border:0;background:#f1e9df;color:var(--burgundy);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
-.cart-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid #eadfd4}
-.cart-item h3{font-size:14px;color:var(--burgundy);margin-bottom:5px}
+
+.cart-toast{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:#1f7a4d;
+color:#fff;
+padding:12px 22px;
+border-radius:10px;
+font-weight:800;
+z-index:2000;
+box-shadow:0 8px 25px #0002;
+display:none;
+text-align:center;
+width:max-content;
+max-width:90%;
+}
+
+.cart-overlay{
+position:fixed;
+inset:0;
+background:#1c1016a8;
+z-index:1000;
+display:none;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
+.cart-panel{
+background:var(--white);
+width:min(100%,620px);
+max-height:90vh;
+overflow:auto;
+border-radius:15px;
+padding:22px;
+box-shadow:0 15px 50px #0003;
+}
+
+.cart-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-bottom:18px;
+}
+
+.cart-head h2{
+color:var(--burgundy);
+font-size:23px;
+}
+
+.cart-close{
+border:0;
+background:#f1e9df;
+color:var(--burgundy);
+width:36px;
+height:36px;
+border-radius:50%;
+font-size:22px;
+cursor:pointer;
+}
+
+.cart-item{
+display:grid;
+grid-template-columns:1fr auto;
+gap:12px;
+padding:13px 0;
+border-bottom:1px solid #eadfd4;
+}
+
+.cart-item h3{
+font-size:14px;
+color:var(--burgundy);
+margin-bottom:5px;
+}
+
 .cart-item small{color:#806e70}
-.cart-actions{display:flex;align-items:center;gap:8px;margin-top:8px}
-.qty-btn,.remove-btn{border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit;font-weight:800}
-.qty-btn{background:#f0e3d8;color:var(--burgundy)}
-.remove-btn{background:#fff0ed;color:#b42318}
-.cart-total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;color:var(--burgundy);padding:18px 0}
-.cart-empty{text-align:center;color:#806e70;padding:25px 5px}
-.checkout-fields{display:grid;gap:10px;margin:10px 0 15px}
-.checkout-fields input,.checkout-fields textarea{width:100%;padding:11px;border:1px solid #ddcfc4;border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
-.checkout-btn{display:block;text-align:center;background:#168447;color:#fff;padding:13px;border-radius:8px;font-family:inherit;font-weight:800}
-.checkout-note{font-size:11px;color:#806e70;line-height:1.8;margin-top:9px}
+
+.cart-actions{
+display:flex;
+align-items:center;
+gap:8px;
+margin-top:8px;
+}
+
+.qty-btn,.remove-btn{
+border:0;
+border-radius:6px;
+padding:5px 10px;
+cursor:pointer;
+font-family:inherit;
+font-weight:800;
+}
+
+.qty-btn{
+background:#f0e3d8;
+color:var(--burgundy);
+}
+
+.remove-btn{
+background:#fff0ed;
+color:#b42318;
+}
+
+.cart-total{
+display:flex;
+justify-content:space-between;
+font-size:19px;
+font-weight:800;
+color:var(--burgundy);
+padding:18px 0;
+}
+
+.cart-empty{
+text-align:center;
+color:#806e70;
+padding:25px 5px;
+}
+
+.checkout-fields{
+display:grid;
+gap:10px;
+margin:10px 0 15px;
+}
+
+.checkout-fields input,.checkout-fields textarea{
+width:100%;
+padding:11px;
+border:1px solid #ddcfc4;
+border-radius:8px;
+font-family:inherit;
+font-size:14px;
+background:#fff;
+}
+
+.checkout-btn{
+display:block;
+text-align:center;
+background:#168447;
+color:#fff;
+padding:13px;
+border-radius:8px;
+font-family:inherit;
+font-weight:800;
+border:0;
+width:100%;
+cursor:pointer;
+}
+
+.checkout-note{
+font-size:11px;
+color:#806e70;
+line-height:1.8;
+margin-top:9px;
+}
 
 @media(max-width:900px){
 .books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -371,11 +537,8 @@ gap:12px;
 }
 
 .book-cover{height:190px}
-
 .book-info{padding:11px}
-
 .book-info h3{font-size:14px}
-
 .description{font-size:11px}
 
 }
@@ -398,7 +561,10 @@ gap:12px;
 <a href="#library">المكتبة</a>
 <a href="#about">عن المتجر</a>
 </nav>
-<button class="cart-toggle" onclick="openCart()">🛒 السلة <span id="cartCount">0</span></button>
+
+<button class="cart-toggle" onclick="openCart()">
+🛒 السلة <span id="cartCount">0</span>
+</button>
 </header>
 
 <section class="hero" id="home">
@@ -415,14 +581,14 @@ gap:12px;
 
 <div class="categories">
 
-<button class="category" onclick="filterCategory('فانتازيا',this)"> فانتازيا</button>
-<button class="category" onclick="filterCategory('رعب',this)"> رعب</button>
-<button class="category" onclick="filterCategory('دارك رومانس',this)"> دارك رومانس</button>
-<button class="category" onclick="filterCategory('رومانس',this)"> رومانس</button>
-<button class="category" onclick="filterCategory('كتب دينية',this)"> كتب دينية</button>
+<button class="category" onclick="filterCategory('فانتازيا',this)">فانتازيا</button>
+<button class="category" onclick="filterCategory('رعب',this)">رعب</button>
+<button class="category" onclick="filterCategory('دارك رومانس',this)">دارك رومانس</button>
+<button class="category" onclick="filterCategory('رومانس',this)">رومانس</button>
+<button class="category" onclick="filterCategory('كتب دينية',this)">كتب دينية</button>
 <button class="category" onclick="filterCategory('English Books',this)">English Books</button>
-<button class="category" onclick="filterCategory('تطوير الذات',this)"> تطوير الذات</button>
-<button class="category" onclick="filterCategory('جريمة وتحقيق',this)">⌕س جريمة وتحقيق</button>
+<button class="category" onclick="filterCategory('تطوير الذات',this)">تطوير الذات</button>
+<button class="category" onclick="filterCategory('جريمة وتحقيق',this)">جريمة وتحقيق</button>
 <button class="category" onclick="filterCategory('كتب مترجمة',this)">كتب مترجمة</button>
 
 </div>
@@ -434,7 +600,6 @@ gap:12px;
 <section class="library" id="library">
 
 <h2 class="section-title" id="libraryTitle">مكتبة NOVELLA</h2>
-
 <p class="section-subtitle">اختار كتابك القادم واستعد لرحلة مختلفة</p>
 
 <input
@@ -449,24 +614,42 @@ oninput="searchBooks()"
 
 <p class="empty-message" id="emptyMessage">مفيش كتب مطابقة للبحث.</p>
 
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite">
+تمت الإضافة إلى السلة بنجاح ✓
+</div>
+
 </section>
 
 <div class="cart-overlay" id="cartOverlay" onclick="closeCartOnBackdrop(event)">
-  <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-    <div class="cart-head">
-      <h2 id="cartTitle">🛒 سلة مشترياتك</h2>
-      <button class="cart-close" onclick="closeCart()" aria-label="إغلاق">×</button>
-    </div>
-    <div id="cartItems"></div>
-    <div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div>
-    <div class="checkout-fields">
-      <input id="customerName" type="text" placeholder="اسمك بالكامل *">
-      <input id="customerPhone" type="tel" placeholder="رقم هاتفك (اختياري)">
-      <textarea id="customerAddress" rows="2" placeholder="عنوان التوصيل *"></textarea>
-    </div>
-    <a class="checkout-btn" href="#" onclick="checkoutOrder(event)">تأكيد الطلب عبر واتساب</a>
-    <p class="checkout-note">سيتم فتح واتساب برسالة تحتوي على الكتب والكميات والإجمالي. راجعي الطلب ثم اضغطي إرسال.</p>
-  </div>
+<div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+
+<div class="cart-head">
+<h2 id="cartTitle">🛒 سلة مشترياتك</h2>
+<button class="cart-close" onclick="closeCart()" aria-label="إغلاق">×</button>
+</div>
+
+<div id="cartItems"></div>
+
+<div class="cart-total">
+<span>الإجمالي</span>
+<span id="cartTotal">0 جنيه</span>
+</div>
+
+<div class="checkout-fields">
+<input id="customerName" type="text" placeholder="اسمك بالكامل *">
+<input id="customerPhone" type="tel" placeholder="رقم هاتفك (اختياري)">
+<textarea id="customerAddress" rows="2" placeholder="عنوان التوصيل *"></textarea>
+</div>
+
+<button class="checkout-btn" onclick="checkoutOrder(event)">
+تأكيد الطلب عبر واتساب
+</button>
+
+<p class="checkout-note">
+سيتم فتح واتساب برسالة تحتوي على الكتب والكميات والإجمالي. راجعي الطلب ثم اضغطي إرسال.
+</p>
+
+</div>
 </div>
 
 <section class="about" id="about">
@@ -492,7 +675,8 @@ NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 const whatsappNumber="201145049326";
 
 const books=[
-    // مريم الحيسي
+
+// مريم الحيسي
 
 {
 title:"إنني أتعفن رعبًا",
@@ -586,7 +770,7 @@ author:"أسامة المسلم",
 categories:["رعب"],
 price:65,
 series:"من الخماسية القديمة لأسامة المسلم",
-image:"https://bookfanar.com/cdn/shop/files/book-fanar_0c437f59-a90a-4e3f-8640-983ed04080f2.jpg?v=1695312260",
+image:"https://bookfanar.com/cdn/shop/files/book-fanar_0c437f59-a90e-4e3f-8640-983ed04080f2.jpg?v=1695312260",
 description:"يحصل تركي على تصريح لزيارة موقع تاريخي ظل مغلقًا أمام الزوار لسنوات طويلة، ويقرر خوض التجربة برفقة زوجته. تبدو الرحلة فرصة لاكتشاف مكان غامض، لكن بعض الأماكن تحمل أسرارًا لا ينبغي الاقتراب منها."
 },
 
@@ -851,6 +1035,7 @@ description:"في الجزء الختامي من الملحمة، تنطلق أ�
 }
 
 ];
+
 const booksGrid=document.getElementById("booksGrid");
 const searchInput=document.getElementById("searchInput");
 const libraryTitle=document.getElementById("libraryTitle");
@@ -868,8 +1053,6 @@ return;
 emptyMessage.style.display="none";
 
 list.forEach(book=>{
-
-const message="مرحبًا، أريد طلب كتاب: "+book.title+" - السعر: "+book.price+" جنيه";
 
 const card=document.createElement("article");
 card.className="book-card";
@@ -900,7 +1083,12 @@ ${book.warning?`<div class="warning">${book.warning}</div>`:""}
 
 <div class="price">${book.price} جنيه</div>
 
-<button class="add-cart-btn" onclick="addToCart('${book.title.replace(/'/g, "\\'")}')">أضف إلى السلة 🛒</button>
+<button
+class="add-cart-btn"
+data-title="${encodeURIComponent(book.title)}"
+onclick="addToCart(decodeURIComponent(this.dataset.title))">
+أضف إلى السلة 🛒
+</button>
 
 </div>
 </div>
@@ -979,199 +1167,210 @@ cart = {};
 }
 
 function saveCart(){
-  localStorage.setItem("novellaCart", JSON.stringify(cart));
-  updateCartCount();
+localStorage.setItem("novellaCart", JSON.stringify(cart));
+updateCartCount();
 }
 
 function updateCartCount(){
-  const count = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
-  document.getElementById("cartCount").textContent = count;
+const count = Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
+document.getElementById("cartCount").textContent = count;
 }
+
+let cartToastTimer;
 
 function addToCart(title){
 
-  const book = books.find(item => item.title === title);
+const book = books.find(item=>item.title===title);
 
-  if(!book) return;
+if(!book) return;
 
-  if(cart[title]){
-    cart[title].quantity += 1;
-  } else {
-    cart[title] = {
-      title:book.title,
-      price:book.price,
-      quantity:1
-    };
-  }
+if(cart[title]){
+cart[title].quantity += 1;
+}else{
+cart[title]={
+title:book.title,
+price:book.price,
+quantity:1
+};
+}
 
-  saveCart();
-  renderCart();
+saveCart();
+renderCart();
 
-  const button = document.querySelector(".cart-toggle");
+const toast=document.getElementById("cartToast");
+toast.style.display="block";
 
-  button.textContent = "تمت الإضافة ✓ ";
+clearTimeout(cartToastTimer);
 
-  setTimeout(() => {
-    button.innerHTML = '🛒 السلة <span id="cartCount">' +
-    Object.values(cart).reduce((sum,item)=>sum+item.quantity,0) +
-    '</span>';
-  }, 900);
+cartToastTimer=setTimeout(()=>{
+toast.style.display="none";
+},2200);
 
 }
 
-function changeQuantity(title, amount){
+function changeQuantity(title,amount){
 
-  if(!cart[title]) return;
+if(!cart[title]) return;
 
-  cart[title].quantity += amount;
+cart[title].quantity += amount;
 
-  if(cart[title].quantity <= 0){
-    delete cart[title];
-  }
+if(cart[title].quantity<=0){
+delete cart[title];
+}
 
-  saveCart();
-  renderCart();
+saveCart();
+renderCart();
 
 }
 
 function removeFromCart(title){
 
-  delete cart[title];
+delete cart[title];
 
-  saveCart();
-  renderCart();
+saveCart();
+renderCart();
 
 }
 
 function renderCart(){
 
-  const container = document.getElementById("cartItems");
-  const items = Object.values(cart);
+const container=document.getElementById("cartItems");
+const items=Object.values(cart);
 
-  if(items.length === 0){
+if(items.length===0){
 
-    container.innerHTML =
-    '<p class="cart-empty">السلة فارغة حاليًا، اختاري الكتب اللي بتحبيها أولًا ❤️</p>';
+container.innerHTML=
+'<p class="cart-empty">السلة فارغة حاليًا، اختاري الكتب اللي بتحبيها أولًا ❤️</p>';
 
-  } else {
+}else{
 
-    container.innerHTML = items.map(item => `
-      <div class="cart-item">
-        <div>
-          <h3>${item.title}</h3>
+container.innerHTML=items.map(item=>`
 
-          <small>
-            ${item.price} جنيه × ${item.quantity}
-            = ${item.price * item.quantity} جنيه
-          </small>
+<div class="cart-item">
 
-          <div class="cart-actions">
+<div>
 
-            <button class="qty-btn"
-            onclick="changeQuantity(${JSON.stringify(item.title)},1)">+</button>
+<h3>${item.title}</h3>
 
-            <strong>${item.quantity}</strong>
+<small>
+${item.price} جنيه × ${item.quantity}
+= ${item.price*item.quantity} جنيه
+</small>
 
-            <button class="qty-btn"
-            onclick="changeQuantity(${JSON.stringify(item.title)},-1)">−</button>
+<div class="cart-actions">
 
-            <button class="remove-btn"
-            onclick="removeFromCart(${JSON.stringify(item.title)})">حذف</button>
+<button
+type="button"
+class="qty-btn"
+data-title="${encodeURIComponent(item.title)}"
+onclick="changeQuantity(decodeURIComponent(this.dataset.title),1)">
++
+</button>
 
-          </div>
-        </div>
-      </div>
-    `).join("");
+<strong>${item.quantity}</strong>
 
-  }
+<button
+type="button"
+class="qty-btn"
+data-title="${encodeURIComponent(item.title)}"
+onclick="changeQuantity(decodeURIComponent(this.dataset.title),-1)">
+−
+</button>
 
-  const total = items.reduce(
-    (sum,item) => sum + item.price * item.quantity,
-    0
-  );
+<button
+type="button"
+class="remove-btn"
+data-title="${encodeURIComponent(item.title)}"
+onclick="removeFromCart(decodeURIComponent(this.dataset.title))">
+حذف
+</button>
 
-  document.getElementById("cartTotal").textContent =
-  total + " جنيه";
+</div>
+</div>
+</div>
+
+`).join("");
+
+}
+
+const total=items.reduce(
+(sum,item)=>sum+item.price*item.quantity,
+0
+);
+
+document.getElementById("cartTotal").textContent=total+" جنيه";
+
+updateCartCount();
 
 }
 
 function openCart(){
 
-  renderCart();
+renderCart();
 
-  document.getElementById("cartOverlay").style.display = "flex";
+document.getElementById("cartOverlay").style.display="flex";
 
 }
 
 function closeCart(){
 
-  document.getElementById("cartOverlay").style.display = "none";
+document.getElementById("cartOverlay").style.display="none";
 
 }
 
 function closeCartOnBackdrop(event){
 
-  if(event.target.id === "cartOverlay"){
-    closeCart();
-  }
+if(event.target.id==="cartOverlay"){
+closeCart();
+}
 
 }
 
 function checkoutOrder(event){
 
-  event.preventDefault();
+if(event) event.preventDefault();
 
-  const items = Object.values(cart);
+const items=Object.values(cart);
 
-  if(items.length === 0){
+if(items.length===0){
+alert("السلة فارغة! أضيفي كتابًا واحدًا على الأقل.");
+return;
+}
 
-    alert("السلة فارغة! أضيفي كتابًا واحدًا على الأقل.");
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
 
-    return;
+if(!name||!address){
+alert("من فضلك اكتبي اسمك وعنوان التوصيل.");
+return;
+}
 
-  }
+const total=items.reduce(
+(sum,item)=>sum+item.price*item.quantity,
+0
+);
 
-  const name = document.getElementById("customerName").value.trim();
+let message="مرحبًا NOVELLA، أريد تأكيد الطلب التالي:\n\n";
 
-  const phone = document.getElementById("customerPhone").value.trim();
+items.forEach((item,index)=>{
 
-  const address = document.getElementById("customerAddress").value.trim();
+message+=
+`${index+1}- ${item.title} — الكمية: ${item.quantity} — ${item.price*item.quantity} جنيه\n`;
 
-  if(!name || !address){
+});
 
-    alert("من فضلك اكتبي اسمك وعنوان التوصيل.");
+message+=
+`\nالإجمالي: ${total} جنيه\n\nالاسم: ${name}\nرقم الهاتف: ${phone||"سأرسله عند التواصل"}\nعنوان التوصيل: ${address}\n\nبرجاء تأكيد توافر الكتب وتكلفة التوصيل.`;
 
-    return;
-
-  }
-
-  const total = items.reduce(
-    (sum,item) => sum + item.price * item.quantity,
-    0
-  );
-
-  let message =
-  "مرحبًا NOVELLA، أريد تأكيد الطلب التالي:\n\n";
-
-  items.forEach((item,index) => {
-
-    message +=
-    `${index+1}- ${item.title} — الكمية: ${item.quantity} — ${item.price * item.quantity} جنيه\n`;
-
-  });
-
-  message +=
-  `\nالإجمالي: ${total} جنيه\n\nالاسم: ${name}\nرقم الهاتف: ${phone || "سأرسله عند التواصل"}\nعنوان التوصيل: ${address}\n\nبرجاء تأكيد توافر الكتب وتكلفة التوصيل.`;
-
-  window.open(
-    "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
+window.open(
+"https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
+"_blank"
+);
 
 }
 
 updateCartCount();
-
 renderBooks(books);
 
 </script>
