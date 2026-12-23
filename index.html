@@ -188,6 +188,7 @@ box-shadow:0 4px 15px #4c28300c;
 transition:.25s;
 display:flex;
 flex-direction:column;
+position:relative;
 }
 
 .book-card:hover{
@@ -279,6 +280,48 @@ text-align:center;
 color:#806e70;
 padding:30px;
 display:none;
+}
+
+/* المفضلة */
+
+.favorite-btn{
+position:absolute;
+top:12px;
+right:12px;
+width:38px;
+height:38px;
+border:0;
+border-radius:50%;
+background:#fffdf9;
+color:#681d35;
+font-size:23px;
+cursor:pointer;
+z-index:5;
+box-shadow:0 2px 8px #0002;
+}
+
+.favorite-btn.active{
+background:#681d35;
+color:white;
+}
+
+.favorites-toggle{
+background:#f0e3d8;
+color:#681d35;
+border:1px solid #e4d1c4;
+border-radius:8px;
+padding:10px 14px;
+font-family:inherit;
+font-weight:800;
+cursor:pointer;
+}
+
+.favorites-toggle span{
+background:#681d35;
+color:white;
+border-radius:50%;
+padding:1px 7px;
+margin-right:4px;
 }
 
 .about{
@@ -542,6 +585,149 @@ gap:12px;
 .description{font-size:11px}
 
 }
+/* ===== NOVELLA FAVORITES - PINTEREST SCRAPBOOK ===== */
+
+#booksGrid.favorites-mode{
+padding:18px;
+background:#f5eee4;
+border:1px solid #e8d9c8;
+border-radius:18px;
+}
+
+/* كروت الكتب */
+.favorites-mode .book-card{
+background:#fffaf1;
+border:1px solid #e5d6c5;
+border-radius:5px;
+padding:9px;
+box-shadow:2px 5px 12px #6b3d3518;
+transition:transform .3s,box-shadow .3s;
+}
+
+/* اختلاف بسيط في ميل الكروت */
+.favorites-mode .book-card:nth-child(odd){
+transform:rotate(-1deg);
+}
+
+.favorites-mode .book-card:nth-child(even){
+transform:rotate(1deg);
+}
+
+.favorites-mode .book-card:hover{
+transform:rotate(0deg) translateY(-6px);
+box-shadow:0 10px 22px #6b3d3528;
+}
+
+/* أغلفة الكتب */
+.favorites-mode .book-cover{
+background:#eee3d5;
+border:1px solid #e8d9c8;
+border-radius:3px;
+}
+
+/* معلومات الكتاب */
+.favorites-mode .book-info{
+padding:13px 8px 8px;
+}
+
+.favorites-mode .book-info h3{
+color:#681d35;
+}
+
+/* زر القلب */
+.favorites-mode .favorite-btn{
+background:#681d35;
+color:#fffaf1;
+box-shadow:0 3px 10px #681d3533;
+}
+
+/* تأثير عند الوقوف على القلب */
+.favorites-mode .favorite-btn:hover{
+transform:scale(1.12);
+background:#8b2948;
+}
+
+/* شكل رسالة عدم وجود كتب */
+#booksGrid.favorites-mode:empty{
+background:#f5eee4;
+}
+/* Pinterest Favorite Button */
+
+.favorites-mode .favorite-btn{
+width:44px;
+height:44px;
+top:14px;
+right:14px;
+border:2px solid #fffaf1;
+border-radius:50%;
+background:#fffaf1;
+color:#681d35;
+font-size:27px;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 3px 12px #4b243022;
+transition:all .3s ease;
+}
+
+.favorites-mode .favorite-btn.active{
+background:#681d35;
+color:#fffaf1;
+border-color:#681d35;
+}
+
+.favorites-mode .favorite-btn:hover{
+transform:scale(1.13) rotate(-8deg);
+}
+/* Top Favorites Button */
+
+.top-favorites-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:10px 17px;
+border:1px solid #e4cfc1;
+border-radius:30px;
+background:#fff8ef;
+color:#681d35;
+font-family:inherit;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+box-shadow:0 3px 10px #681d3510;
+transition:all .3s ease;
+}
+
+.top-favorites-btn:hover{
+background:#681d35;
+color:#fffaf1;
+transform:translateY(-3px);
+box-shadow:0 6px 14px #681d3525;
+}
+
+.top-fav-heart{
+font-size:20px;
+line-height:1;
+}
+
+#favoritesCount{
+min-width:21px;
+height:21px;
+padding:0 5px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+background:#681d35;
+color:#fffaf1;
+font-size:11px;
+}
+
+.top-favorites-btn:hover #favoritesCount{
+background:#fffaf1;
+color:#681d35;
+}
 </style>
 </head>
 
@@ -560,11 +746,19 @@ gap:12px;
 <a href="#categories">الأقسام</a>
 <a href="#library">المكتبة</a>
 <a href="#about">عن المتجر</a>
+
 </nav>
 
 <button class="cart-toggle" onclick="openCart()">
 🛒 السلة <span id="cartCount">0</span>
 </button>
+
+<button class="top-favorites-btn" onclick="showFavorites()">
+<span class="top-fav-heart">♡</span>
+<span>مفضلتي</span>
+<span id="favoritesCount">0</span>
+</button>
+
 </header>
 
 <section class="hero" id="home">
@@ -630,15 +824,68 @@ oninput="searchBooks()"
 
 <div id="cartItems"></div>
 
+<div class="cart-summary">
+
 <div class="cart-total">
-<span>الإجمالي</span>
-<span id="cartTotal">0 جنيه</span>
+<span>إجمالي الكتب</span>
+<span id="booksTotal">0 جنيه</span>
+</div>
+
+<div class="cart-total">
+<span>سعر التوصيل</span>
+<span id="cartShipping">لم يتم الاختيار</span>
+</div>
+
+<div class="cart-total final-total">
+<strong>الإجمالي الكلي</strong>
+<strong id="cartTotal">0 جنيه</strong>
+</div>
+
 </div>
 
 <div class="checkout-fields">
 <input id="customerName" type="text" placeholder="اسمك بالكامل *">
-<input id="customerPhone" type="tel" placeholder="رقم هاتفك (اختياري)">
+<input
+id="customerPhone"
+type="tel"
+placeholder="رقم الهاتف الأساسي *"
+required
+>
+
+<input
+id="customerPhone2"
+type="tel"
+placeholder="رقم هاتف آخر (اختياري)"
+>
 <textarea id="customerAddress" rows="2" placeholder="عنوان التوصيل *"></textarea>
+</div>
+
+<div class="shipping-choice">
+
+<h3>🚚 اختاري طريقة الشحن</h3>
+
+<label class="shipping-method">
+<input type="radio" name="shippingMethod" value="البريد المصري" onchange="showGovernorates()">
+📮 البريد المصري
+<small>استلام الطلب من أقرب مكتب بريد ليكي</small>
+</label>
+
+<label class="shipping-method">
+<input type="radio" name="shippingMethod" value="شركة الشحن" onchange="showGovernorates()">
+🏠 شركة الشحن
+<small>توصيل الطلب لحد باب البيت</small>
+</label>
+
+<div id="governorateSection" style="display:none;">
+
+<h3>📍 اختاري محافظتك</h3>
+
+<div id="governorateList"></div>
+
+</div>
+
+<div id="shippingPrice"></div>
+
 </div>
 
 <button class="checkout-btn" onclick="checkoutOrder(event)">
@@ -770,7 +1017,7 @@ author:"أسامة المسلم",
 categories:["رعب"],
 price:65,
 series:"من الخماسية القديمة لأسامة المسلم",
-image:"https://bookfanar.com/cdn/shop/files/book-fanar_0c437f59-a90e-4e3f-8640-983ed04080f2.jpg?v=1695312260",
+image: "https://www.shoroukbookstores.com/images/Books/original/9786038333624.jpg",
 description:"يحصل تركي على تصريح لزيارة موقع تاريخي ظل مغلقًا أمام الزوار لسنوات طويلة، ويقرر خوض التجربة برفقة زوجته. تبدو الرحلة فرصة لاكتشاف مكان غامض، لكن بعض الأماكن تحمل أسرارًا لا ينبغي الاقتراب منها."
 },
 
@@ -968,7 +1215,7 @@ author:"أسامة المسلم",
 categories:["فانتازيا"],
 price:115,
 series:"من ملحمة البحور السبعة",
-image:"https://binyanbooks.com/cdn/shop/products/510x510_5015af6d-1a92-4aa7-ac74-9268c981ae89.jpg?v=1661802375&width=530",
+image:"https://binyanbooks.com/cdn/shop/products/510x510_5015af6d-1a92-4aa7-ac74-9268c981ae89.jpg?v=1661802375",
 description:"تصل ملحمة البحور السبعة إلى فصلها الأخير، حيث تتقاطع الطموحات مع عواقب الاختيارات السابقة. فبين الرغبة في المزيد من المكاسب والخوف من خسارة كل شيء، تقترب رحلة لج من لحظات حاسمة."
 },
 
@@ -1036,12 +1283,87 @@ description:"في الجزء الختامي من الملحمة، تنطلق أ�
 
 ];
 
+// عناصر الصفحة
+
 const booksGrid=document.getElementById("booksGrid");
 const searchInput=document.getElementById("searchInput");
 const libraryTitle=document.getElementById("libraryTitle");
 const emptyMessage=document.getElementById("emptyMessage");
 
+// إدارة المفضلة
+
+let favorites=[];
+
+try{
+favorites=JSON.parse(localStorage.getItem("novellaFavorites")||"[]");
+}catch(error){
+favorites=[];
+}
+
+let currentBooks=[];
+let showingFavorites=false;
+
+function saveFavorites(){
+localStorage.setItem("novellaFavorites",JSON.stringify(favorites));
+updateFavoritesCount();
+}
+
+function isFavorite(title){
+return favorites.includes(title);
+}
+
+function updateFavoritesCount(){
+const count=document.getElementById("favoritesCount");
+if(count){
+count.textContent=favorites.length;
+}
+}
+
+function toggleFavorite(title){
+
+if(isFavorite(title)){
+favorites=favorites.filter(item=>item!==title);
+}else{
+favorites.push(title);
+}
+
+saveFavorites();
+
+if(showingFavorites){
+renderBooks(books.filter(book=>isFavorite(book.title)));
+}else{
+renderBooks(currentBooks);
+}
+
+}
+
+function showFavorites(){
+
+showingFavorites=true;
+
+searchInput.value="";
+
+document.querySelectorAll(".category").forEach(button=>{
+button.classList.remove("active");
+});
+
+booksGrid.classList.add("favorites-mode");
+
+libraryTitle.textContent="♡ ركن حكاياتي المفضلة";
+
+renderBooks(books.filter(book=>isFavorite(book.title)));
+
+document.getElementById("library").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+// عرض الكتب
+
 function renderBooks(list){
+
+currentBooks=list;
 
 booksGrid.innerHTML="";
 
@@ -1058,6 +1380,14 @@ const card=document.createElement("article");
 card.className="book-card";
 
 card.innerHTML=`
+
+<button
+class="favorite-btn ${isFavorite(book.title)?"active":""}"
+data-title="${encodeURIComponent(book.title)}"
+onclick="toggleFavorite(decodeURIComponent(this.dataset.title))"
+aria-label="إضافة إلى المفضلة">
+${isFavorite(book.title)?"♥":"♡"}
+</button>
 
 <img
 class="book-cover"
@@ -1100,7 +1430,11 @@ booksGrid.appendChild(card);
 
 }
 
-function showAllBooks(){
+function AllBooks(){
+
+    booksGrid.classList.remove("favorites-mode");
+
+showingFavorites=false;
 
 searchInput.value="";
 libraryTitle.textContent="مكتبة NOVELLA";
@@ -1116,6 +1450,10 @@ document.getElementById("library").scrollIntoView({behavior:"smooth"});
 }
 
 function filterCategory(category,button){
+
+    booksGrid.classList.remove("favorites-mode");
+
+showingFavorites=false;
 
 searchInput.value="";
 
@@ -1136,6 +1474,10 @@ document.getElementById("library").scrollIntoView({behavior:"smooth"});
 }
 
 function searchBooks(){
+
+    booksGrid.classList.remove("favorites-mode");
+
+showingFavorites=false;
 
 const query=searchInput.value.trim().toLowerCase();
 
@@ -1293,15 +1635,39 @@ onclick="removeFromCart(decodeURIComponent(this.dataset.title))">
 
 }
 
-const total=items.reduce(
+const booksTotal=items.reduce(
 (sum,item)=>sum+item.price*item.quantity,
 0
 );
 
+const method=document.querySelector(
+'input[name="shippingMethod"]:checked'
+);
+
+const governorate=document.querySelector(
+'input[name="customerGovernorate"]:checked'
+);
+
+let shippingCost=0;
+let shippingText="لم يتم الاختيار";
+
+if(method&&governorate){
+
+shippingCost=method.value==="البريد المصري"
+?65
+:shippingPrices[governorate.value];
+
+shippingText=shippingCost+" جنيه";
+
+}
+
+const total=booksTotal+shippingCost;
+
+document.getElementById("booksTotal").textContent=booksTotal+" جنيه";
+document.getElementById("cartShipping").textContent=shippingText;
 document.getElementById("cartTotal").textContent=total+" جنيه";
 
 updateCartCount();
-
 }
 
 function openCart(){
@@ -1326,6 +1692,170 @@ closeCart();
 
 }
 
+// أسعار الشحن حسب المحافظة
+
+const shippingPrices = {
+"أسوان":105,
+"أسيوط":105,
+"الإسكندرية":85,
+"الإسماعيلية":85,
+"الأقصر":105,
+"البحر الأحمر":135,
+"البحيرة":85,
+"الجيزة":70,
+"الدقهلية":85,
+"السويس":85,
+"الشرقية":85,
+"الغربية":85,
+"الفيوم":105,
+"القاهرة":70,
+"القليوبية":85,
+"المنوفية":85,
+"المنيا":105,
+"الوادي الجديد":135,
+"بني سويف":105,
+"بورسعيد":85,
+"جنوب سيناء":145,
+"دمياط":85,
+"سوهاج":105,
+"شمال سيناء":null,
+"قنا":105,
+"كفر الشيخ":85,
+"مطروح":145
+};
+
+const governorates = [
+"أسوان",
+"أسيوط",
+"الإسكندرية",
+"الإسماعيلية",
+"الأقصر",
+"البحر الأحمر",
+"البحيرة",
+"الجيزة",
+"الدقهلية",
+"السويس",
+"الشرقية",
+"الغربية",
+"الفيوم",
+"القاهرة",
+"القليوبية",
+"المنوفية",
+"المنيا",
+"الوادي الجديد",
+"بني سويف",
+"بورسعيد",
+"جنوب سيناء",
+"دمياط",
+"سوهاج",
+"شمال سيناء",
+"قنا",
+"كفر الشيخ",
+"مطروح"
+];
+
+function showGovernorates(){
+
+const method=document.querySelector(
+'input[name="shippingMethod"]:checked'
+);
+
+const section=document.getElementById("governorateSection");
+const list=document.getElementById("governorateList");
+const priceBox=document.getElementById("shippingPrice");
+
+if(!method) return;
+
+section.style.display="block";
+
+priceBox.textContent="";
+
+list.innerHTML=governorates.map(governorate=>{
+
+const price=method.value==="البريد المصري"
+?65
+:shippingPrices[governorate];
+
+if(price===null){
+
+return `
+<label class="governorate-option unavailable">
+<input type="radio" disabled>
+<span>${governorate}</span>
+<small>لا يوجد توصيل منزلي بهذه الشركة</small>
+</label>
+`;
+
+}
+
+return `
+<label class="governorate-option">
+<input
+type="radio"
+name="customerGovernorate"
+value="${governorate}"
+onchange="updateShippingPrice();renderCart()"
+>
+<span>${governorate}</span>
+<strong>${price} جنيه</strong>
+</label>
+`;
+
+}).join("");
+
+}
+
+function updateShippingPrice(){
+
+const method=document.querySelector(
+'input[name="shippingMethod"]:checked'
+);
+
+const governorate=document.querySelector(
+'input[name="customerGovernorate"]:checked'
+);
+
+const priceBox=document.getElementById("shippingPrice");
+
+if(!method||!governorate){
+priceBox.textContent="";
+renderCart();
+return;
+}
+
+const price=method.value==="البريد المصري"
+?65
+:shippingPrices[governorate.value];
+
+if(method.value==="البريد المصري"){
+
+priceBox.innerHTML=`
+<div class="shipping-price">
+<strong>سعر الشحن: 65 جنيه</strong>
+<p class="shipping-warning">
+⚠️ ملحوظة: إذا زاد وزن الشحنة عن 2 كيلو، تُضاف 10 جنيهات على سعر الشحن.
+سيتم تأكيد السعر النهائي بعد مراجعة الطلب ووزن الكتب.
+</p>
+</div>
+`;
+
+}else{
+
+priceBox.textContent="سعر الشحن: "+price+" جنيه";
+
+}
+
+const booksTotal=Object.values(cart).reduce(
+(sum,item)=>sum+item.price*item.quantity,
+0
+);
+
+const total=booksTotal+price;
+
+document.getElementById("cartTotal").textContent=total+" جنيه";
+
+}
+
 function checkoutOrder(event){
 
 if(event) event.preventDefault();
@@ -1339,17 +1869,28 @@ return;
 
 const name=document.getElementById("customerName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
+const phone2=document.getElementById("customerPhone2").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
-
-if(!name||!address){
-alert("من فضلك اكتبي اسمك وعنوان التوصيل.");
+const shippingMethod=document.querySelector('input[name="shippingMethod"]:checked');
+const selectedGovernorate=document.querySelector('input[name="customerGovernorate"]:checked');
+if(!shippingMethod||!selectedGovernorate){
+alert("من فضلك اختاري طريقة الشحن ومحافظتك.");
 return;
-}
-
-const total=items.reduce(
+}const booksTotal=items.reduce(
 (sum,item)=>sum+item.price*item.quantity,
 0
 );
+
+const shippingCost=shippingMethod.value==="البريد المصري"
+?65
+:shippingPrices[selectedGovernorate.value];
+
+const total=booksTotal+shippingCost;
+
+if(!name||!phone||!address){
+alert("من فضلك اكتبي اسمك ورقم هاتفك الأساسي وعنوان التوصيل.");
+return;
+}
 
 let message="مرحبًا NOVELLA، أريد تأكيد الطلب التالي:\n\n";
 
@@ -1361,7 +1902,20 @@ message+=
 });
 
 message+=
-`\nالإجمالي: ${total} جنيه\n\nالاسم: ${name}\nرقم الهاتف: ${phone||"سأرسله عند التواصل"}\nعنوان التوصيل: ${address}\n\nبرجاء تأكيد توافر الكتب وتكلفة التوصيل.`;
+`\nإجمالي الكتب: ${booksTotal} جنيه
+طريقة الشحن: ${shippingMethod.value}
+المحافظة: ${selectedGovernorate.value}
+سعر الشحن: ${shippingCost} جنيه
+الإجمالي شامل الشحن: ${total} جنيه
+
+${shippingMethod.value==="البريد المصري"?"⚠️ ملحوظة: إذا زاد وزن الشحنة عن 2 كيلو، تُضاف 10 جنيهات على سعر الشحن. سيتم تأكيد السعر النهائي بعد مراجعة الطلب ووزن الكتب.":""}
+
+الاسم: ${name}
+رقم الهاتف الأساسي: ${phone}
+رقم الهاتف الآخر: ${phone2||"غير متوفر"}
+عنوان التوصيل: ${address}
+
+برجاء تأكيد توافر الكتب وتكلفة التوصيل.`;
 
 window.open(
 "https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
@@ -1370,7 +1924,10 @@ window.open(
 
 }
 
+// تشغيل الموقع
+
 updateCartCount();
+updateFavoritesCount();
 renderBooks(books);
 
 </script>
