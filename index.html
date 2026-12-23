@@ -14,720 +14,523 @@
 --cream:#f8f2e9;
 --white:#fffdf9;
 --gold:#c6a36a;
+--cafe:#8b6b52;
 --text:#382b2d;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
-body{
-font-family:'Cairo',sans-serif;
-background:var(--cream);
-color:var(--text);
-}
-
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text)}
 a{text-decoration:none;color:inherit}
 
-.top-bar{
-background:var(--dark);
-color:white;
-text-align:center;
-padding:10px;
-font-size:14px;
-}
-
-.top-bar a{
-color:#f0d6a7;
-font-weight:800;
-direction:ltr;
-display:inline-block;
-}
+.top-bar{background:var(--dark);color:white;text-align:center;padding:10px;font-size:14px}
+.top-bar a{color:#f0d6a7;font-weight:800;direction:ltr;display:inline-block}
 
 header{
-background:var(--white);
-padding:17px 6%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-flex-wrap:wrap;
-border-bottom:1px solid #eadfd4;
+background:var(--white);padding:17px 6%;display:flex;
+align-items:center;justify-content:space-between;gap:20px;
+flex-wrap:wrap;border-bottom:1px solid #eadfd4;
 }
 
-.logo{
-color:var(--burgundy);
-font-size:30px;
-font-weight:800;
-letter-spacing:3px;
-}
-
+.logo{color:var(--burgundy);font-size:30px;font-weight:800;letter-spacing:3px}
 nav{display:flex;gap:23px;flex-wrap:wrap}
 nav a{font-size:14px;font-weight:700}
 nav a:hover{color:var(--burgundy)}
 
-.hero{
-background:linear-gradient(125deg,#3d1525,#792b48);
-color:white;
-text-align:center;
-padding:75px 20px;
-}
-
-.hero h1{
-font-size:43px;
-letter-spacing:4px;
-margin-bottom:12px;
-}
-
-.hero p{
-color:#f1e1d5;
-font-size:16px;
-line-height:2;
-}
-
-.gold-line{
-width:65px;
-height:3px;
-background:var(--gold);
-margin:22px auto;
-}
+.hero{background:linear-gradient(125deg,#3d1525,#792b48);color:white;text-align:center;padding:75px 20px}
+.hero h1{font-size:43px;letter-spacing:4px;margin-bottom:12px}
+.hero p{color:#f1e1d5;font-size:16px;line-height:2}
+.gold-line{width:65px;height:3px;background:var(--gold);margin:22px auto}
 
 section{padding:55px 6%}
+.section-title{color:var(--burgundy);text-align:center;font-size:27px;margin-bottom:12px}
+.section-subtitle{text-align:center;color:#8c7779;margin-bottom:30px;font-size:14px}
 
-.section-title{
-color:var(--burgundy);
-text-align:center;
-font-size:27px;
-margin-bottom:12px;
-}
-
-.section-subtitle{
-text-align:center;
-color:#8c7779;
-margin-bottom:30px;
-font-size:14px;
-}
-
-.categories{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:15px;
-}
+.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 
 .category{
-border:1px solid #e8d9cf;
-border-radius:12px;
-background:var(--white);
-padding:20px 8px;
-text-align:center;
-cursor:pointer;
-font-family:inherit;
-font-weight:700;
-color:var(--burgundy);
-font-size:15px;
-transition:.25s;
+border:1px solid #e8d9cf;border-radius:12px;background:var(--white);
+padding:20px 8px;text-align:center;cursor:pointer;font-family:inherit;
+font-weight:700;color:var(--burgundy);font-size:15px;transition:.25s;
 }
 
-.category:hover,.category.active{
-background:var(--burgundy);
-color:white;
-transform:translateY(-3px);
+.new-arrivals-wrapper{display:flex;justify-content:center;width:100%;margin:0 auto 25px}
+
+.new-arrivals-category{
+width:min(100%,420px);padding:16px 30px;background:var(--burgundy);
+color:white;border:1px solid var(--burgundy);border-radius:12px;
+font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;transition:.25s;
 }
 
-.category:last-child{
-grid-column:2/4;
-width:100%;
+.new-arrivals-category:hover{transform:translateY(-3px)}
+.category:hover,.category.active{background:var(--burgundy);color:white;transform:translateY(-3px)}
+
+.category.new-arrivals-category.active{
+background:var(--cafe);color:white;border-color:var(--cafe);
 }
+
+.category:last-child{grid-column:2/4;width:100%}
 
 .all-books-btn{
+display:block;margin:28px auto 0;padding:13px 35px;
+background:var(--burgundy);color:white;border:none;border-radius:8px;
+cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;
+}
+.series-main-btn{
 display:block;
-margin:28px auto 0;
+margin:12px auto 0;
 padding:13px 35px;
-background:var(--burgundy);
-color:white;
-border:none;
+background:var(--white);
+color:var(--burgundy);
+border:1px solid var(--burgundy);
 border-radius:8px;
 cursor:pointer;
 font-family:inherit;
 font-size:15px;
-font-weight:700;
+font-weight:800;
+transition:.25s;
 }
 
-.all-books-btn:hover{
-background:var(--dark);
+.series-main-btn:hover{
+background:var(--burgundy);
+color:white;
 transform:translateY(-2px);
 }
+.all-books-btn:hover{background:var(--dark);transform:translateY(-2px)}
 
 .library{background:#f1e9df}
 
 .search-box{
-display:block;
-width:min(100%,500px);
-margin:0 auto 30px;
-padding:14px 18px;
-border:1px solid #ddcfc4;
-border-radius:9px;
-background:white;
-font-family:inherit;
-font-size:14px;
-outline:none;
+display:block;width:min(100%,500px);margin:0 auto 30px;padding:14px 18px;
+border:1px solid #ddcfc4;border-radius:9px;background:white;
+font-family:inherit;font-size:14px;outline:none;
 }
-
 .search-box:focus{border-color:var(--burgundy)}
 
-.books-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:22px;
-}
+.books-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 
 .book-card{
-background:var(--white);
-border-radius:13px;
-overflow:hidden;
-border:1px solid #e9ded5;
-box-shadow:0 4px 15px #4c28300c;
-transition:.25s;
-display:flex;
-flex-direction:column;
-position:relative;
+background:var(--white);border-radius:13px;overflow:hidden;
+border:1px solid #e9ded5;box-shadow:0 4px 15px #4c28300c;
+transition:.25s;display:flex;flex-direction:column;position:relative;
 }
+.book-card:hover{transform:translateY(-5px);box-shadow:0 10px 24px #4c28301c}
 
-.book-card:hover{
-transform:translateY(-5px);
-box-shadow:0 10px 24px #4c28301c;
-}
-
-.book-cover{
-width:100%;
-height:260px;
-object-fit:contain;
-background:#eee6dc;
-padding:10px;
-}
-
-.book-info{
-padding:15px;
-display:flex;
-flex-direction:column;
-flex:1;
-}
-
-.book-info h3{
-color:var(--burgundy);
-font-size:17px;
-margin-bottom:5px;
-}
-
-.author{
-font-size:12px;
-color:#8c7779;
-margin-bottom:8px;
-}
-
-.series-label{
-display:inline-block;
-background:#f0e3d8;
-color:#71364b;
-border-radius:5px;
-padding:5px 8px;
-font-size:11px;
-font-weight:800;
-margin-bottom:10px;
-width:fit-content;
-}
-
-.warning{
-color:#c52222;
-background:#fff0ed;
-border-right:3px solid #c52222;
-padding:7px 8px;
-font-size:11px;
-line-height:1.8;
-font-weight:800;
-margin-bottom:10px;
-}
-
-.description{
-font-size:12px;
-line-height:2;
-color:#615457;
-margin-bottom:15px;
-}
-
+.book-cover{width:100%;height:260px;object-fit:contain;background:#eee6dc;padding:10px}
+.book-info{padding:15px;display:flex;flex-direction:column;flex:1}
+.book-info h3{color:var(--burgundy);font-size:17px;margin-bottom:5px}
+.author{font-size:12px;color:#8c7779;margin-bottom:8px}
+.series-label{display:inline-block;background:#f0e3d8;color:#71364b;border-radius:5px;padding:5px 8px;font-size:11px;font-weight:800;margin-bottom:10px;width:fit-content}
+.warning{color:#c52222;background:#fff0ed;border-right:3px solid #c52222;padding:7px 8px;font-size:11px;line-height:1.8;font-weight:800;margin-bottom:10px}
+.description{font-size:12px;line-height:2;color:#615457;margin-bottom:15px}
 .book-bottom{margin-top:auto}
-
-.price{
-color:var(--burgundy);
-font-weight:800;
-font-size:17px;
-margin-bottom:12px;
-}
-
-.order-btn{
-display:block;
-text-align:center;
-background:var(--burgundy);
-color:white;
-padding:10px;
-border-radius:7px;
-font-size:13px;
-font-weight:700;
-}
-
+.price{color:var(--burgundy);font-weight:800;font-size:17px;margin-bottom:12px}
+.order-btn{display:block;text-align:center;background:var(--burgundy);color:white;padding:10px;border-radius:7px;font-size:13px;font-weight:700}
 .order-btn:hover{background:var(--dark)}
-
-.empty-message{
-text-align:center;
-color:#806e70;
-padding:30px;
-display:none;
-}
-
-/* المفضلة */
+.empty-message{text-align:center;color:#806e70;padding:30px;display:none}
 
 .favorite-btn{
-position:absolute;
-top:12px;
-right:12px;
-width:38px;
-height:38px;
-border:0;
-border-radius:50%;
-background:#fffdf9;
-color:#681d35;
-font-size:23px;
-cursor:pointer;
-z-index:5;
-box-shadow:0 2px 8px #0002;
+position:absolute;top:12px;right:12px;width:38px;height:38px;
+border:0;border-radius:50%;background:#fffdf9;color:#681d35;
+font-size:23px;cursor:pointer;z-index:5;box-shadow:0 2px 8px #0002;
 }
+.favorite-btn.active{background:#681d35;color:white}
 
-.favorite-btn.active{
-background:#681d35;
-color:white;
-}
+.favorites-toggle{background:#f0e3d8;color:#681d35;border:1px solid #e4d1c4;border-radius:8px;padding:10px 14px;font-family:inherit;font-weight:800;cursor:pointer}
+.favorites-toggle span{background:#681d35;color:white;border-radius:50%;padding:1px 7px;margin-right:4px}
 
-.favorites-toggle{
-background:#f0e3d8;
-color:#681d35;
-border:1px solid #e4d1c4;
-border-radius:8px;
-padding:10px 14px;
-font-family:inherit;
-font-weight:800;
-cursor:pointer;
-}
+.about{text-align:center;background:var(--white)}
+.about p{max-width:650px;margin:auto;line-height:2.2;color:#76666a;font-size:14px}
 
-.favorites-toggle span{
-background:#681d35;
-color:white;
-border-radius:50%;
-padding:1px 7px;
-margin-right:4px;
-}
-
-.about{
-text-align:center;
-background:var(--white);
-}
-
-.about p{
-max-width:650px;
-margin:auto;
-line-height:2.2;
-color:#76666a;
-font-size:14px;
-}
-
-footer{
-background:var(--dark);
-color:white;
-text-align:center;
-padding:28px 15px;
-font-size:13px;
-line-height:2.2;
-}
-
+footer{background:var(--dark);color:white;text-align:center;padding:28px 15px;font-size:13px;line-height:2.2}
 footer span{color:#e4c18a}
 
-/* سلة المشتريات */
-
-.cart-toggle{
-background:var(--burgundy);
-color:#fff;
-border:0;
-border-radius:8px;
-padding:10px 16px;
-font-family:inherit;
-font-weight:800;
-cursor:pointer;
-font-size:14px;
-}
-
-.cart-toggle span{
-background:#fff;
-color:var(--burgundy);
-border-radius:50%;
-padding:1px 7px;
-margin-right:5px;
-}
-
-.add-cart-btn{
-display:block;
-width:100%;
-text-align:center;
-background:var(--burgundy);
-color:#fff;
-padding:10px;
-border:0;
-border-radius:7px;
-font-family:inherit;
-font-size:13px;
-font-weight:800;
-cursor:pointer;
-}
-
+.cart-toggle{background:var(--burgundy);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:14px}
+.cart-toggle span{background:#fff;color:var(--burgundy);border-radius:50%;padding:1px 7px;margin-right:5px}
+.add-cart-btn{display:block;width:100%;text-align:center;background:var(--burgundy);color:#fff;padding:10px;border:0;border-radius:7px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .add-cart-btn:hover,.cart-toggle:hover{background:var(--dark)}
 
 .cart-toast{
-position:fixed;
-top:20px;
-left:50%;
-transform:translateX(-50%);
-background:#1f7a4d;
-color:#fff;
-padding:12px 22px;
-border-radius:10px;
-font-weight:800;
-z-index:2000;
-box-shadow:0 8px 25px #0002;
-display:none;
-text-align:center;
-width:max-content;
-max-width:90%;
+position:fixed;top:20px;left:50%;transform:translateX(-50%);
+background:#1f7a4d;color:#fff;padding:12px 22px;border-radius:10px;
+font-weight:800;z-index:2000;box-shadow:0 8px 25px #0002;
+display:none;text-align:center;width:max-content;max-width:90%;
 }
 
 .cart-overlay{
-position:fixed;
-inset:0;
-background:#1c1016a8;
-z-index:1000;
-display:none;
-align-items:center;
-justify-content:center;
-padding:15px;
+position:fixed;inset:0;background:#1c1016a8;z-index:1000;
+display:none;align-items:center;justify-content:center;padding:15px;
 }
 
 .cart-panel{
-background:var(--white);
-width:min(100%,620px);
-max-height:90vh;
-overflow:auto;
-border-radius:15px;
-padding:22px;
-box-shadow:0 15px 50px #0003;
+background:var(--white);width:min(100%,620px);max-height:90vh;
+overflow:auto;border-radius:15px;padding:22px;box-shadow:0 15px 50px #0003;
 }
 
-.cart-head{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-margin-bottom:18px;
-}
-
-.cart-head h2{
-color:var(--burgundy);
-font-size:23px;
-}
-
-.cart-close{
-border:0;
-background:#f1e9df;
-color:var(--burgundy);
-width:36px;
-height:36px;
-border-radius:50%;
-font-size:22px;
-cursor:pointer;
-}
-
-.cart-item{
-display:grid;
-grid-template-columns:1fr auto;
-gap:12px;
-padding:13px 0;
-border-bottom:1px solid #eadfd4;
-}
-
-.cart-item h3{
-font-size:14px;
-color:var(--burgundy);
-margin-bottom:5px;
-}
-
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.cart-head h2{color:var(--burgundy);font-size:23px}
+.cart-close{border:0;background:#f1e9df;color:var(--burgundy);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid #eadfd4}
+.cart-item h3{font-size:14px;color:var(--burgundy);margin-bottom:5px}
 .cart-item small{color:#806e70}
+.cart-actions{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn,.remove-btn{border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit;font-weight:800}
+.qty-btn{background:#f0e3d8;color:var(--burgundy)}
+.remove-btn{background:#fff0ed;color:#b42318}
+.cart-total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;color:var(--burgundy);padding:18px 0}
+.cart-empty{text-align:center;color:#806e70;padding:25px 5px}
 
-.cart-actions{
-display:flex;
-align-items:center;
-gap:8px;
-margin-top:8px;
+.checkout-fields{display:grid;gap:10px;margin:10px 0 15px}
+.checkout-fields input,.checkout-fields textarea{width:100%;padding:11px;border:1px solid #ddcfc4;border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
+.checkout-btn{display:block;text-align:center;background:#168447;color:#fff;padding:13px;border-radius:8px;font-family:inherit;font-weight:800;border:0;width:100%;cursor:pointer}
+.checkout-note{font-size:11px;color:#806e70;line-height:1.8;margin-top:9px}
+
+/* صفحة سلاسل الروايات */
+
+.series-page{
+background:var(--cream);
+min-height:400px;
 }
 
-.qty-btn,.remove-btn{
-border:0;
-border-radius:6px;
-padding:5px 10px;
-cursor:pointer;
-font-family:inherit;
-font-weight:800;
-}
-
-.qty-btn{
-background:#f0e3d8;
-color:var(--burgundy);
-}
-
-.remove-btn{
-background:#fff0ed;
-color:#b42318;
-}
-
-.cart-total{
-display:flex;
-justify-content:space-between;
-font-size:19px;
-font-weight:800;
-color:var(--burgundy);
-padding:18px 0;
-}
-
-.cart-empty{
-text-align:center;
-color:#806e70;
-padding:25px 5px;
-}
-
-.checkout-fields{
+.series-grid{
 display:grid;
-gap:10px;
-margin:10px 0 15px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:22px;
 }
 
-.checkout-fields input,.checkout-fields textarea{
+.series-card{
+background:var(--white);
+border:1px solid #e8d9cf;
+border-radius:13px;
+overflow:hidden;
+cursor:pointer;
+transition:.25s;
+box-shadow:0 4px 15px #4c28300c;
+}
+
+.series-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 24px #4c28301c;
+}
+
+.series-card img{
 width:100%;
-padding:11px;
-border:1px solid #ddcfc4;
-border-radius:8px;
-font-family:inherit;
-font-size:14px;
-background:#fff;
+height:240px;
+object-fit:contain;
+padding:12px;
+background:#eee6dc;
 }
 
-.checkout-btn{
-display:block;
+.series-card-info{
+padding:15px;
 text-align:center;
-background:#168447;
-color:#fff;
-padding:13px;
-border-radius:8px;
+}
+
+.series-card-info h3{
+color:var(--burgundy);
+font-size:17px;
+margin-bottom:7px;
+}
+
+.series-card-info p{
+color:#8c7779;
+font-size:12px;
+line-height:1.9;
+}
+
+.series-open-btn{
+margin-top:12px;
+width:100%;
+padding:10px;
+background:var(--burgundy);
+color:white;
+border:0;
+border-radius:7px;
 font-family:inherit;
 font-weight:800;
-border:0;
-width:100%;
 cursor:pointer;
 }
 
-.checkout-note{
-font-size:11px;
-color:#806e70;
-line-height:1.8;
-margin-top:9px;
+.series-open-btn:hover{
+background:var(--dark);
+}
+
+.series-back-btn{
+background:var(--cafe);
+color:white;
+border:0;
+padding:11px 22px;
+border-radius:8px;
+font-family:inherit;
+font-weight:800;
+cursor:pointer;
+margin-bottom:25px;
+}
+
+.series-detail-head{
+text-align:center;
+margin-bottom:30px;
+}
+
+.series-detail-head h2{
+color:var(--burgundy);
+font-size:25px;
+margin-bottom:10px;
+}
+
+.series-detail-head p{
+color:#76666a;
+line-height:2;
+font-size:14px;
+max-width:700px;
+margin:auto;
+}
+
+.series-books-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:20px;
+}
+
+.series-detail-head{
+text-align:center;
+margin-bottom:30px;
+}
+
+.series-detail-head h2{
+color:var(--burgundy);
+font-size:25px;
+margin-bottom:10px;
+}
+
+.series-detail-head p{
+color:#76666a;
+line-height:2;
+font-size:14px;
+max-width:700px;
+margin:auto;
+}
+
+.series-books-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:20px;
 }
 
 @media(max-width:900px){
-.books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.series-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.series-books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
 @media(max-width:600px){
-
-header{
-justify-content:center;
-text-align:center;
+.series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.series-card img{height:170px}
+.series-card-info{padding:10px}
+.series-card-info h3{font-size:13px}
+.series-card-info p{font-size:11px}
+.series-books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
 
-nav{
-justify-content:center;
-gap:13px;
-}
+@media(max-width:900px){.books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{justify-content:center;gap:13px}
 .hero h1{font-size:32px}
-
 section{padding:40px 5%}
-
-.categories{
-grid-template-columns:repeat(2,minmax(0,1fr));
-}
-
-.category:last-child{
-grid-column:1/3;
-width:85%;
-justify-self:center;
-}
-
-.books-grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-}
-
+.categories{grid-template-columns:repeat(2,minmax(0,1fr))}
+.category:last-child{grid-column:1/3;width:85%;justify-self:center}
+.books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .book-cover{height:190px}
 .book-info{padding:11px}
 .book-info h3{font-size:14px}
 .description{font-size:11px}
-
-}
-/* ===== NOVELLA FAVORITES - PINTEREST SCRAPBOOK ===== */
-
-#booksGrid.favorites-mode{
-padding:18px;
-background:#f5eee4;
-border:1px solid #e8d9c8;
-border-radius:18px;
+.new-arrivals-category{width:90%}
 }
 
-/* كروت الكتب */
-.favorites-mode .book-card{
-background:#fffaf1;
-border:1px solid #e5d6c5;
-border-radius:5px;
-padding:9px;
-box-shadow:2px 5px 12px #6b3d3518;
-transition:transform .3s,box-shadow .3s;
-}
+/* المفضلة */
 
-/* اختلاف بسيط في ميل الكروت */
-.favorites-mode .book-card:nth-child(odd){
-transform:rotate(-1deg);
-}
-
-.favorites-mode .book-card:nth-child(even){
-transform:rotate(1deg);
-}
-
-.favorites-mode .book-card:hover{
-transform:rotate(0deg) translateY(-6px);
-box-shadow:0 10px 22px #6b3d3528;
-}
-
-/* أغلفة الكتب */
-.favorites-mode .book-cover{
-background:#eee3d5;
-border:1px solid #e8d9c8;
-border-radius:3px;
-}
-
-/* معلومات الكتاب */
-.favorites-mode .book-info{
-padding:13px 8px 8px;
-}
-
-.favorites-mode .book-info h3{
-color:#681d35;
-}
-
-/* زر القلب */
-.favorites-mode .favorite-btn{
-background:#681d35;
-color:#fffaf1;
-box-shadow:0 3px 10px #681d3533;
-}
-
-/* تأثير عند الوقوف على القلب */
-.favorites-mode .favorite-btn:hover{
-transform:scale(1.12);
-background:#8b2948;
-}
-
-/* شكل رسالة عدم وجود كتب */
-#booksGrid.favorites-mode:empty{
-background:#f5eee4;
-}
-/* Pinterest Favorite Button */
+#booksGrid.favorites-mode{padding:18px;background:#f5eee4;border:1px solid #e8d9c8;border-radius:18px}
+.favorites-mode .book-card{background:#fffaf1;border:1px solid #e5d6c5;border-radius:5px;padding:9px;box-shadow:2px 5px 12px #6b3d3518;transition:transform .3s,box-shadow .3s}
+.favorites-mode .book-card:nth-child(odd){transform:rotate(-1deg)}
+.favorites-mode .book-card:nth-child(even){transform:rotate(1deg)}
+.favorites-mode .book-card:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 10px 22px #6b3d3528}
+.favorites-mode .book-cover{background:#eee3d5;border:1px solid #e8d9c8;border-radius:3px}
+.favorites-mode .book-info{padding:13px 8px 8px}
+.favorites-mode .book-info h3{color:#681d35}
+.favorites-mode .favorite-btn{background:#681d35;color:#fffaf1;box-shadow:0 3px 10px #681d3533}
+.favorites-mode .favorite-btn:hover{transform:scale(1.12);background:#8b2948}
+#booksGrid.favorites-mode:empty{background:#f5eee4}
 
 .favorites-mode .favorite-btn{
-width:44px;
-height:44px;
-top:14px;
-right:14px;
-border:2px solid #fffaf1;
-border-radius:50%;
-background:#fffaf1;
-color:#681d35;
-font-size:27px;
-display:flex;
-align-items:center;
-justify-content:center;
-box-shadow:0 3px 12px #4b243022;
-transition:all .3s ease;
+width:44px;height:44px;top:14px;right:14px;border:2px solid #fffaf1;
+border-radius:50%;background:#fffaf1;color:#681d35;font-size:27px;
+display:flex;align-items:center;justify-content:center;
+box-shadow:0 3px 12px #4b243022;transition:all .3s ease;
 }
-
-.favorites-mode .favorite-btn.active{
-background:#681d35;
-color:#fffaf1;
-border-color:#681d35;
-}
-
-.favorites-mode .favorite-btn:hover{
-transform:scale(1.13) rotate(-8deg);
-}
-/* Top Favorites Button */
+.favorites-mode .favorite-btn.active{background:#681d35;color:#fffaf1;border-color:#681d35}
+.favorites-mode .favorite-btn:hover{transform:scale(1.13) rotate(-8deg)}
 
 .top-favorites-btn{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:8px;
-padding:10px 17px;
-border:1px solid #e4cfc1;
-border-radius:30px;
-background:#fff8ef;
-color:#681d35;
+display:flex;align-items:center;justify-content:center;gap:8px;
+padding:10px 17px;border:1px solid #e4cfc1;border-radius:30px;
+background:#fff8ef;color:#681d35;font-family:inherit;font-size:14px;
+font-weight:700;cursor:pointer;box-shadow:0 3px 10px #681d3510;transition:all .3s ease;
+}
+.top-favorites-btn:hover{background:#681d35;color:#fffaf1;transform:translateY(-3px);box-shadow:0 6px 14px #681d3525}
+.top-fav-heart{font-size:20px;line-height:1}
+#favoritesCount{min-width:21px;height:21px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#681d35;color:#fffaf1;font-size:11px}
+.top-favorites-btn:hover #favoritesCount{background:#fffaf1;color:#681d35}
+
+
+/* صفحة تفاصيل الكتاب */
+
+.book-details-page{
+background:var(--cream);
+min-height:500px;
+padding:45px 6%;
+}
+
+.details-back-btn{
+background:var(--cafe);
+color:white;
+border:0;
+padding:11px 22px;
+border-radius:8px;
 font-family:inherit;
-font-size:14px;
-font-weight:700;
+font-weight:800;
 cursor:pointer;
-box-shadow:0 3px 10px #681d3510;
-transition:all .3s ease;
+margin-bottom:30px;
 }
 
-.top-favorites-btn:hover{
-background:#681d35;
-color:#fffaf1;
-transform:translateY(-3px);
-box-shadow:0 6px 14px #681d3525;
+.book-details-card{
+max-width:950px;
+margin:auto;
+background:var(--white);
+border:1px solid #e8d9cf;
+border-radius:18px;
+padding:30px;
+display:grid;
+grid-template-columns:minmax(220px,330px) 1fr;
+gap:35px;
+box-shadow:0 8px 25px #4c283012;
 }
 
-.top-fav-heart{
-font-size:20px;
-line-height:1;
+.details-cover{
+width:100%;
+max-height:460px;
+object-fit:contain;
+border-radius:10px;
+background:#eee6dc;
+padding:12px;
 }
 
-#favoritesCount{
-min-width:21px;
-height:21px;
-padding:0 5px;
-display:inline-flex;
-align-items:center;
-justify-content:center;
-border-radius:50%;
-background:#681d35;
-color:#fffaf1;
-font-size:11px;
+.details-info h2{
+color:var(--burgundy);
+font-size:27px;
+margin-bottom:8px;
 }
 
-.top-favorites-btn:hover #favoritesCount{
-background:#fffaf1;
-color:#681d35;
+.details-author{
+color:#8c7779;
+font-size:14px;
+margin-bottom:18px;
 }
+
+.details-publication{
+display:grid;
+gap:9px;
+margin:18px 0;
+padding:15px 17px;
+background:#f5eee6;
+border-right:4px solid var(--gold);
+border-radius:9px;
+color:#615457;
+font-size:14px;
+}
+.details-publication strong{color:var(--burgundy)}
+.details-synopsis-title{
+color:var(--burgundy);
+font-size:18px;
+margin-top:20px;
+}
+.details-edition-note{
+color:#927f78;
+font-size:12px;
+line-height:1.9;
+margin-top:12px;
+}
+.details-description{
+color:#615457;
+font-size:14px;
+line-height:2.3;
+margin:20px 0;
+}
+
+.details-price{
+color:var(--burgundy);
+font-size:24px;
+font-weight:800;
+margin:20px 0;
+}
+
+.details-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.details-actions button{
+flex:1;
+min-width:140px;
+padding:13px;
+border:0;
+border-radius:8px;
+font-family:inherit;
+font-weight:800;
+cursor:pointer;
+}
+
+.details-cart-btn{
+background:var(--burgundy);
+color:white;
+}
+
+.details-fav-btn{
+background:#f0e3d8;
+color:var(--burgundy);
+transition:0.3s;
+}
+
+.details-fav-btn.active{
+background:#681d35 !important;
+color:#ffffff !important;
+border:2px solid #681d35 !important;
+}
+
+.details-warning{
+margin-top:15px;
+}
+
+@media(max-width:650px){
+.book-details-card{
+grid-template-columns:1fr;
+padding:18px;
+gap:20px;
+}
+
+.details-cover{
+width:min(100%,280px);
+height:350px;
+margin:auto;
+}
+
+.details-info h2{
+font-size:22px;
+}
+}
+
+
 </style>
 </head>
 
@@ -740,25 +543,16 @@ color:#681d35;
 
 <header>
 <a href="#" class="logo">NOVELLA</a>
-
 <nav>
 <a href="#home">الرئيسية</a>
 <a href="#categories">الأقسام</a>
 <a href="#library">المكتبة</a>
 <a href="#about">عن المتجر</a>
-
 </nav>
-
-<button class="cart-toggle" onclick="openCart()">
-🛒 السلة <span id="cartCount">0</span>
-</button>
-
+<button class="cart-toggle" onclick="openCart()">🛒 السلة <span id="cartCount">0</span></button>
 <button class="top-favorites-btn" onclick="showFavorites()">
-<span class="top-fav-heart">♡</span>
-<span>مفضلتي</span>
-<span id="favoritesCount">0</span>
+<span class="top-fav-heart">♡</span><span>مفضلتي</span><span id="favoritesCount">0</span>
 </button>
-
 </header>
 
 <section class="hero" id="home">
@@ -769,12 +563,14 @@ color:#681d35;
 </section>
 
 <section id="categories">
-
 <h2 class="section-title">تصفّح الأقسام</h2>
 <p class="section-subtitle">اختار القسم اللي بتحبه واكتشف حكايات جديدة</p>
 
-<div class="categories">
+<div class="new-arrivals-wrapper">
+<button class="category new-arrivals-category" onclick="showNewArrivals(this)">✦ وصل حديثًا ✦</button>
+</div>
 
+<div class="categories">
 <button class="category" onclick="filterCategory('فانتازيا',this)">فانتازيا</button>
 <button class="category" onclick="filterCategory('رعب',this)">رعب</button>
 <button class="category" onclick="filterCategory('دارك رومانس',this)">دارك رومانس</button>
@@ -784,131 +580,102 @@ color:#681d35;
 <button class="category" onclick="filterCategory('تطوير الذات',this)">تطوير الذات</button>
 <button class="category" onclick="filterCategory('جريمة وتحقيق',this)">جريمة وتحقيق</button>
 <button class="category" onclick="filterCategory('كتب مترجمة',this)">كتب مترجمة</button>
-
 </div>
 
 <button class="all-books-btn" onclick="showAllBooks()">عرض كل الكتب</button>
 
+<button class="series-main-btn" onclick="showSeriesPage()">
+سلاسل الروايات ✦
+</button>
 </section>
 
-<section class="library" id="library">
+<section id="seriesPage" class="series-page" style="display:none;">
 
-<h2 class="section-title" id="libraryTitle">مكتبة NOVELLA</h2>
-<p class="section-subtitle">اختار كتابك القادم واستعد لرحلة مختلفة</p>
+    <button class="series-back-btn" onclick="restoreMainPage()">
+← العودة للمتجر
+</button>
 
-<input
-class="search-box"
-id="searchInput"
-type="text"
-placeholder="ابحث عن اسم الكتاب أو المؤلف..."
-oninput="searchBooks()"
->
+<h2 class="section-title">سلاسل الروايات</h2>
+<p class="section-subtitle">رحلات طويلة وحكايات لا تنتهي بين أجزاء السلاسل المفضلة</p>
 
-<div class="books-grid" id="booksGrid"></div>
+<div id="seriesGrid" class="series-grid"></div>
 
-<p class="empty-message" id="emptyMessage">مفيش كتب مطابقة للبحث.</p>
+<div id="seriesDetail" style="display:none;">
+<button class="series-back-btn" onclick="backToSeries()">← العودة إلى السلاسل</button>
 
-<div class="cart-toast" id="cartToast" role="status" aria-live="polite">
-تمت الإضافة إلى السلة بنجاح ✓
+<div id="seriesDetailContent"></div>
 </div>
 
 </section>
 
+<section id="bookDetailsPage" class="book-details-page" style="display:none;">
+
+    <button class="details-back-btn" onclick="closeBookDetails()">
+        ← العودة
+    </button>
+
+    <div id="bookDetailsContent"></div>
+
+</section>
+
+<section class="library" id="library">
+<h2 class="section-title" id="libraryTitle">مكتبة NOVELLA</h2>
+<p class="section-subtitle">اختار كتابك القادم واستعد لرحلة مختلفة</p>
+<input class="search-box" id="searchInput" type="text" placeholder="ابحث عن اسم الكتاب أو المؤلف..." oninput="searchBooks()">
+<div class="books-grid" id="booksGrid"></div>
+<p class="empty-message" id="emptyMessage">مفيش كتب مطابقة للبحث.</p>
+</section>
+
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite">تمت الإضافة إلى السلة بنجاح ✓</div>
+
 <div class="cart-overlay" id="cartOverlay" onclick="closeCartOnBackdrop(event)">
 <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-
 <div class="cart-head">
 <h2 id="cartTitle">🛒 سلة مشترياتك</h2>
 <button class="cart-close" onclick="closeCart()" aria-label="إغلاق">×</button>
 </div>
-
 <div id="cartItems"></div>
-
 <div class="cart-summary">
-
-<div class="cart-total">
-<span>إجمالي الكتب</span>
-<span id="booksTotal">0 جنيه</span>
+<div class="cart-total"><span>إجمالي الكتب</span><span id="booksTotal">0 جنيه</span></div>
+<div class="cart-total"><span>سعر التوصيل</span><span id="cartShipping">لم يتم الاختيار</span></div>
+<div class="cart-total final-total"><strong>الإجمالي الكلي</strong><strong id="cartTotal">0 جنيه</strong></div>
 </div>
-
-<div class="cart-total">
-<span>سعر التوصيل</span>
-<span id="cartShipping">لم يتم الاختيار</span>
-</div>
-
-<div class="cart-total final-total">
-<strong>الإجمالي الكلي</strong>
-<strong id="cartTotal">0 جنيه</strong>
-</div>
-
-</div>
-
 <div class="checkout-fields">
 <input id="customerName" type="text" placeholder="اسمك بالكامل *">
-<input
-id="customerPhone"
-type="tel"
-placeholder="رقم الهاتف الأساسي *"
-required
->
-
-<input
-id="customerPhone2"
-type="tel"
-placeholder="رقم هاتف آخر (اختياري)"
->
+<input id="customerPhone" type="tel" placeholder="رقم الهاتف الأساسي *" required>
+<input id="customerPhone2" type="tel" placeholder="رقم هاتف آخر (اختياري)">
 <textarea id="customerAddress" rows="2" placeholder="عنوان التوصيل *"></textarea>
 </div>
-
 <div class="shipping-choice">
-
 <h3>🚚 اختاري طريقة الشحن</h3>
-
 <label class="shipping-method">
 <input type="radio" name="shippingMethod" value="البريد المصري" onchange="showGovernorates()">
 📮 البريد المصري
 <small>استلام الطلب من أقرب مكتب بريد ليكي</small>
 </label>
-
 <label class="shipping-method">
 <input type="radio" name="shippingMethod" value="شركة الشحن" onchange="showGovernorates()">
 🏠 شركة الشحن
 <small>توصيل الطلب لحد باب البيت</small>
 </label>
-
 <div id="governorateSection" style="display:none;">
-
 <h3>📍 اختاري محافظتك</h3>
-
 <div id="governorateList"></div>
-
 </div>
-
 <div id="shippingPrice"></div>
-
 </div>
-
-<button class="checkout-btn" onclick="checkoutOrder(event)">
-تأكيد الطلب عبر واتساب
-</button>
-
-<p class="checkout-note">
-سيتم فتح واتساب برسالة تحتوي على الكتب والكميات والإجمالي. راجعي الطلب ثم اضغطي إرسال.
-</p>
-
+<button class="checkout-btn" onclick="checkoutOrder(event)">تأكيد الطلب عبر واتساب</button>
+<p class="checkout-note">سيتم فتح واتساب برسالة تحتوي على الكتب والكميات والإجمالي. راجعي الطلب ثم اضغطي إرسال.</p>
 </div>
 </div>
 
 <section class="about" id="about">
-
 <h2 class="section-title">عن NOVELLA</h2>
-
 <p>
 NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 جمعنالك عوالم مختلفة من الرعب والفانتازيا والرومانسية
 وغيرها، علشان تلاقي الحكاية اللي تشبه ذوقك.
 </p>
-
 </section>
 
 <footer>
@@ -918,387 +685,333 @@ NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 </footer>
 
 <script>
-
 const whatsappNumber="201145049326";
 
 const books=[
-
 // مريم الحيسي
-
 {
-title:"إنني أتعفن رعبًا",
-author:"مريم الحيسي",
-categories:["رعب"],
-price:115,
+title:"إنني أتعفن رعبًا",author:"مريم الحيسي",categories:["رعب"],price:115,
 image:"https://cdn.salla.sa/ywmwO/d8ebc103-d78d-4fb7-96ad-a72cf8946bcb-1000x1000-hPa3VP6Uq6XipHw4siuJKjqwVtr7BzM1wkf63mB3.jpg",
 description:"ماريا فتاة تطاردها كوابيس مرعبة لا تستطيع التخلص منها، وبعد فشل محاولاتها للعلاج تقرر تحويل أحلامها المفزعة إلى لوحات فنية. تمر السنوات وتصبح رسامة مشهورة، إلى أن تبدأ الكوابيس المرسومة على لوحاتها في التحول إلى جرائم قتل حقيقية! فهل تستطيع إيقاف ما أطلقته بيديها؟"
 },
-
 {
-title:"أكتب حتى لا يأكلني الشيطان",
-author:"مريم الحيسي",
-categories:["دارك رومانس"],
-price:95,
+title:"أكتب حتى لا يأكلني الشيطان",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,
 image:"https://i.ebayimg.com/images/g/IvQAAOSw8M5nNj~H/s-l1200.jpg",
 description:"ماريانا كاتبة روايات رعب شهيرة، اعتادت أن تصنع الخوف بين صفحات كتبها، حتى تجد نفسها فجأة أسيرة رجل غامض يُلقّب بالشيطان. يمنحها خيارًا واحدًا للنجاة: أن تكتب له أكثر القصص رعبًا وإلا سيكون مصيرها الموت. تتحول الكتابة من شغف إلى معركة للبقاء."
 },
-
 {
-title:"أكتب حتى لا أصاب بالجنون",
-author:"مريم الحيسي",
-categories:["دارك رومانس"],
-price:95,
+title:"أكتب حتى لا أصاب بالجنون",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,
 image:"https://i0.wp.com/ketabklbabk.com/wp-content/uploads/2026/01/%D8%A3%D9%83%D8%AA%D8%A8-%D8%AD%D8%AA%D9%89-%D9%84%D8%A7-%D8%A3%D8%B5%D8%A7%D8%A8-%D8%A8%D8%A7%D9%84%D8%AC%D9%86%D9%88%D9%86.png?fit=800%2C800&ssl=1",
 description:"تعود ماريان في الجزء الثاني لتجد نفسها غارقة في عالم تتلاشى فيه الحدود بين الحقيقة والخيال. تفتح أمامها أبواب مملكة الخوف، حيث الممالك الثماني وأسرار الملك ديموس وشقيقه فوبوس، بينما تزداد رحلتها تعقيدًا مع انكشاف أسرار عائلتها."
 },
-
 {
-title:"أكتب حتى لا أنكسر",
-author:"مريم الحيسي",
-categories:["دارك رومانس"],
-price:95,
+title:"أكتب حتى لا أنكسر",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,
 image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/9ec91386-f5e9-48b2-8cae-c59d380c5f5c.jpg",
 description:"تصل رحلة ماريان إلى مرحلة أكثر ظلمة، بعدما تنكشف أمامها أسرار مرعبة عن العالم الذي وجدت نفسها أسيرة له، وأسرار والدتها سارة. وبين جحيم ويليام والملك ديموس ومحاولاتها المستمرة للنجاة، تجد ماريان نفسها أمام اختبار يفوق قدرتها على الاحتمال."
 },
-
 {
-title:"بيتشيني",
-author:"مريم الحيسي",
-categories:["رعب"],
-price:115,
+title:"بيتشيني",author:"مريم الحيسي",categories:["رعب"],price:115,
 image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/5b388c2f-e828-4f78-8b27-3bff6ce6d604-thumbnail-1000x1000-70.jpg",
 description:"ظل ليس قاتلًا، لكنه يمتلك هواية لا تشبه أي هواية أخرى؛ يجمع جثث الموتى ويعتني بها ويحلم بإنقاذها من النسيان. حتى يشتري يومًا جثة مجهولة من موقع غامض، ليفاجأ بأنها بلا ملامح! ومنذ تلك اللحظة تنقلب حياته."
 },
-
 {
-title:"نامت الأعين واستيقظت الوحوش",
-author:"مريم الحيسي",
-categories:["رعب"],
-price:135,
+title:"نامت الأعين واستيقظت الوحوش",author:"مريم الحيسي",categories:["رعب"],price:135,
 image:"https://assets.kenzz.com/products/213813/zz-10.jpeg",
 description:"في عالم ظن فيه البشر أن الكوابيس تنتهي بمجرد الاستيقاظ، يظهر اختراع غامض يكشف ما لم يكن ينبغي رؤيته، ثم ينتشر فيروس يقلب حياة الجميع إلى جحيم. لا يعود المصابون بشرًا كما كانوا؛ إنهم الجاثومون، أجساد تسكنها أرواح الكوابيس."
 },
 
 // الخماسية القديمة لأسامة المسلم
-
 {
-title:"سعد الدباس",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:65,
-series:"من الخماسية القديمة لأسامة المسلم",
+title:"سعد الدباس",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
 image:"https://cdn.salla.sa/ywmwO/TNgCxxiS56GjCabsJvSvpV0Cr12DETbdtc02v58l.jpg",
 description:"بعد سنوات من الفراق، تجتمع خمس أخوات في بيت والدهم القديم، وتعود بهم جلسة عائلية إلى ذكريات طفولتهم. لكن ذكرى طفل صغير اختفى في الماضي تفتح بابًا لأحداث لم يتوقعها أحد، خاصة حين يظهر شبح طفل يطاردهم! فما حكاية ذلك الصغير؟"
 },
-
 {
-title:"جحيم العابرين",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:65,
-series:"من الخماسية القديمة لأسامة المسلم",
+title:"جحيم العابرين",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
 image:"https://cdn.salla.sa/Komgp/DaWemItDBiAjtAr2yKy4GJOspfzpaQ1RDvqcr94l.jpg",
 description:"هناك طريق لا يشبه أي طريق آخر؛ يختفي المسافرون عليه في ظروف غامضة، وتتوالى البلاغات عن حوادث لا تفسير لها. وفي ليلة يتعطل شاب بسيارته بسبب نفاد الوقود، تظهر فتاة تعرض عليه المساعدة. لكنه لا يعرف أنه على وشك الدخول إلى كابوس!"
 },
-
 {
-title:"شبكة العنكبوت",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:65,
-series:"من الخماسية القديمة لأسامة المسلم",
+title:"شبكة العنكبوت",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
 image:"https://bookfanar.com/cdn/shop/files/book-fanar_a124925d-bcc2-4e24-9eaa-b1ab50dc4c65.jpg?v=1694365316",
 description:"في عالمٍ يتغلغل فيه الشر وتبدو فيه العتمة أقوى من كل شيء، لا يبقى النور إلا في قلوب من يحاولون التمسك بالخير. رواية تأخذك إلى الجانب المظلم من النفس البشرية، وتتركك أمام سؤال مخيف: هل يكفي أن تكون طيبًا كي تنجو؟"
 },
-
 {
-title:"أرض القرابين",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:65,
-series:"من الخماسية القديمة لأسامة المسلم",
-image: "https://www.shoroukbookstores.com/images/Books/original/9786038333624.jpg",
+title:"أرض القرابين",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
+image:"https://www.shoroukbookstores.com/images/Books/original/9786038333624.jpg",
 description:"يحصل تركي على تصريح لزيارة موقع تاريخي ظل مغلقًا أمام الزوار لسنوات طويلة، ويقرر خوض التجربة برفقة زوجته. تبدو الرحلة فرصة لاكتشاف مكان غامض، لكن بعض الأماكن تحمل أسرارًا لا ينبغي الاقتراب منها."
 },
-
 {
-title:"أجيج",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:65,
-series:"من الخماسية القديمة لأسامة المسلم",
+title:"أجيج",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
 image:"https://cdn.salla.sa/qxKOd/85cb71b7-4531-47a7-bfc4-6e2897d99623-1000x1000-rNdrgSmuMoTKscoLeRz7VC5b7ZfW8yQjDr8Zhm44.jpg",
 description:"يُسرى فتاة تعيش حياة قاسية داخل أسرتها، وتشعر بأنها غريبة حتى بين أقرب الناس إليها. لكنها تستيقظ لتجد كدمات غامضة على جسدها، وتسمع أصواتًا مرعبة، وتطاردها كوابيس لا تجد لها تفسيرًا."
 },
 
 // سلسلة خوف
-
 {
-title:"خوف - الجزء الأول",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:75,
+title:"خوف - الجزء الأول",author:"أسامة المسلم",categories:["رعب"],price:75,
 image:"https://cdn.salla.sa/bgjGj/4rcVupBzXCZeHtwmebMfr1rRbez2jPj33JdMyIKO.jpg",
 description:"يقوده فضوله وحبه للقراءة إلى كتاب غامض يكشف له أسرار عالم آخر تسكنه كائنات لا يعرف عنها البشر الكثير. ومع كل خطوة يخطوها في هذا العالم، تتبدل نظرته إلى الواقع، ويكتشف أن المعرفة قد تفتح أبوابًا يصعب إغلاقها."
 },
-
 {
-title:"خوف - الجزء الثاني",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:75,
+title:"خوف - الجزء الثاني",author:"أسامة المسلم",categories:["رعب"],price:75,
 image:"https://media.zid.store/3bc14b90-de24-4a2a-8c4b-dfa41c8d162c/4a6b3bcf-f361-4437-ab80-99b63eed8298.jpg",
 description:"يحاول خوف العودة إلى حياته الطبيعية بعد المغامرات التي خاضها في العالم الخفي، لكن الماضي لا يتركه وشأنه طويلًا. سرعان ما يجد نفسه في مغامرة جديدة مع عالم الجن والشياطين، ويصبح الخطر أقرب إلى أحبائه."
 },
-
 {
-title:"خوف - الجزء الثالث",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:75,
+title:"خوف - الجزء الثالث",author:"أسامة المسلم",categories:["رعب"],price:75,
 image:"https://cdn.salla.sa/AGDnZ/fMPpEu9my92bUw00SVYZDWxsgWywdiRmJlVTKQQ3.jpg",
 description:"تعود الحكاية إلى عالم خوف، حيث تتقاطع الأسرار القديمة مع اختياراته السابقة، وتقترب المواجهة من لحظتها الحاسمة. بين عوالم خفية وحقائق لم تكن واضحة، يجد خوف نفسه أمام تبعات رحلته الطويلة."
 },
 
 // صخب الخسيف
-
 {
-title:"صخب الخسيف - السلسلة كاملة",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:305,
+title:"صخب الخسيف - السلسلة كاملة",author:"أسامة المسلم",categories:["رعب"],price:305,
 warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالأجزاء الثلاثة.",
 image:"https://media.zid.store/thumbs/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/e59e7ace-4f88-46a5-b0cf-717a1458737e-thumbnail-1000x1000-70.jpg",
 description:"ثلاثة أجزاء تأخذك إلى عالم من الحكايات المتشابكة والأحداث الغامضة، حيث تتداخل قصص البشر وتختبئ خلف كل حكاية أسرار وأسئلة لا تجد إجابات سهلة. بين الرعب والغموض والنهايات المفتوحة، يترك أسامة المسلم للقارئ مساحة للتفكير والتأويل."
 },
 
 // الخماسية الجديدة لأسامة المسلم
-
 {
-title:"ليلة ماطرة",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:75,
-series:"من الخماسية الجديدة لأسامة المسلم",
+title:"ليلة ماطرة",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
 image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/43fdbf23-6f84-4abb-839f-a28e632f024d.jpg",
 description:"تعيش ديمة وحدها مع قطتها البيضاء ليو، وفي ليلة يشتد فيها المطر والرعد، تسمع طرقًا غريبًا على الباب. تحاول تجاهله، لكن الصوت يعود من جديد. تتحول ليلة هادئة إلى سلسلة من الأسرار والمواقف المقلقة، فهل تجرؤ ديمة على معرفة من يقف خلف الباب؟"
 },
-
 {
-title:"النداء",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:70,
-series:"من الخماسية الجديدة لأسامة المسلم",
+title:"النداء",author:"أسامة المسلم",categories:["رعب"],price:70,series:"من الخماسية الجديدة لأسامة المسلم",
 image:"https://bookfanar.com/cdn/shop/files/1_d8c87848-9edd-45eb-b3e0-8cf925dec70d.jpg?v=1694385658",
 description:"بين مخيّرٍ ومسيّر يمضي البشر في حياتهم، لكن ماذا لو جاء نداء يضع الإنسان أمام اختيارات لم يكن مستعدًا لها؟ رحلة تتشابك فيها الأسئلة والمصائر، وتكشف أن بعض النداءات لا يمكن تجاهلها."
 },
-
 {
-title:"الغيهب",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:75,
-series:"من الخماسية الجديدة لأسامة المسلم",
+title:"الغيهب",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
 image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/53379b04-eb60-4af3-9c6a-7e78713eecdd.jpg",
 description:"العمى درجات والبصيرة هبات. في عالم يختلط فيه الغموض بالخوف، لا تكون الأشياء دائمًا كما تبدو، وقد يكون الظلام الحقيقي أبعد من مجرد غياب النور. رواية تضع النفس البشرية أمام أسرار ومواجهات غير متوقعة."
 },
-
 {
-title:"الوليمة",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:75,
-series:"من الخماسية الجديدة لأسامة المسلم",
+title:"الوليمة",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
 image:"https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1695718039i/199147056.jpg",
 description:"بعد أن شغلت الحياة مجموعة من الأصدقاء وفرّقتهم الأيام، يقرر خالد جمعهم في قصره للحديث عن مشروع يعيد التقارب بينهم. تبدو الدعوة فرصة لاستعادة الصداقة، لكن هل تنتهي هذه الوليمة كما يتمنى الجميع؟"
 },
-
 {
-title:"الانتهازي",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:75,
-series:"من الخماسية الجديدة لأسامة المسلم",
+title:"الانتهازي",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
 image:"https://ak-asset.jarir.com/akeneo-prod/asset/4/9/4/b/494b2bdce0c452d63f8c707f0bedcd69aa48d437_626622.jpg",
 description:"انتهاز الفرص غريزة، لكن ماذا يحدث حين تتحول هذه الغريزة إلى وسيلة لا تعرف الرحمة؟ رواية من عالم أسامة المسلم المليء بالغموض، تقترب من الجانب المظلم للطموح والمصلحة، وتضع القارئ أمام تساؤلات عن الاختيار والعواقب."
 },
 
 // روايات فردية لأسامة المسلم
-
 {
-title:"هذا ما حدث معي",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:95,
+title:"هذا ما حدث معي",author:"أسامة المسلم",categories:["رعب"],price:95,
 image:"https://jodi-so.com/cdn/shop/files/43cm-4.png?v=1760222628&width=1920",
 description:"برنامج إذاعي يحمل اسم «هذا ما حدث معي» يفتح أبوابه بعد منتصف الليل أمام حكايات المتصلين الغريبة. قصص وأحداث تتجاوز المألوف، وأسرار تجعل المذيع والمستمعين يتساءلون عن الحقيقة وما يختبئ خلفها."
 },
-
 {
-title:"هذا ما حدث معها",
-author:"أسامة المسلم",
-categories:["رعب"],
-price:100,
+title:"هذا ما حدث معها",author:"أسامة المسلم",categories:["رعب"],price:100,
 image:"https://cdn.salla.sa/ywmwO/443e6060-e813-481a-b14c-bdb09d41bf4d-1000x1000-sSr0pm1hnY6JUCem48Su86ehPIntwUPevgKjE4jV.jpg",
 description:"نولد جميعًا بأرواح نقية، لكن الحياة قد تترك في بعضنا آثارًا لم نخترها. بين الفطرة والظروف القاسية، تضعنا الرواية أمام اختبار الإنسانية: هل نستطيع أن نحافظ على نقائنا، أم تدفعنا التجارب إلى طريق آخر؟"
 },
 
 // وهج البنفسج
-
 {
-title:"وهج البنفسج - السلسلة كاملة",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:175,
+title:"وهج البنفسج - السلسلة كاملة",author:"أسامة المسلم",categories:["فانتازيا"],price:175,
 warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",
 image:"https://cdn.salla.sa/mDXeN/aa5653d0-ea07-4a98-961f-0c4fd4f78c78-672.05973864344x1000-yBQSLT19ebUcVlp5tWwuYfExUfVCffGzXyyF0fyl.jpg",
 description:"هياء، ابنة رجل ثري، تجد نفسها متورطة في أحداث رواية بعد خروجها لتوزيع الكعك على جيرانها. تستيقظ في عالم جديد دون أن تعرف من هي، وتبدأ رحلة غريبة تتداخل فيها عوالم الكتب والخيال. وفي الجزء الثاني، يخوض رازي ومريم رحلة مليئة بالمشاعر والمغامرة خارج حدود عالمهما المعتاد."
 },
 
 // الدوائر الخمس
-
 {
-title:"الدوائر الخمس",
-author:"أسامة المسلم",
-categories:["رعب","فانتازيا"],
-price:85,
+title:"الدوائر الخمس",author:"أسامة المسلم",categories:["رعب","فانتازيا"],price:85,
 image:"https://ak-asset.jarir.com/akeneo-prod/asset/c/5/9/a/c59aba0745296ec1e1996650a16ce5f4f0bbc6ce_JBB639542.jpg",
 description:"في قلب منطقة الأزهر بالقاهرة، وخلال حقبة الثمانينيات، تتشابك الأزمنة والحكايات مع تغير المكان وملامحه. رحلة غامضة تقود إلى البحث عن حقيقة الآخرين، لكن الطريق قد يكشف للباحث حقيقة نفسه التي لم يكن مستعدًا لمواجهتها."
 },
 
 // ملحمة البحور السبعة
-
 {
-title:"لج",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:115,
-series:"من ملحمة البحور السبعة",
+title:"لج",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
 image:"https://assets.kenzz.com/processed/213813/001_non-125_1200.webp",
 description:"في أعماق البحار تعيش الحورية لج مع صديقها الدلفين موج، لكن اكتشاف هويتها الحقيقية يفتح أمامها أبوابًا من الأسرار والمفاجآت. تبدأ رحلتها في البحث عن أصلها وعائلتها، وتكتشف أن عالم البحور السبعة يخفي صراعات أكبر مما تخيلت."
 },
-
 {
-title:"ملكة الغرانيق",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:115,
-series:"من ملحمة البحور السبعة",
+title:"ملكة الغرانيق",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
 image:"https://binyanbooks.com/cdn/shop/products/1550661877.jpg?v=1661265040&width=530",
 description:"تتواصل رحلة لج في عالم البحور السبعة، حيث تتشابك الرغبة في الحكم مع الطموح والغيرة والصراعات الخفية. فحين تنمو بذور الكراهية في النفوس، يصبح الوصول إلى السلطة طريقًا مليئًا بالمخاطر."
 },
-
 {
-title:"ثورة الحور",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:115,
-series:"من ملحمة البحور السبعة",
+title:"ثورة الحور",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
 image:"https://binyanbooks.com/cdn/shop/products/510x510.jpg?v=1661802368&width=530",
 description:"تعود أحداث ملحمة البحور السبعة إلى التصاعد من جديد، وتواجه لج تغيرات وصراعات تهدد ما عرفته من قبل. تتسع دائرة المواجهة وتصبح القرارات أكثر صعوبة، في عالم لا يهدأ طويلًا قبل أن تشتعل فيه ثورة جديدة."
 },
-
 {
-title:"صراع الملكات",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:115,
-series:"من ملحمة البحور السبعة",
-image:"https://binyanbooks.com/cdn/shop/products/510x510_b54bfed2-ecb4-45df-8528-120c26298b95.jpg?v=1661802347&width=530",
+title:"صراع الملكات",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
+image:"https://binyanbooks.com/cdn/shop/products/510x510_b54bfed2-ecb4-45df-8528-120c26298b95.jpg?v=1661802347",
 description:"تتشابك المصالح وتتصادم الطموحات في عالم البحور السبعة، حيث لا تسير الحياة في تناغم دائم، وقد تكفي رغبة واحدة في تغيير القواعد لإشعال صراع لا يمكن إيقافه. فصل جديد من رحلة لج نحو السلطة والمصير."
 },
-
 {
-title:"فجر السايرينات",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:115,
-series:"من ملحمة البحور السبعة",
+title:"فجر السايرينات",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
 image:"https://binyanbooks.com/cdn/shop/products/510x510_5015af6d-1a92-4aa7-ac74-9268c981ae89.jpg?v=1661802375",
 description:"تصل ملحمة البحور السبعة إلى فصلها الأخير، حيث تتقاطع الطموحات مع عواقب الاختيارات السابقة. فبين الرغبة في المزيد من المكاسب والخوف من خسارة كل شيء، تقترب رحلة لج من لحظات حاسمة."
 },
 
 // سلسلة بساتين عربستان
-
 {
-title:"بساتين عربستان",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:120,
-series:"من سلسلة بساتين عربستان",
+title:"بساتين عربستان",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
 image:"https://bookfanar.com/cdn/shop/files/1-book-fanar_ccb027ec-ddac-4a39-ad43-4afe258e79df.jpg?v=1694364474",
 description:"في زمن يسبق الإسلام، تشعل جريمة قتل شرارة ثأر لا يهدأ. تقف الساحرة الفارسية أفسار في مواجهة الساحرة العربية دعجاء، وتبدأ كل منهما في جمع الساحرات وتكوين عصبتها. ومن هنا تنطلق حرب سحرية ملحمية بين قوتين لا تعرفان الاستسلام."
 },
-
 {
-title:"عصبة الشياطين",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:120,
-series:"من سلسلة بساتين عربستان",
+title:"عصبة الشياطين",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
 image:"https://cdn.salla.sa/qxKOd/8pxBdlCzl4QvDnBghxI2AoImgPdo2iLYpbrFToLQ.jpg",
 description:"بعد المجزرة التي قلبت موازين الصراع، تجد هنان نفسها أمام رغبة عارمة في الانتقام واستعادة حق من فقدتهن. ولأن مواجهة أفسار تحتاج إلى قوة استثنائية، تخوض رحلة محفوفة بالمخاطر لتكوين عصبة من الكيانات الشيطانية."
 },
-
 {
-title:"رياح هجر",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:120,
-series:"من سلسلة بساتين عربستان",
+title:"رياح هجر",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
 image:"https://media.zid.store/3bc14b90-de24-4a2a-8c4b-dfa41c8d162c/de6f04e7-9262-4fb1-ab23-cdc54bb6be9f.jpg",
 description:"تنتقل أجواء الحرب إلى أرض هجر، حيث تبرز نافجة بنت أملج في مواجهة التهديدات التي تحيط بأرضها. وبين التحالفات والمعارك ومحاولات فرض السيطرة، يصبح الدفاع عن الحرية والكرامة اختبارًا حقيقيًا لكل من تقف في طريق الحرب."
 },
-
 {
-title:"العرجاء",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:120,
-series:"من سلسلة بساتين عربستان",
+title:"العرجاء",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
 image:"https://cdn.salla.sa/4mZLiN5NG6QXeBmNoJq5Y4BED0VAVHyJWBoH1I8R.png",
 description:"تتواصل ملحمة الساحرات في مرحلة جديدة من الصراع، وتنكشف أسرار قديمة تزيد الأحداث تعقيدًا. تتسع المواجهات وتشتد التضحيات، بينما تحاول الشخصيات الصمود أمام ماضٍ لا يتوقف عن مطاردتها."
 },
-
 {
-title:"الساحرة الهجينة",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:120,
-series:"من سلسلة بساتين عربستان",
+title:"الساحرة الهجينة",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
 image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1581505389i/51197880.jpg",
 description:"تتقدم أنمار إلى واجهة الأحداث في فصل جديد من الملحمة، حاملةً معها أسرارًا تتعلق بالهوية والقوة والانتماء. وبين عالمين وقدرات غير مألوفة، تتغير موازين الصراع وتظهر تحديات لم تكن في الحسبان."
 },
-
 {
-title:"عرين الأسد",
-author:"أسامة المسلم",
-categories:["فانتازيا"],
-price:120,
-series:"من سلسلة بساتين عربستان",
+title:"عرين الأسد",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
 image:"https://www.virginmegastore.qa/medias/808392-main.jpg?context=bWFzdGVyfHJvb3R8MTU1NjU1fGltYWdlL2pwZWd8YURGa0wyZzROUzh4TURBMU5EVTJOVEV6TkRNMk5pODRNRGd6T1RKZlgyMWhhVzR1YW5CbnxmOGQ0YmJlNDljMmIwY2Q3YWM2ZTI0YWEyMDlmYTk1ODE5ODk4MWRmZWM2NjYwMTQwYmI3OWM5YjdlMmE2MjU5",
 description:"في الجزء الختامي من الملحمة، تنطلق أنمار في رحلة محفوفة بالمخاطر بحثًا عن دعجاء، مدفوعة برغبة الانتقام. تتقاطع الطرق وتقترب المواجهات من نهايتها، لتُحسم مصائر الشخصيات في الفصل الأخير من حرب الساحرات."
+}
+];
+
+// بيانات سلاسل الروايات
+
+const seriesData=[
+
+{
+name:"الخماسية القديمة",
+author:"أسامة المسلم",
+description:"خمس روايات من عالم الرعب والغموض، تأخذك في حكايات مختلفة مليئة بالأسرار والأحداث غير المتوقعة.",
+seriesName:"من الخماسية القديمة لأسامة المسلم"
+},
+
+{
+name:"سلسلة خوف",
+author:"أسامة المسلم",
+description:"رحلة خوف في عالم خفي مليء بالأسرار والكائنات الغامضة، تبدأ بكتاب غريب وتتوسع أحداثها عبر ثلاثة أجزاء.",
+bookTitles:[
+"خوف - الجزء الأول",
+"خوف - الجزء الثاني",
+"خوف - الجزء الثالث"
+]
+},
+
+{
+name:"صخب الخسيف",
+author:"أسامة المسلم",
+description:"ثلاثة أجزاء في مجموعة واحدة، تأخذك إلى حكايات متشابكة وأحداث غامضة من عالم أسامة المسلم.",
+bookTitles:["صخب الخسيف - السلسلة كاملة"]
+},
+
+{
+name:"الخماسية الجديدة",
+author:"أسامة المسلم",
+description:"خمس حكايات جديدة تجمع بين الغموض والرعب والأحداث غير المتوقعة.",
+seriesName:"من الخماسية الجديدة لأسامة المسلم"
+},
+
+{
+name:"وهج البنفسج",
+author:"أسامة المسلم",
+description:"رحلة فانتازيا بين عوالم الكتب والخيال، في مجموعة تضم الجزأين معًا.",
+bookTitles:["وهج البنفسج - السلسلة كاملة"]
+},
+
+{
+name:"ملحمة البحور السبعة",
+author:"أسامة المسلم",
+description:"ملحمة فانتازيا بحرية تبدأ مع الحورية لج، وتتشابك فيها الأسرار والصراعات والطموحات عبر خمسة أجزاء.",
+seriesName:"من ملحمة البحور السبعة"
+},
+
+{
+name:"بساتين عربستان",
+author:"أسامة المسلم",
+description:"ملحمة فانتازيا عربية تدور حول الساحرات والصراعات والثأر، في عالم واسع من السحر والمغامرات.",
+seriesName:"من سلسلة بساتين عربستان"
 }
 
 ];
 
-// عناصر الصفحة
+// جلب كتب كل سلسلة
+function getSeriesBooks(series){
 
+if(series.seriesName){
+return books.filter(book=>book.series===series.seriesName);
+}
+
+return books.filter(book=>series.bookTitles.includes(book.title));
+
+}
+
+const bookPublicationData = {
+    "إنني أتعفن رعبًا": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "655 صفحة" },
+    "أكتب حتى لا يأكلني الشيطان": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "482 صفحة" },
+    "أكتب حتى لا أصاب بالجنون": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
+    "أكتب حتى لا أنكسر": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "294–296 صفحة (بحسب بيانات الطبعة)" },
+    "بيتشيني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "600 صفحة" },
+    "نامت الأعين واستيقظت الوحوش": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "836 صفحة (تحتاج مطابقة الطبعة)" },
+    "سعد الدباس": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "111 صفحة" },
+    "جحيم العابرين": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "111 صفحة" },
+    "شبكة العنكبوت": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "119 صفحة" },
+    "أرض القرابين": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "119 صفحة" },
+    "أجيج": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "119 صفحة" },
+    "خوف - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
+    "خوف - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
+    "خوف - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
+    "صخب الخسيف - السلسلة كاملة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "3 أجزاء؛ لا يوجد عدد موحد للنسخة المجمعة" },
+    "ليلة ماطرة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "160 صفحة" },
+    "النداء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "144 صفحة" },
+    "الغيهب": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "192 صفحة" },
+    "الوليمة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "247 صفحة" },
+    "الانتهازي": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "208 صفحة" },
+    "هذا ما حدث معي": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "447–448 صفحة (بحسب الطبعة)" },
+    "هذا ما حدث معها": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "430 صفحة" },
+    "وهج البنفسج - السلسلة كاملة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "جزآن؛ 304 + 424 صفحة (الإجمالي 728)" },
+    "الدوائر الخمس": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "352 صفحة" },
+    "لج": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "512 صفحة" },
+    "ملكة الغرانيق": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "512 صفحة" },
+    "ثورة الحور": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
+    "صراع الملكات": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
+    "فجر السايرينات": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
+    "بساتين عربستان": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "535–536 صفحة (بحسب الطبعة)" },
+    "عصبة الشياطين": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "512 صفحة" },
+    "رياح هجر": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "573 صفحة" },
+    "العرجاء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "509–512 صفحة (بحسب الطبعة)" },
+    "الساحرة الهجينة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "464–528 صفحة (بحسب الطبعة)" },
+    "عرين الأسد": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "655–656 صفحة (بحسب الطبعة)" }
+};
+
+// عناصر الصفحة
 const booksGrid=document.getElementById("booksGrid");
 const searchInput=document.getElementById("searchInput");
 const libraryTitle=document.getElementById("libraryTitle");
 const emptyMessage=document.getElementById("emptyMessage");
 
-// إدارة المفضلة
+// إعادة إظهار الصفحة الرئيسية والمكتبة
+function restoreMainPage(){
 
-let favorites=[];
+document.getElementById("categories").style.display="block";
+document.getElementById("library").style.display="block";
+document.getElementById("seriesPage").style.display="none";
 
-try{
-favorites=JSON.parse(localStorage.getItem("novellaFavorites")||"[]");
-}catch(error){
-favorites=[];
 }
+
+// إدارة المفضلة
+let favorites=[];
+try{favorites=JSON.parse(localStorage.getItem("novellaFavorites")||"[]")}catch(error){favorites=[]}
 
 let currentBooks=[];
 let showingFavorites=false;
@@ -1308,15 +1021,11 @@ localStorage.setItem("novellaFavorites",JSON.stringify(favorites));
 updateFavoritesCount();
 }
 
-function isFavorite(title){
-return favorites.includes(title);
-}
+function isFavorite(title){return favorites.includes(title)}
 
 function updateFavoritesCount(){
 const count=document.getElementById("favoritesCount");
-if(count){
-count.textContent=favorites.length;
-}
+if(count) count.textContent=favorites.length;
 }
 
 function toggleFavorite(title){
@@ -1329,6 +1038,11 @@ favorites.push(title);
 
 saveFavorites();
 
+if(document.getElementById("bookDetailsPage").style.display==="block"){
+openBookDetails(title, detailsReturnTo);
+return;
+}
+
 if(showingFavorites){
 renderBooks(books.filter(book=>isFavorite(book.title)));
 }else{
@@ -1338,33 +1052,19 @@ renderBooks(currentBooks);
 }
 
 function showFavorites(){
-
+restoreMainPage();
 showingFavorites=true;
-
 searchInput.value="";
-
-document.querySelectorAll(".category").forEach(button=>{
-button.classList.remove("active");
-});
-
+document.querySelectorAll(".category").forEach(button=>button.classList.remove("active"));
 booksGrid.classList.add("favorites-mode");
-
+emptyMessage.textContent="لسه مفيش كتب في المفضلة.";
 libraryTitle.textContent="♡ ركن حكاياتي المفضلة";
-
 renderBooks(books.filter(book=>isFavorite(book.title)));
-
-document.getElementById("library").scrollIntoView({
-behavior:"smooth"
-});
-
+document.getElementById("library").scrollIntoView({behavior:"smooth"});
 }
-
 // عرض الكتب
-
 function renderBooks(list){
-
 currentBooks=list;
-
 booksGrid.innerHTML="";
 
 if(list.length===0){
@@ -1375,35 +1075,144 @@ return;
 emptyMessage.style.display="none";
 
 list.forEach(book=>{
-
 const card=document.createElement("article");
 card.className="book-card";
 
 card.innerHTML=`
-
-<button
-class="favorite-btn ${isFavorite(book.title)?"active":""}"
+<button class="favorite-btn ${isFavorite(book.title)?"active":""}"
 data-title="${encodeURIComponent(book.title)}"
 onclick="toggleFavorite(decodeURIComponent(this.dataset.title))"
-aria-label="إضافة إلى المفضلة">
-${isFavorite(book.title)?"♥":"♡"}
+aria-label="إضافة إلى المفضلة">${isFavorite(book.title)?"♥":"♡"}</button>
+
+<img class="book-cover" src="${book.image}" alt="${book.title}" loading="lazy"
+data-title="${encodeURIComponent(book.title)}"
+onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')"
+style="cursor:pointer"
+onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
+
+<div class="book-info">
+<h3 data-title="${encodeURIComponent(book.title)}"
+onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')"
+style="cursor:pointer">${book.title}</h3>
+
+<p class="author">تأليف: ${book.author}</p>
+${book.series?`<div class="series-label">${book.series}</div>`:""}
+${book.warning?`<div class="warning">${book.warning}</div>`:""}
+<p class="description">${book.description}</p>
+
+<div class="book-bottom">
+<div class="price">${book.price} جنيه</div>
+<button class="add-cart-btn" data-title="${encodeURIComponent(book.title)}"
+onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
+</div>
+</div>`;
+
+booksGrid.appendChild(card);
+});
+}
+
+// فتح صفحة السلاسل
+function showSeriesPage(){
+
+document.getElementById("categories").style.display="none";
+document.getElementById("library").style.display="none";
+document.getElementById("seriesPage").style.display="block";
+
+document.getElementById("seriesGrid").style.display="grid";
+document.getElementById("seriesDetail").style.display="none";
+
+renderSeries();
+
+document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
+
+}
+
+// عرض بطاقات السلاسل
+function renderSeries(){
+
+const grid=document.getElementById("seriesGrid");
+grid.innerHTML="";
+
+seriesData.forEach((series,index)=>{
+
+const seriesBooks=getSeriesBooks(series);
+const cover=seriesBooks.length?seriesBooks[0].image:"";
+
+const card=document.createElement("div");
+card.className="series-card";
+
+card.innerHTML=`
+
+<img src="${cover}" alt="${series.name}"
+onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
+
+<div class="series-card-info">
+
+<h3>${series.name}</h3>
+
+<p>تأليف: ${series.author}</p>
+
+<p>${seriesBooks.length} ${seriesBooks.length===1?"كتاب":"كتب"}</p>
+
+<button class="series-open-btn" onclick="openSeries(${index})">
+استكشفي السلسلة
 </button>
 
-<img
-class="book-cover"
-src="${book.image}"
-alt="${book.title}"
-loading="lazy"
-onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';"
->
+</div>
+`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+// فتح تفاصيل سلسلة
+function openSeries(index){
+
+lastOpenedSeriesIndex = index;
+
+const series=seriesData[index];
+const seriesBooks=getSeriesBooks(series);
+
+document.getElementById("seriesGrid").style.display="none";
+document.getElementById("seriesDetail").style.display="block";
+
+let content=`
+
+<div class="series-detail-head">
+
+<h2>${series.name}</h2>
+
+<p>تأليف: ${series.author}</p>
+
+<p>${series.description}</p>
+
+</div>
+
+<div class="series-books-grid">
+`;
+
+seriesBooks.forEach(book=>{
+
+content+=`
+
+<article class="book-card">
+
+<img class="book-cover" src="${book.image}"
+alt="${book.title}" loading="lazy"
+data-title="${encodeURIComponent(book.title)}"
+onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')"
+style="cursor:pointer"
+onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
 
 <div class="book-info">
 
-<h3>${book.title}</h3>
+<h3 data-title="${encodeURIComponent(book.title)}"
+onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')"
+style="cursor:pointer">${book.title}</h3>
 
 <p class="author">تأليف: ${book.author}</p>
-
-${book.series?`<div class="series-label">${book.series}</div>`:""}
 
 ${book.warning?`<div class="warning">${book.warning}</div>`:""}
 
@@ -1413,8 +1222,7 @@ ${book.warning?`<div class="warning">${book.warning}</div>`:""}
 
 <div class="price">${book.price} جنيه</div>
 
-<button
-class="add-cart-btn"
+<button class="add-cart-btn"
 data-title="${encodeURIComponent(book.title)}"
 onclick="addToCart(decodeURIComponent(this.dataset.title))">
 أضف إلى السلة 🛒
@@ -1422,399 +1230,248 @@ onclick="addToCart(decodeURIComponent(this.dataset.title))">
 
 </div>
 </div>
+</article>
+
 `;
 
-booksGrid.appendChild(card);
-
 });
+
+content+="</div>";
+
+document.getElementById("seriesDetailContent").innerHTML=content;
+
+document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
+
+}
+// العودة لقائمة السلاسل
+function backToSeries(){
+
+document.getElementById("seriesDetail").style.display="none";
+document.getElementById("seriesGrid").style.display="grid";
+
+document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
 
 }
 
-function AllBooks(){
-
-    booksGrid.classList.remove("favorites-mode");
-
+// عرض وصل حديثًا
+function showNewArrivals(button){
+restoreMainPage();
+booksGrid.classList.remove("favorites-mode");
 showingFavorites=false;
-
 searchInput.value="";
-libraryTitle.textContent="مكتبة NOVELLA";
-
-document.querySelectorAll(".category").forEach(button=>{
-button.classList.remove("active");
-});
-
-renderBooks(books);
-
-document.getElementById("library").scrollIntoView({behavior:"smooth"});
-
-}
-
-function filterCategory(category,button){
-
-    booksGrid.classList.remove("favorites-mode");
-
-showingFavorites=false;
-
-searchInput.value="";
-
-document.querySelectorAll(".category").forEach(item=>{
-item.classList.remove("active");
-});
-
+document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
 button.classList.add("active");
-
-libraryTitle.textContent="قسم "+category;
-
-const filtered=books.filter(book=>book.categories.includes(category));
-
+libraryTitle.textContent="✦ وصل حديثًا ✦";
+emptyMessage.textContent="لسه مفيش كتب مضافة لقائمة وصل حديثًا.";
+const filtered=books.filter(book=>book.isNew===true);
 renderBooks(filtered);
-
 document.getElementById("library").scrollIntoView({behavior:"smooth"});
+}
 
+// عرض كل الكتب
+function showAllBooks(){
+
+    // إظهار الصفحة الرئيسية والمكتبة
+    document.getElementById("categories").style.display="";
+    document.getElementById("library").style.display="";
+    document.getElementById("seriesPage").style.display="none";
+
+    // إظهار الكتب كلها
+    booksGrid.classList.remove("favorites-mode");
+    showingFavorites=false;
+
+    searchInput.value="";
+    libraryTitle.textContent="مكتبة NOVELLA";
+    emptyMessage.textContent="مفيش كتب مطابقة للبحث.";
+
+    // إلغاء تحديد أي قسم
+    document.querySelectorAll(".category").forEach(button=>{
+        button.classList.remove("active");
+    });
+
+    // عرض كل الكتب
+    renderBooks(books);
+
+    document.getElementById("library").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+function filterCategory(category,button){
+restoreMainPage();
+booksGrid.classList.remove("favorites-mode");
+showingFavorites=false;
+searchInput.value="";
+document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+libraryTitle.textContent="قسم "+category;
+emptyMessage.textContent="مفيش كتب في القسم ده حاليًا.";
+const filtered=books.filter(book=>book.categories.includes(category));
+renderBooks(filtered);
+document.getElementById("library").scrollIntoView({behavior:"smooth"});
 }
 
 function searchBooks(){
-
-    booksGrid.classList.remove("favorites-mode");
-
+restoreMainPage();
+booksGrid.classList.remove("favorites-mode");
 showingFavorites=false;
-
 const query=searchInput.value.trim().toLowerCase();
-
-document.querySelectorAll(".category").forEach(item=>{
-item.classList.remove("active");
-});
-
+document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
 libraryTitle.textContent=query?"نتائج البحث":"مكتبة NOVELLA";
-
+emptyMessage.textContent="مفيش كتب مطابقة للبحث.";
 const filtered=books.filter(book=>
 book.title.toLowerCase().includes(query)||
 book.author.toLowerCase().includes(query)||
-book.categories.some(category=>category.toLowerCase().includes(query))||
-(book.series&&book.series.toLowerCase().includes(query))
+book.categories.some(category=>category.toLowerCase().includes(query))|| (book.series&&book.series.toLowerCase().includes(query))
 );
-
 renderBooks(filtered);
-
 }
 
 // إدارة سلة المشتريات
-
-let cart = {};
-
-try {
-cart = JSON.parse(localStorage.getItem("novellaCart") || "{}");
-} catch (error) {
-cart = {};
-}
+let cart={};
+try{cart=JSON.parse(localStorage.getItem("novellaCart")||"{}")}catch(error){cart={}}
 
 function saveCart(){
-localStorage.setItem("novellaCart", JSON.stringify(cart));
+localStorage.setItem("novellaCart",JSON.stringify(cart));
 updateCartCount();
 }
 
 function updateCartCount(){
-const count = Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
-document.getElementById("cartCount").textContent = count;
+const count=Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
+document.getElementById("cartCount").textContent=count;
 }
 
 let cartToastTimer;
 
 function addToCart(title){
-
-const book = books.find(item=>item.title===title);
-
-if(!book) return;
-
+const book=books.find(item=>item.title===title);
+if(!book)return;
 if(cart[title]){
-cart[title].quantity += 1;
+cart[title].quantity+=1;
 }else{
-cart[title]={
-title:book.title,
-price:book.price,
-quantity:1
-};
+cart[title]={title:book.title,price:book.price,quantity:1};
 }
-
 saveCart();
 renderCart();
-
 const toast=document.getElementById("cartToast");
+
+if(toast){
 toast.style.display="block";
+toast.style.zIndex="99999";
+toast.style.position="fixed";
+toast.style.top="20px";
+toast.style.left="50%";
+toast.style.transform="translateX(-50%)";
 
 clearTimeout(cartToastTimer);
 
 cartToastTimer=setTimeout(()=>{
 toast.style.display="none";
 },2200);
-
+}
 }
 
 function changeQuantity(title,amount){
-
-if(!cart[title]) return;
-
-cart[title].quantity += amount;
-
-if(cart[title].quantity<=0){
-delete cart[title];
-}
-
+if(!cart[title])return;
+cart[title].quantity+=amount;
+if(cart[title].quantity<=0)delete cart[title];
 saveCart();
 renderCart();
-
 }
 
 function removeFromCart(title){
-
 delete cart[title];
-
 saveCart();
 renderCart();
-
 }
 
 function renderCart(){
-
 const container=document.getElementById("cartItems");
 const items=Object.values(cart);
 
 if(items.length===0){
-
-container.innerHTML=
-'<p class="cart-empty">السلة فارغة حاليًا، اختاري الكتب اللي بتحبيها أولًا ❤️</p>';
-
+container.innerHTML='<p class="cart-empty">السلة فارغة حاليًا، اختاري الكتب اللي بتحبيها أولًا ❤️</p>';
 }else{
-
 container.innerHTML=items.map(item=>`
-
 <div class="cart-item">
-
 <div>
-
 <h3>${item.title}</h3>
-
-<small>
-${item.price} جنيه × ${item.quantity}
-= ${item.price*item.quantity} جنيه
-</small>
-
+<small>${item.price} جنيه × ${item.quantity} = ${item.price*item.quantity} جنيه</small>
 <div class="cart-actions">
-
-<button
-type="button"
-class="qty-btn"
-data-title="${encodeURIComponent(item.title)}"
-onclick="changeQuantity(decodeURIComponent(this.dataset.title),1)">
-+
-</button>
-
+<button type="button" class="qty-btn" data-title="${encodeURIComponent(item.title)}" onclick="changeQuantity(decodeURIComponent(this.dataset.title),1)">+</button>
 <strong>${item.quantity}</strong>
-
-<button
-type="button"
-class="qty-btn"
-data-title="${encodeURIComponent(item.title)}"
-onclick="changeQuantity(decodeURIComponent(this.dataset.title),-1)">
-−
-</button>
-
-<button
-type="button"
-class="remove-btn"
-data-title="${encodeURIComponent(item.title)}"
-onclick="removeFromCart(decodeURIComponent(this.dataset.title))">
-حذف
-</button>
-
+<button type="button" class="qty-btn" data-title="${encodeURIComponent(item.title)}" onclick="changeQuantity(decodeURIComponent(this.dataset.title),-1)">−</button>
+<button type="button" class="remove-btn" data-title="${encodeURIComponent(item.title)}" onclick="removeFromCart(decodeURIComponent(this.dataset.title))">حذف</button>
 </div>
 </div>
-</div>
-
-`).join("");
-
+</div>`).join("");
 }
 
-const booksTotal=items.reduce(
-(sum,item)=>sum+item.price*item.quantity,
-0
-);
-
-const method=document.querySelector(
-'input[name="shippingMethod"]:checked'
-);
-
-const governorate=document.querySelector(
-'input[name="customerGovernorate"]:checked'
-);
-
+const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
+const method=document.querySelector('input[name="shippingMethod"]:checked');
+const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
 let shippingCost=0;
 let shippingText="لم يتم الاختيار";
 
 if(method&&governorate){
-
-shippingCost=method.value==="البريد المصري"
-?65
-:shippingPrices[governorate.value];
-
+shippingCost=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
 shippingText=shippingCost+" جنيه";
-
 }
 
 const total=booksTotal+shippingCost;
-
 document.getElementById("booksTotal").textContent=booksTotal+" جنيه";
 document.getElementById("cartShipping").textContent=shippingText;
 document.getElementById("cartTotal").textContent=total+" جنيه";
-
 updateCartCount();
 }
 
 function openCart(){
-
 renderCart();
-
 document.getElementById("cartOverlay").style.display="flex";
-
 }
-
-function closeCart(){
-
-document.getElementById("cartOverlay").style.display="none";
-
-}
-
-function closeCartOnBackdrop(event){
-
-if(event.target.id==="cartOverlay"){
-closeCart();
-}
-
-}
+function closeCart(){document.getElementById("cartOverlay").style.display="none"}
+function closeCartOnBackdrop(event){if(event.target.id==="cartOverlay")closeCart()}
 
 // أسعار الشحن حسب المحافظة
-
-const shippingPrices = {
-"أسوان":105,
-"أسيوط":105,
-"الإسكندرية":85,
-"الإسماعيلية":85,
-"الأقصر":105,
-"البحر الأحمر":135,
-"البحيرة":85,
-"الجيزة":70,
-"الدقهلية":85,
-"السويس":85,
-"الشرقية":85,
-"الغربية":85,
-"الفيوم":105,
-"القاهرة":70,
-"القليوبية":85,
-"المنوفية":85,
-"المنيا":105,
-"الوادي الجديد":135,
-"بني سويف":105,
-"بورسعيد":85,
-"جنوب سيناء":145,
-"دمياط":85,
-"سوهاج":105,
-"شمال سيناء":null,
-"قنا":105,
-"كفر الشيخ":85,
-"مطروح":145
+const shippingPrices={
+"أسوان":105,"أسيوط":105,"الإسكندرية":85,"الإسماعيلية":85,"الأقصر":105,
+"البحر الأحمر":135,"البحيرة":85,"الجيزة":70,"الدقهلية":85,"السويس":85,
+"الشرقية":85,"الغربية":85,"الفيوم":105,"القاهرة":70,"القليوبية":85,
+"المنوفية":85,"المنيا":105,"الوادي الجديد":135,"بني سويف":105,
+"بورسعيد":85,"جنوب سيناء":145,"دمياط":85,"سوهاج":105,
+"شمال سيناء":null,"قنا":105,"كفر الشيخ":85,"مطروح":145
 };
 
-const governorates = [
-"أسوان",
-"أسيوط",
-"الإسكندرية",
-"الإسماعيلية",
-"الأقصر",
-"البحر الأحمر",
-"البحيرة",
-"الجيزة",
-"الدقهلية",
-"السويس",
-"الشرقية",
-"الغربية",
-"الفيوم",
-"القاهرة",
-"القليوبية",
-"المنوفية",
-"المنيا",
-"الوادي الجديد",
-"بني سويف",
-"بورسعيد",
-"جنوب سيناء",
-"دمياط",
-"سوهاج",
-"شمال سيناء",
-"قنا",
-"كفر الشيخ",
-"مطروح"
+const governorates=[
+"أسوان","أسيوط","الإسكندرية","الإسماعيلية","الأقصر","البحر الأحمر",
+"البحيرة","الجيزة","الدقهلية","السويس","الشرقية","الغربية","الفيوم",
+"القاهرة","القليوبية","المنوفية","المنيا","الوادي الجديد","بني سويف",
+"بورسعيد","جنوب سيناء","دمياط","سوهاج","شمال سيناء","قنا","كفر الشيخ","مطروح"
 ];
 
 function showGovernorates(){
-
-const method=document.querySelector(
-'input[name="shippingMethod"]:checked'
-);
-
+const method=document.querySelector('input[name="shippingMethod"]:checked');
 const section=document.getElementById("governorateSection");
 const list=document.getElementById("governorateList");
 const priceBox=document.getElementById("shippingPrice");
-
-if(!method) return;
-
+if(!method)return;
 section.style.display="block";
-
 priceBox.textContent="";
 
 list.innerHTML=governorates.map(governorate=>{
-
-const price=method.value==="البريد المصري"
-?65
-:shippingPrices[governorate];
-
+const price=method.value==="البريد المصري"?65:shippingPrices[governorate];
 if(price===null){
-
-return `
-<label class="governorate-option unavailable">
-<input type="radio" disabled>
-<span>${governorate}</span>
-<small>لا يوجد توصيل منزلي بهذه الشركة</small>
-</label>
-`;
-
+return `<label class="governorate-option unavailable"><input type="radio" disabled><span>${governorate}</span><small>لا يوجد توصيل منزلي بهذه الشركة</small></label>`;
 }
-
-return `
-<label class="governorate-option">
-<input
-type="radio"
-name="customerGovernorate"
-value="${governorate}"
-onchange="updateShippingPrice();renderCart()"
->
-<span>${governorate}</span>
-<strong>${price} جنيه</strong>
-</label>
-`;
-
+return `<label class="governorate-option">
+<input type="radio" name="customerGovernorate" value="${governorate}" onchange="updateShippingPrice();renderCart()">
+<span>${governorate}</span><strong>${price} جنيه</strong>
+</label>`;
 }).join("");
-
 }
 
 function updateShippingPrice(){
-
-const method=document.querySelector(
-'input[name="shippingMethod"]:checked'
-);
-
-const governorate=document.querySelector(
-'input[name="customerGovernorate"]:checked'
-);
-
+const method=document.querySelector('input[name="shippingMethod"]:checked');
+const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
 const priceBox=document.getElementById("shippingPrice");
 
 if(!method||!governorate){
@@ -1823,12 +1480,9 @@ renderCart();
 return;
 }
 
-const price=method.value==="البريد المصري"
-?65
-:shippingPrices[governorate.value];
+const price=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
 
 if(method.value==="البريد المصري"){
-
 priceBox.innerHTML=`
 <div class="shipping-price">
 <strong>سعر الشحن: 65 جنيه</strong>
@@ -1836,30 +1490,18 @@ priceBox.innerHTML=`
 ⚠️ ملحوظة: إذا زاد وزن الشحنة عن 2 كيلو، تُضاف 10 جنيهات على سعر الشحن.
 سيتم تأكيد السعر النهائي بعد مراجعة الطلب ووزن الكتب.
 </p>
-</div>
-`;
-
+</div>`;
 }else{
-
 priceBox.textContent="سعر الشحن: "+price+" جنيه";
-
 }
 
-const booksTotal=Object.values(cart).reduce(
-(sum,item)=>sum+item.price*item.quantity,
-0
-);
-
+const booksTotal=Object.values(cart).reduce((sum,item)=>sum+item.price*item.quantity,0);
 const total=booksTotal+price;
-
 document.getElementById("cartTotal").textContent=total+" جنيه";
-
 }
 
 function checkoutOrder(event){
-
-if(event) event.preventDefault();
-
+if(event)event.preventDefault();
 const items=Object.values(cart);
 
 if(items.length===0){
@@ -1871,20 +1513,17 @@ const name=document.getElementById("customerName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
 const phone2=document.getElementById("customerPhone2").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
+
 const shippingMethod=document.querySelector('input[name="shippingMethod"]:checked');
 const selectedGovernorate=document.querySelector('input[name="customerGovernorate"]:checked');
+
 if(!shippingMethod||!selectedGovernorate){
 alert("من فضلك اختاري طريقة الشحن ومحافظتك.");
 return;
-}const booksTotal=items.reduce(
-(sum,item)=>sum+item.price*item.quantity,
-0
-);
+}
 
-const shippingCost=shippingMethod.value==="البريد المصري"
-?65
-:shippingPrices[selectedGovernorate.value];
-
+const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
+const shippingCost=shippingMethod.value==="البريد المصري"?65:shippingPrices[selectedGovernorate.value];
 const total=booksTotal+shippingCost;
 
 if(!name||!phone||!address){
@@ -1893,12 +1532,8 @@ return;
 }
 
 let message="مرحبًا NOVELLA، أريد تأكيد الطلب التالي:\n\n";
-
 items.forEach((item,index)=>{
-
-message+=
-`${index+1}- ${item.title} — الكمية: ${item.quantity} — ${item.price*item.quantity} جنيه\n`;
-
+message+=`${index+1}- ${item.title} — الكمية: ${item.quantity} — ${item.price*item.quantity} جنيه\n`;
 });
 
 message+=
@@ -1917,20 +1552,94 @@ ${shippingMethod.value==="البريد المصري"?"⚠️ ملحوظة: إذ�
 
 برجاء تأكيد توافر الكتب وتكلفة التوصيل.`;
 
-window.open(
-"https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),
-"_blank"
-);
-
+window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
 }
 
 // تشغيل الموقع
-
 updateCartCount();
 updateFavoritesCount();
 renderBooks(books);
 
-</script>
+let detailsReturnTo = "library";
+let lastOpenedSeriesIndex = null;
 
+function openBookDetails(title, source = "library") {
+    const book = books.find(b => b.title === title);
+
+    if (!book) return;
+
+    detailsReturnTo = source;
+
+    document.getElementById("categories").style.display = "none";
+    document.getElementById("library").style.display = "none";
+    document.getElementById("seriesPage").style.display = "none";
+    document.getElementById("bookDetailsPage").style.display = "block";
+
+    document.getElementById("bookDetailsContent").innerHTML = `
+        <div class="book-details-card">
+
+            <img class="details-cover" src="${book.image}" alt="${book.title}">
+
+            <div class="details-info">
+                <h2>${book.title}</h2>
+
+                <p class="details-author">
+                    تأليف: ${book.author || "غير محدد"}
+                </p>
+
+                <div class="details-publication">
+                    <p><strong>دار النشر:</strong> ${bookPublicationData[book.title]?.publisher || "غير محددة"}</p>
+                    <p><strong>عدد الصفحات:</strong> ${bookPublicationData[book.title]?.pages || "غير متاح حاليًا"}</p>
+                </div>
+
+                <h3 class="details-synopsis-title">نبذة عن القصة</h3>
+                <p class="details-description">
+                    ${book.description || "لا توجد نبذة موثقة متاحة عن الكتاب حاليًا."}
+                </p>
+                <p class="details-edition-note">ملحوظة: عدد الصفحات قد يختلف باختلاف الطبعة، والنسخ المعروضة في المتجر هاي كوبي.</p>
+
+                <div class="details-price">
+                    ${book.price} جنيه
+                </div>
+
+                ${book.warning ? `
+                    <p class="details-warning">${book.warning}</p>
+                ` : ""}
+
+               <div class="details-actions">
+
+    <button class="details-cart-btn"
+        onclick="addToCart(decodeURIComponent(this.dataset.title))"
+        data-title="${encodeURIComponent(book.title)}">
+        أضيفي للسلة 🛒
+    </button>
+
+<button class="details-fav-btn ${isFavorite(book.title) ? "active" : ""}"
+        onclick="toggleFavorite(decodeURIComponent(this.dataset.title))"
+        data-title="${encodeURIComponent(book.title)}">
+        ${isFavorite(book.title) ? "♥ إزالة من المفضلة" : "♡ أضيفي للمفضلة"}
+    </button>
+
+</div>
+            </div>
+
+        </div>
+    `;
+}
+
+function closeBookDetails() {
+    document.getElementById("bookDetailsPage").style.display = "none";
+
+    if (detailsReturnTo === "series") {
+        document.getElementById("categories").style.display = "none";
+        document.getElementById("library").style.display = "none";
+        document.getElementById("seriesPage").style.display = "block";
+        document.getElementById("seriesGrid").style.display = "none";
+        document.getElementById("seriesDetail").style.display = "block";
+    } else {
+        restoreMainPage();
+    }
+}
+</script>
 </body>
 </html>
