@@ -16,11 +16,25 @@
 --gold:#c6a36a;
 --cafe:#8b6b52;
 --text:#382b2d;
+--border:#eadfd4;
+--surface-alt:#f1e9df;
+--muted:#8c7779;
+--body-copy:#615457;
+}
+
+body.dark-mode{
+--cream:#171114;
+--white:#23191e;
+--text:#f4eae4;
+--border:#3a2930;
+--surface-alt:#1e1519;
+--muted:#c4b0b4;
+--body-copy:#dfd1d4;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
-body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text)}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);transition:background .25s,color .25s}
 a{text-decoration:none;color:inherit}
 
 .top-bar{background:var(--dark);color:white;text-align:center;padding:10px;font-size:14px}
@@ -28,14 +42,31 @@ a{text-decoration:none;color:inherit}
 
 header{
 background:var(--white);padding:17px 6%;display:flex;
-align-items:center;justify-content:space-between;gap:20px;
-flex-wrap:wrap;border-bottom:1px solid #eadfd4;
+align-items:center;justify-content:space-between;gap:14px;
+flex-wrap:wrap;border-bottom:1px solid var(--border);
+position:sticky;top:0;z-index:500;
 }
 
 .logo{color:var(--burgundy);font-size:30px;font-weight:800;letter-spacing:3px}
 nav{display:flex;gap:23px;flex-wrap:wrap}
 nav a{font-size:14px;font-weight:700}
 nav a:hover{color:var(--burgundy)}
+
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+.theme-toggle{
+background:var(--surface-alt);color:var(--burgundy);border:1px solid var(--border);
+border-radius:50%;width:42px;height:42px;font-size:19px;cursor:pointer;
+display:inline-flex;align-items:center;justify-content:center;transition:.25s;
+}
+body.dark-mode .theme-toggle{color:#f3d8a8}
+
+.sticky-wa-btn{
+display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+background:var(--burgundy);color:#fffdf9;border-radius:10px;padding:7px 12px;
+font-size:11px;font-weight:800;line-height:1.25;box-shadow:0 4px 12px #0002;
+}
+.sticky-wa-btn:hover{background:var(--dark)}
 
 .hero{background:linear-gradient(125deg,#3d1525,#792b48);color:white;text-align:center;padding:75px 20px}
 .hero h1{font-size:43px;letter-spacing:4px;margin-bottom:12px}
@@ -44,15 +75,16 @@ nav a:hover{color:var(--burgundy)}
 
 section{padding:55px 6%}
 .section-title{color:var(--burgundy);text-align:center;font-size:27px;margin-bottom:12px}
-.section-subtitle{text-align:center;color:#8c7779;margin-bottom:30px;font-size:14px}
+.section-subtitle{text-align:center;color:var(--muted);margin-bottom:30px;font-size:14px}
 
 .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
 
 .category{
-border:1px solid #e8d9cf;border-radius:12px;background:var(--white);
+border:1px solid var(--border);border-radius:12px;background:var(--white);
 padding:20px 8px;text-align:center;cursor:pointer;font-family:inherit;
 font-weight:700;color:var(--burgundy);font-size:15px;transition:.25s;
 }
+body.dark-mode .category{color:#f3d8a8}
 
 .new-arrivals-wrapper{display:flex;justify-content:center;width:100%;margin:0 auto 25px}
 
@@ -71,76 +103,106 @@ background:var(--cafe);color:white;border-color:var(--cafe);
 
 .category:last-child{grid-column:2/4;width:100%}
 
+.actions-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
 .all-books-btn{
-display:block;margin:28px auto 0;padding:13px 35px;
-background:var(--burgundy);color:white;border:none;border-radius:8px;
+padding:13px 35px;background:var(--burgundy);color:white;border:none;border-radius:8px;
 cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;
 }
 .series-main-btn{
-display:block;
-margin:12px auto 0;
-padding:13px 35px;
-background:var(--white);
-color:var(--burgundy);
-border:1px solid var(--burgundy);
-border-radius:8px;
-cursor:pointer;
-font-family:inherit;
-font-size:15px;
-font-weight:800;
-transition:.25s;
+padding:13px 35px;background:var(--white);color:var(--burgundy);
+border:1px solid var(--burgundy);border-radius:8px;cursor:pointer;
+font-family:inherit;font-size:15px;font-weight:800;transition:.25s;
 }
-
-.series-main-btn:hover{
-background:var(--burgundy);
-color:white;
-transform:translateY(-2px);
+.random-book-btn{
+padding:13px 26px;background:var(--cafe);color:white;border:none;border-radius:8px;
+cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;
 }
-.all-books-btn:hover{background:var(--dark);transform:translateY(-2px)}
+.series-main-btn:hover{background:var(--burgundy);color:white;transform:translateY(-2px)}
+.all-books-btn:hover,.random-book-btn:hover{background:var(--dark);transform:translateY(-2px)}
 
-.library{background:#f1e9df}
+.daily-spark{
+background:var(--white);border:1px solid var(--border);border-right:5px solid var(--gold);
+border-radius:14px;padding:20px 24px;margin:0 auto 26px;max-width:920px;
+box-shadow:0 4px 16px #4c28300e;
+}
+.daily-spark-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.daily-spark-tag{background:#f0e3d8;color:#681d35;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.daily-spark h3{color:var(--burgundy);font-size:19px}
+.daily-spark p{color:var(--body-copy);font-size:14px;line-height:1.9}
 
+.library{background:var(--surface-alt)}
+
+.filters-bar{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:28px}
 .search-box{
-display:block;width:min(100%,500px);margin:0 auto 30px;padding:14px 18px;
-border:1px solid #ddcfc4;border-radius:9px;background:white;
+width:min(100%,430px);padding:13px 18px;border:1px solid var(--border);
+border-radius:9px;background:var(--white);color:var(--text);
 font-family:inherit;font-size:14px;outline:none;
 }
-.search-box:focus{border-color:var(--burgundy)}
+.price-filter-wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.price-input{
+width:155px;padding:13px 14px;border:1px solid var(--border);
+border-radius:9px;background:var(--white);color:var(--text);font-family:inherit;font-size:14px;
+}
+.price-clear-btn{
+padding:12px 16px;border-radius:9px;border:1px solid var(--burgundy);
+background:transparent;color:var(--burgundy);font-family:inherit;font-weight:700;cursor:pointer;
+}
 
 .books-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 
 .book-card{
 background:var(--white);border-radius:13px;overflow:hidden;
-border:1px solid #e9ded5;box-shadow:0 4px 15px #4c28300c;
+border:1px solid var(--border);box-shadow:0 4px 15px #4c28300c;
 transition:.25s;display:flex;flex-direction:column;position:relative;
 }
 .book-card:hover{transform:translateY(-5px);box-shadow:0 10px 24px #4c28301c}
 
-.book-cover{width:100%;height:260px;object-fit:contain;background:#eee6dc;padding:10px}
+.book-cover{width:100%;height:260px;object-fit:contain;background:var(--surface-alt);padding:10px}
 .book-info{padding:15px;display:flex;flex-direction:column;flex:1}
 .book-info h3{color:var(--burgundy);font-size:17px;margin-bottom:5px}
-.author{font-size:12px;color:#8c7779;margin-bottom:8px}
+body.dark-mode .book-info h3{color:#f3d8a8}
+.author{font-size:12px;color:var(--muted);margin-bottom:8px}
 .series-label{display:inline-block;background:#f0e3d8;color:#71364b;border-radius:5px;padding:5px 8px;font-size:11px;font-weight:800;margin-bottom:10px;width:fit-content}
 .warning{color:#c52222;background:#fff0ed;border-right:3px solid #c52222;padding:7px 8px;font-size:11px;line-height:1.8;font-weight:800;margin-bottom:10px}
-.description{font-size:12px;line-height:2;color:#615457;margin-bottom:15px}
+.description{font-size:12px;line-height:2;color:var(--body-copy);margin-bottom:15px}
 .book-bottom{margin-top:auto}
 .price{color:var(--burgundy);font-weight:800;font-size:17px;margin-bottom:12px}
-.order-btn{display:block;text-align:center;background:var(--burgundy);color:white;padding:10px;border-radius:7px;font-size:13px;font-weight:700}
-.order-btn:hover{background:var(--dark)}
-.empty-message{text-align:center;color:#806e70;padding:30px;display:none}
+body.dark-mode .price{color:#f3d8a8}
+.empty-message{text-align:center;color:var(--muted);padding:30px;display:none}
 
 .favorite-btn{
 position:absolute;top:12px;right:12px;width:38px;height:38px;
-border:0;border-radius:50%;background:#fffdf9;color:#681d35;
+border:0;border-radius:50%;background:var(--white);color:#681d35;
 font-size:23px;cursor:pointer;z-index:5;box-shadow:0 2px 8px #0002;
 }
 .favorite-btn.active{background:#681d35;color:white}
 
-.favorites-toggle{background:#f0e3d8;color:#681d35;border:1px solid #e4d1c4;border-radius:8px;padding:10px 14px;font-family:inherit;font-weight:800;cursor:pointer}
-.favorites-toggle span{background:#681d35;color:white;border-radius:50%;padding:1px 7px;margin-right:4px}
+.top-favorites-btn{
+display:flex;align-items:center;justify-content:center;gap:8px;
+padding:10px 17px;border:1px solid var(--border);border-radius:30px;
+background:var(--white);color:var(--burgundy);font-family:inherit;font-size:14px;
+font-weight:700;cursor:pointer;transition:all .25s ease;
+}
+.top-favorites-btn:hover{background:var(--burgundy);color:#fff}
+#favoritesCount{min-width:21px;height:21px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--burgundy);color:#fff;font-size:11px}
+
+.reviews-section{background:var(--cream)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px}
+.review-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 4px 14px #4c28300a}
+.review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.review-stars{color:#d49b27;font-size:16px}
+.review-form{
+max-width:680px;margin:auto;background:var(--white);border:1px solid var(--border);
+border-radius:14px;padding:22px;display:grid;gap:12px;
+}
+.review-form input,.review-form select,.review-form textarea{
+width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;
+background:var(--cream);color:var(--text);font-family:inherit;font-size:14px;
+}
 
 .about{text-align:center;background:var(--white)}
-.about p{max-width:650px;margin:auto;line-height:2.2;color:#76666a;font-size:14px}
+.about p{max-width:650px;margin:auto;line-height:2.2;color:var(--body-copy);font-size:14px}
 
 footer{background:var(--dark);color:white;text-align:center;padding:28px 15px;font-size:13px;line-height:2.2}
 footer span{color:#e4c18a}
@@ -169,144 +231,78 @@ overflow:auto;border-radius:15px;padding:22px;box-shadow:0 15px 50px #0003;
 
 .cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .cart-head h2{color:var(--burgundy);font-size:23px}
-.cart-close{border:0;background:#f1e9df;color:var(--burgundy);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
-.cart-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid #eadfd4}
+.cart-close{border:0;background:var(--surface-alt);color:var(--burgundy);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
 .cart-item h3{font-size:14px;color:var(--burgundy);margin-bottom:5px}
-.cart-item small{color:#806e70}
+.cart-item small{color:var(--muted)}
 .cart-actions{display:flex;align-items:center;gap:8px;margin-top:8px}
 .qty-btn,.remove-btn{border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit;font-weight:800}
 .qty-btn{background:#f0e3d8;color:var(--burgundy)}
 .remove-btn{background:#fff0ed;color:#b42318}
-.cart-total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;color:var(--burgundy);padding:18px 0}
-.cart-empty{text-align:center;color:#806e70;padding:25px 5px}
+.cart-total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;color:var(--burgundy);padding:12px 0}
+.cart-empty{text-align:center;color:var(--muted);padding:25px 5px}
 
 .checkout-fields{display:grid;gap:10px;margin:10px 0 15px}
-.checkout-fields input,.checkout-fields textarea{width:100%;padding:11px;border:1px solid #ddcfc4;border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
+.checkout-fields input,.checkout-fields textarea,.gift-box textarea,.gift-box select{
+width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;
+font-family:inherit;font-size:14px;background:var(--cream);color:var(--text);
+}
+.gift-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0;display:grid;gap:10px}
+.shipping-choice{margin:12px 0}
+.shipping-method{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin-top:8px;cursor:pointer}
+.governorate-option{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px}
 .checkout-btn{display:block;text-align:center;background:#168447;color:#fff;padding:13px;border-radius:8px;font-family:inherit;font-weight:800;border:0;width:100%;cursor:pointer}
-.checkout-note{font-size:11px;color:#806e70;line-height:1.8;margin-top:9px}
+.checkout-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:9px}
 
-/* صفحة سلاسل الروايات */
-
-.series-page{
-background:var(--cream);
-min-height:400px;
+.thank-you-card{
+max-width:620px;margin:40px auto;background:var(--white);border:1px solid var(--border);
+border-radius:18px;padding:34px 26px;text-align:center;box-shadow:0 10px 28px #4c283016;
+}
+.order-code-box{
+display:inline-block;margin:18px 0;padding:12px 24px;border-radius:10px;
+background:var(--surface-alt);border:2px dashed var(--gold);color:var(--burgundy);
+font-size:26px;font-weight:800;letter-spacing:2px;
 }
 
-.series-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:22px;
-}
+.series-page{background:var(--cream);min-height:400px}
+.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.series-card{background:var(--white);border:1px solid var(--border);border-radius:13px;overflow:hidden;cursor:pointer;transition:.25s;box-shadow:0 4px 15px #4c28300c}
+.series-card:hover{transform:translateY(-6px);box-shadow:0 10px 24px #4c28301c}
+.series-card img{width:100%;height:240px;object-fit:contain;padding:12px;background:var(--surface-alt)}
+.series-card-info{padding:15px;text-align:center}
+.series-card-info h3{color:var(--burgundy);font-size:17px;margin-bottom:7px}
+.series-card-info p{color:var(--muted);font-size:12px;line-height:1.9}
+.series-open-btn{margin-top:12px;width:100%;padding:10px;background:var(--burgundy);color:white;border:0;border-radius:7px;font-family:inherit;font-weight:800;cursor:pointer}
+.series-back-btn,.details-back-btn{background:var(--cafe);color:white;border:0;padding:11px 22px;border-radius:8px;font-family:inherit;font-weight:800;cursor:pointer;margin-bottom:25px}
+.series-detail-head{text-align:center;margin-bottom:30px}
+.series-detail-head h2{color:var(--burgundy);font-size:25px;margin-bottom:10px}
+.series-detail-head p{color:var(--body-copy);line-height:2;font-size:14px;max-width:700px;margin:auto}
+.series-books-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 
-.series-card{
-background:var(--white);
-border:1px solid #e8d9cf;
-border-radius:13px;
-overflow:hidden;
-cursor:pointer;
-transition:.25s;
-box-shadow:0 4px 15px #4c28300c;
-}
-
-.series-card:hover{
-transform:translateY(-6px);
-box-shadow:0 10px 24px #4c28301c;
-}
-
-.series-card img{
-width:100%;
-height:240px;
-object-fit:contain;
-padding:12px;
-background:#eee6dc;
-}
-
-.series-card-info{
-padding:15px;
-text-align:center;
-}
-
-.series-card-info h3{
-color:var(--burgundy);
-font-size:17px;
-margin-bottom:7px;
-}
-
-.series-card-info p{
-color:#8c7779;
-font-size:12px;
-line-height:1.9;
-}
-.series-open-btn{
-margin-top:12px;
-width:100%;
-padding:10px;
-background:var(--burgundy);
-color:white;
-border:0;
-border-radius:7px;
-font-family:inherit;
-font-weight:800;
-cursor:pointer;
-}
-
-.series-open-btn:hover{
-background:var(--dark);
-}
-
-.series-back-btn{
-background:var(--cafe);
-color:white;
-border:0;
-padding:11px 22px;
-border-radius:8px;
-font-family:inherit;
-font-weight:800;
-cursor:pointer;
-margin-bottom:25px;
-}
-
-.series-detail-head{
-text-align:center;
-margin-bottom:30px;
-}
-
-.series-detail-head h2{
-color:var(--burgundy);
-font-size:25px;
-margin-bottom:10px;
-}
-
-.series-detail-head p{
-color:#76666a;
-line-height:2;
-font-size:14px;
-max-width:700px;
-margin:auto;
-}
-
-.series-books-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:20px;
-}
+.book-details-page{background:var(--cream);min-height:500px;padding:45px 6%}
+.book-details-card{max-width:950px;margin:auto;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:30px;display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:35px;box-shadow:0 8px 25px #4c283012}
+.details-cover{width:100%;max-height:460px;object-fit:contain;border-radius:10px;background:var(--surface-alt);padding:12px}
+.details-info h2{color:var(--burgundy);font-size:27px;margin-bottom:8px}
+.details-author{color:var(--muted);font-size:14px;margin-bottom:18px}
+.details-publication{display:grid;gap:9px;margin:18px 0;padding:15px 17px;background:var(--surface-alt);border-right:4px solid var(--gold);border-radius:9px;color:var(--body-copy);font-size:14px}
+.details-publication strong{color:var(--burgundy)}
+.details-synopsis-title{color:var(--burgundy);font-size:18px;margin-top:20px}
+.details-edition-note{color:var(--muted);font-size:12px;line-height:1.9;margin-top:12px}
+.details-description{color:var(--body-copy);font-size:14px;line-height:2.3;margin:20px 0}
+.details-price{color:var(--burgundy);font-size:24px;font-weight:800;margin:20px 0}
+.details-actions{display:flex;gap:10px;flex-wrap:wrap}
+.details-actions button{flex:1;min-width:140px;padding:13px;border:0;border-radius:8px;font-family:inherit;font-weight:800;cursor:pointer}
+.details-cart-btn{background:var(--burgundy);color:white}
+.details-fav-btn{background:#f0e3d8;color:var(--burgundy)}
+.details-fav-btn.active{background:#681d35 !important;color:#ffffff !important}
 
 @media(max-width:900px){
-.series-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.series-books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.books-grid,.series-books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.series-grid,.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-@media(max-width:600px){
-.series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.series-card img{height:170px}
-.series-card-info{padding:10px}
-.series-card-info h3{font-size:13px}
-.series-card-info p{font-size:11px}
-.series-books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:650px){
+.book-details-card{grid-template-columns:1fr;padding:18px;gap:20px}
 }
-
-@media(max-width:900px){.books-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
 @media(max-width:600px){
 header{justify-content:center;text-align:center}
 nav{justify-content:center;gap:13px}
@@ -314,197 +310,9 @@ nav{justify-content:center;gap:13px}
 section{padding:40px 5%}
 .categories{grid-template-columns:repeat(2,minmax(0,1fr))}
 .category:last-child{grid-column:1/3;width:85%;justify-self:center}
-.books-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.books-grid,.series-books-grid,.series-grid,.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .book-cover{height:190px}
-.book-info{padding:11px}
-.book-info h3{font-size:14px}
-.description{font-size:11px}
-.new-arrivals-category{width:90%}
 }
-
-/* المفضلة */
-
-#booksGrid.favorites-mode{padding:18px;background:#f5eee4;border:1px solid #e8d9c8;border-radius:18px}
-.favorites-mode .book-card{background:#fffaf1;border:1px solid #e5d6c5;border-radius:5px;padding:9px;box-shadow:2px 5px 12px #6b3d3518;transition:transform .3s,box-shadow .3s}
-.favorites-mode .book-card:nth-child(odd){transform:rotate(-1deg)}
-.favorites-mode .book-card:nth-child(even){transform:rotate(1deg)}
-.favorites-mode .book-card:hover{transform:rotate(0deg) translateY(-6px);box-shadow:0 10px 22px #6b3d3528}
-.favorites-mode .book-cover{background:#eee3d5;border:1px solid #e8d9c8;border-radius:3px}
-.favorites-mode .book-info{padding:13px 8px 8px}
-.favorites-mode .book-info h3{color:#681d35}
-.favorites-mode .favorite-btn{background:#681d35;color:#fffaf1;box-shadow:0 3px 10px #681d3533}
-.favorites-mode .favorite-btn:hover{transform:scale(1.12);background:#8b2948}
-#booksGrid.favorites-mode:empty{background:#f5eee4}
-
-.favorites-mode .favorite-btn{
-width:44px;height:44px;top:14px;right:14px;border:2px solid #fffaf1;
-border-radius:50%;background:#fffaf1;color:#681d35;font-size:27px;
-display:flex;align-items:center;justify-content:center;
-box-shadow:0 3px 12px #4b243022;transition:all .3s ease;
-}
-.favorites-mode .favorite-btn.active{background:#681d35;color:#fffaf1;border-color:#681d35}
-.favorites-mode .favorite-btn:hover{transform:scale(1.13) rotate(-8deg)}
-
-.top-favorites-btn{
-display:flex;align-items:center;justify-content:center;gap:8px;
-padding:10px 17px;border:1px solid #e4cfc1;border-radius:30px;
-background:#fff8ef;color:#681d35;font-family:inherit;font-size:14px;
-font-weight:700;cursor:pointer;box-shadow:0 3px 10px #681d3510;transition:all .3s ease;
-}
-.top-favorites-btn:hover{background:#681d35;color:#fffaf1;transform:translateY(-3px);box-shadow:0 6px 14px #681d3525}
-.top-fav-heart{font-size:20px;line-height:1}
-#favoritesCount{min-width:21px;height:21px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#681d35;color:#fffaf1;font-size:11px}
-.top-favorites-btn:hover #favoritesCount{background:#fffaf1;color:#681d35}
-
-
-/* صفحة تفاصيل الكتاب */
-
-.book-details-page{
-background:var(--cream);
-min-height:500px;
-padding:45px 6%;
-}
-
-.details-back-btn{
-background:var(--cafe);
-color:white;
-border:0;
-padding:11px 22px;
-border-radius:8px;
-font-family:inherit;
-font-weight:800;
-cursor:pointer;
-margin-bottom:30px;
-}
-
-.book-details-card{
-max-width:950px;
-margin:auto;
-background:var(--white);
-border:1px solid #e8d9cf;
-border-radius:18px;
-padding:30px;
-display:grid;
-grid-template-columns:minmax(220px,330px) 1fr;
-gap:35px;
-box-shadow:0 8px 25px #4c283012;
-}
-
-.details-cover{
-width:100%;
-max-height:460px;
-object-fit:contain;
-border-radius:10px;
-background:#eee6dc;
-padding:12px;
-}
-
-.details-info h2{
-color:var(--burgundy);
-font-size:27px;
-margin-bottom:8px;
-}
-
-.details-author{
-color:#8c7779;
-font-size:14px;
-margin-bottom:18px;
-}
-
-.details-publication{
-display:grid;
-gap:9px;
-margin:18px 0;
-padding:15px 17px;
-background:#f5eee6;
-border-right:4px solid var(--gold);
-border-radius:9px;
-color:#615457;
-font-size:14px;
-}
-.details-publication strong{color:var(--burgundy)}
-.details-synopsis-title{
-color:var(--burgundy);
-font-size:18px;
-margin-top:20px;
-}
-.details-edition-note{
-color:#927f78;
-font-size:12px;
-line-height:1.9;
-margin-top:12px;
-}
-.details-description{
-color:#615457;
-font-size:14px;
-line-height:2.3;
-margin:20px 0;
-}
-
-.details-price{
-color:var(--burgundy);
-font-size:24px;
-font-weight:800;
-margin:20px 0;
-}
-
-.details-actions{
-display:flex;
-gap:10px;
-flex-wrap:wrap;
-}
-
-.details-actions button{
-flex:1;
-min-width:140px;
-padding:13px;
-border:0;
-border-radius:8px;
-font-family:inherit;
-font-weight:800;
-cursor:pointer;
-}
-
-.details-cart-btn{
-background:var(--burgundy);
-color:white;
-}
-
-.details-fav-btn{
-background:#f0e3d8;
-color:var(--burgundy);
-transition:0.3s;
-}
-
-.details-fav-btn.active{
-background:#681d35 !important;
-color:#ffffff !important;
-border:2px solid #681d35 !important;
-}
-
-.details-warning{
-margin-top:15px;
-}
-
-@media(max-width:650px){
-.book-details-card{
-grid-template-columns:1fr;
-padding:18px;
-gap:20px;
-}
-
-.details-cover{
-width:min(100%,280px);
-height:350px;
-margin:auto;
-}
-
-.details-info h2{
-font-size:22px;
-}
-}
-
-
 </style>
 </head>
 
@@ -521,12 +329,20 @@ font-size:22px;
 <a href="#home">الرئيسية</a>
 <a href="#categories">الأقسام</a>
 <a href="#library">المكتبة</a>
+<a href="#reviewsSection">آراء عملائنا</a>
 <a href="#about">عن المتجر</a>
 </nav>
+<div class="header-actions">
+<button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
 <button class="cart-toggle" onclick="openCart()">🛒 السلة <span id="cartCount">0</span></button>
 <button class="top-favorites-btn" onclick="showFavorites()">
 <span class="top-fav-heart">♡</span><span>مفضلتي</span><span id="favoritesCount">0</span>
 </button>
+<a class="sticky-wa-btn" href="https://wa.me/201145049326" target="_blank" rel="noopener">
+<span>💬 WhatsApp</span>
+<span>اسألينا قبل ما تشتري</span>
+</a>
+</div>
 </header>
 
 <section class="hero" id="home">
@@ -553,191 +369,71 @@ font-size:22px;
 <button class="category" onclick="filterCategory('English Books',this)">English Books</button>
 <button class="category" onclick="filterCategory('تطوير الذات',this)">تطوير الذات</button>
 <button class="category" onclick="filterCategory('جريمة وتحقيق',this)">جريمة وتحقيق</button>
-<button class="category" onclick="filterCategory('كتب مترجمة',this)">كتب مترجمة</button>
+<button class="category" onclick="filterCategory('الكتب المترجمة',this)">الكتب المترجمة</button>
 </div>
 
+<div class="actions-row">
 <button class="all-books-btn" onclick="showAllBooks()">عرض كل الكتب</button>
-
-<button class="series-main-btn" onclick="showSeriesPage()">
-سلاسل الروايات ✦
-</button>
+<button class="series-main-btn" onclick="showSeriesPage()">سلاسل الروايات ✦</button>
+<button type="button" class="random-book-btn" onclick="pickRandomBook()">🎲 مش عارفة أقرأ إيه؟</button>
+</div>
 </section>
 
 <section id="seriesPage" class="series-page" style="display:none;">
-
-    <button class="series-back-btn" onclick="restoreMainPage()">
-← العودة للمتجر
-</button>
-
+<button class="series-back-btn" onclick="restoreMainPage()">← العودة للمتجر</button>
 <h2 class="section-title">سلاسل الروايات</h2>
 <p class="section-subtitle">رحلات طويلة وحكايات لا تنتهي بين أجزاء السلاسل المفضلة</p>
-
 <div id="seriesGrid" class="series-grid"></div>
-
 <div id="seriesDetail" style="display:none;">
 <button class="series-back-btn" onclick="backToSeries()">← العودة إلى السلاسل</button>
-
 <div id="seriesDetailContent"></div>
 </div>
-
 </section>
 
 <section id="bookDetailsPage" class="book-details-page" style="display:none;">
+<button class="details-back-btn" onclick="closeBookDetails()">← العودة</button>
+<div id="bookDetailsContent"></div>
+</section>
 
-    <button class="details-back-btn" onclick="closeBookDetails()">
-        ← العودة
-    </button>
-
-    <div id="bookDetailsContent"></div>
-
+<section id="thankYouPage" class="book-details-page" style="display:none;">
+<div class="thank-you-card" id="thankYouContent"></div>
 </section>
 
 <section class="library" id="library">
+<div class="daily-spark" id="dailySpark"></div>
 <h2 class="section-title" id="libraryTitle">مكتبة NOVELLA</h2>
 <p class="section-subtitle">اختار كتابك القادم واستعد لرحلة مختلفة</p>
-<input class="search-box" id="searchInput" type="text" placeholder="ابحث عن اسم الكتاب أو المؤلف..." oninput="searchBooks()">
+
+<div class="filters-bar">
+<input class="search-box" id="searchInput" type="text" placeholder="ابحث عن اسم الكتاب أو المؤلف..." oninput="applyFilters()">
+<div class="price-filter-wrap">
+<input class="price-input" id="maxPriceInput" type="number" min="0" placeholder="أقصى سعر (جنيه)" oninput="applyFilters()">
+<button type="button" class="price-clear-btn" onclick="clearPriceFilter()">إلغاء فلتر السعر</button>
+</div>
+</div>
+
 <div class="books-grid" id="booksGrid"></div>
 <p class="empty-message" id="emptyMessage">مفيش كتب مطابقة للبحث.</p>
 </section>
 
-<div class="cart-toast" id="cartToast" role="status" aria-live="polite">تمت الإضافة إلى السلة بنجاح ✓</div>
+<section class="reviews-section" id="reviewsSection">
+<h2 class="section-title">آراء عملائنا</h2>
+<p class="section-subtitle">تجارب قرّاء NOVELLA مع الكتب والتغليف والتوصيل</p>
+<div class="reviews-grid" id="reviewsGrid"></div>
 
-<div class="cart-overlay" id="cartOverlay" onclick="closeCartOnBackdrop(event)">
-<div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-<div class="cart-head">
-<h2 id="cartTitle">🛒 سلة مشترياتك</h2>
-<button class="cart-close" onclick="closeCart()" aria-label="إغلاق">×</button>
-</div>
-<div id="cartItems"></div>
-<div class="cart-summary">
-<div class="cart-total"><span>إجمالي الكتب</span><span id="booksTotal">0 جنيه</span></div>
-<div class="cart-total"><span>سعر التوصيل</span><span id="cartShipping">لم يتم الاختيار</span></div>
-<div class="cart-total final-total"><strong>الإجمالي الكلي</strong><strong id="cartTotal">0 جنيه</strong></div>
-</div>
-<div class="checkout-fields">
-<input id="customerName" type="text" placeholder="اسمك بالكامل *">
-<input id="customerPhone" type="tel" placeholder="رقم الهاتف الأساسي *" required>
-background:#681d35 !important;
-color:#ffffff !important;
-border:2px solid #681d35 !important;
-}
-
-.details-warning{
-margin-top:15px;
-}
-
-@media(max-width:650px){
-.book-details-card{
-grid-template-columns:1fr;
-padding:18px;
-gap:20px;
-}
-
-.details-cover{
-width:min(100%,280px);
-height:350px;
-margin:auto;
-}
-
-.details-info h2{
-font-size:22px;
-}
-}
-
-
-</style>
-</head>
-
-<body>
-
-<div class="top-bar">
-للطلب والاستفسار تواصلوا معنا عبر واتساب:
-<a href="https://wa.me/201145049326" target="_blank">01145049326</a>
-</div>
-
-<header>
-<a href="#" class="logo">NOVELLA</a>
-<nav>
-<a href="#home">الرئيسية</a>
-<a href="#categories">الأقسام</a>
-<a href="#library">المكتبة</a>
-<a href="#about">عن المتجر</a>
-</nav>
-<button class="cart-toggle" onclick="openCart()">🛒 السلة <span id="cartCount">0</span></button>
-<button class="top-favorites-btn" onclick="showFavorites()">
-<span class="top-fav-heart">♡</span><span>مفضلتي</span><span id="favoritesCount">0</span>
-</button>
-</header>
-
-<section class="hero" id="home">
-<h1>NOVELLA</h1>
-<div class="gold-line"></div>
-<p>كل كتاب حكاية، وكل حكاية عالم جديد ينتظرك.</p>
-<p>اكتشف روايتك القادمة بين صفحاتنا.</p>
-</section>
-
-<section id="categories">
-<h2 class="section-title">تصفّح الأقسام</h2>
-<p class="section-subtitle">اختار القسم اللي بتحبه واكتشف حكايات جديدة</p>
-
-<div class="new-arrivals-wrapper">
-<button class="category new-arrivals-category" onclick="showNewArrivals(this)">✦ وصل حديثًا ✦</button>
-</div>
-
-<div class="categories">
-<button class="category" onclick="filterCategory('فانتازيا',this)">فانتازيا</button>
-<button class="category" onclick="filterCategory('رعب',this)">رعب</button>
-<button class="category" onclick="filterCategory('دارك رومانس',this)">دارك رومانس</button>
-<button class="category" onclick="filterCategory('رومانس',this)">رومانس</button>
-<button class="category" onclick="filterCategory('كتب دينية',this)">كتب دينية</button>
-<button class="category" onclick="filterCategory('English Books',this)">English Books</button>
-<button class="category" onclick="filterCategory('تطوير الذات',this)">تطوير الذات</button>
-<button class="category" onclick="filterCategory('جريمة وتحقيق',this)">جريمة وتحقيق</button>
-<button class="category" onclick="filterCategory('كتب مترجمة',this)">كتب مترجمة</button>
-</div>
-
-<button class="all-books-btn" onclick="showAllBooks()">عرض كل الكتب</button>
-
-<button class="series-main-btn" onclick="showSeriesPage()">
-سلاسل الروايات ✦
-</button>
-</section>
-
-<section id="seriesPage" class="series-page" style="display:none;">
-
-    <button class="series-back-btn" onclick="restoreMainPage()">
-← العودة للمتجر
-</button>
-
-<h2 class="section-title">سلاسل الروايات</h2>
-<p class="section-subtitle">رحلات طويلة وحكايات لا تنتهي بين أجزاء السلاسل المفضلة</p>
-
-<div id="seriesGrid" class="series-grid"></div>
-
-<div id="seriesDetail" style="display:none;">
-<button class="series-back-btn" onclick="backToSeries()">← العودة إلى السلاسل</button>
-
-<div id="seriesDetailContent"></div>
-</div>
-
-</section>
-
-<section id="bookDetailsPage" class="book-details-page" style="display:none;">
-
-    <button class="details-back-btn" onclick="closeBookDetails()">
-        ← العودة
-    </button>
-
-    <div id="bookDetailsContent"></div>
-
-</section>
-
-<section class="library" id="library">
-<h2 class="section-title" id="libraryTitle">مكتبة NOVELLA</h2>
-<p class="section-subtitle">اختار كتابك القادم واستعد لرحلة مختلفة</p>
-<input class="search-box" id="searchInput" type="text" placeholder="ابحث عن اسم الكتاب أو المؤلف..." oninput="searchBooks()">
-<div class="books-grid" id="booksGrid"></div>
-<p class="empty-message" id="emptyMessage">مفيش كتب مطابقة للبحث.</p>
+<form class="review-form" onsubmit="addReview(event)">
+<h3 style="color:var(--burgundy)">أضيفي رأيك</h3>
+<input id="reviewerName" type="text" placeholder="اسمك *" required>
+<select id="reviewRating" aria-label="التقييم بالنجوم">
+<option value="5">★★★★★ (5/5)</option>
+<option value="4">★★★★☆ (4/5)</option>
+<option value="3">★★★☆☆ (3/5)</option>
+<option value="2">★★☆☆☆ (2/5)</option>
+<option value="1">★☆☆☆☆ (1/5)</option>
+</select>
+<textarea id="reviewText" rows="3" placeholder="اكتبي رأيك في تجربتك مع NOVELLA *" required></textarea>
+<button type="submit" class="add-cart-btn">نشر التقييم</button>
+</form>
 </section>
 
 <div class="cart-toast" id="cartToast" role="status" aria-live="polite">تمت الإضافة إلى السلة بنجاح ✓</div>
@@ -760,6 +456,20 @@ font-size:22px;
 <input id="customerPhone2" type="tel" placeholder="رقم هاتف آخر (اختياري)">
 <textarea id="customerAddress" rows="2" placeholder="عنوان التوصيل *"></textarea>
 </div>
+
+<div class="gift-box">
+<label>
+<input type="checkbox" id="isGiftCheckbox" onchange="toggleGiftFields()">
+<strong>الطلب ده هدية لشخص؟ 🎁</strong>
+</label>
+<div id="giftFields" style="display:none;display:grid;gap:8px;">
+<select id="giftBookSelect" aria-label="اختاري الكتاب المهدى">
+<option value="كل الكتب في الطلب">كل الكتب في الطلب</option>
+</select>
+<textarea id="giftMessage" rows="2" placeholder="اكتبي رسالة قصيرة لصاحب الهدية..."></textarea>
+</div>
+</div>
+
 <div class="shipping-choice">
 <h3>🚚 اختاري طريقة الشحن</h3>
 <label class="shipping-method">
@@ -779,7 +489,7 @@ font-size:22px;
 <div id="shippingPrice"></div>
 </div>
 <button class="checkout-btn" onclick="checkoutOrder(event)">تأكيد الطلب عبر واتساب</button>
-<p class="checkout-note">سيتم فتح واتساب برسالة تحتوي على الكتب والكميات والإجمالي. راجعي الطلب ثم اضغطي إرسال.</p>
+<p class="checkout-note">سيتم فتح واتساب برسالة تحتوي على رقم الطلب والكتب والكميات والإجمالي.</p>
 </div>
 </div>
 
@@ -803,993 +513,550 @@ const whatsappNumber="201145049326";
 
 const books=[
 // مريم الحيسي
-{
-title:"إنني أتعفن رعبًا",author:"مريم الحيسي",categories:["رعب"],price:115,
-image:"https://cdn.salla.sa/ywmwO/d8ebc103-d78d-4fb7-96ad-a72cf8946bcb-1000x1000-hPa3VP6Uq6XipHw4siuJKjqwVtr7BzM1wkf63mB3.jpg",
-description:"ماريا فتاة تطاردها كوابيس مرعبة لا تستطيع التخلص منها، وبعد فشل محاولاتها للعلاج تقرر تحويل أحلامها المفزعة إلى لوحات فنية. تمر السنوات وتصبح رسامة مشهورة، إلى أن تبدأ الكوابيس المرسومة على لوحاتها في التحول إلى جرائم قتل حقيقية! فهل تستطيع إيقاف ما أطلقته بيديها؟"
-},
-{
-title:"أكتب حتى لا يأكلني الشيطان",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,
-image:"https://i.ebayimg.com/images/g/IvQAAOSw8M5nNj~H/s-l1200.jpg",
-description:"ماريانا كاتبة روايات رعب شهيرة، اعتادت أن تصنع الخوف بين صفحات كتبها، حتى تجد نفسها فجأة أسيرة رجل غامض يُلقّب بالشيطان. يمنحها خيارًا واحدًا للنجاة: أن تكتب له أكثر القصص رعبًا وإلا سيكون مصيرها الموت. تتحول الكتابة من شغف إلى معركة للبقاء."
-},
-{
-title:"أكتب حتى لا أصاب بالجنون",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,
-image:"https://i0.wp.com/ketabklbabk.com/wp-content/uploads/2026/01/%D8%A3%D9%83%D8%AA%D8%A8-%D8%AD%D8%AA%D9%89-%D9%84%D8%A7-%D8%A3%D8%B5%D8%A7%D8%A8-%D8%A8%D8%A7%D9%84%D8%AC%D9%86%D9%88%D9%86.png?fit=800%2C800&ssl=1",
-description:"تعود ماريان في الجزء الثاني لتجد نفسها غارقة في عالم تتلاشى فيه الحدود بين الحقيقة والخيال. تفتح أمامها أبواب مملكة الخوف، حيث الممالك الثماني وأسرار الملك ديموس وشقيقه فوبوس، بينما تزداد رحلتها تعقيدًا مع انكشاف أسرار عائلتها."
-},
-{
-title:"أكتب حتى لا أنكسر",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,
-image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/9ec91386-f5e9-48b2-8cae-c59d380c5f5c.jpg",
-description:"تصل رحلة ماريان إلى مرحلة أكثر ظلمة، بعدما تنكشف أمامها أسرار مرعبة عن العالم الذي وجدت نفسها أسيرة له، وأسرار والدتها سارة. وبين جحيم ويليام والملك ديموس ومحاولاتها المستمرة للنجاة، تجد ماريان نفسها أمام اختبار يفوق قدرتها على الاحتمال."
-},
-{
-title:"بيتشيني",author:"مريم الحيسي",categories:["رعب"],price:115,
-image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/5b388c2f-e828-4f78-8b27-3bff6ce6d604-thumbnail-1000x1000-70.jpg",
-description:"ظل ليس قاتلًا، لكنه يمتلك هواية لا تشبه أي هواية أخرى؛ يجمع جثث الموتى ويعتني بها ويحلم بإنقاذها من النسيان. حتى يشتري يومًا جثة مجهولة من موقع غامض، ليفاجأ بأنها بلا ملامح! ومنذ تلك اللحظة تنقلب حياته."
-},
-{
-title:"نامت الأعين واستيقظت الوحوش",author:"مريم الحيسي",categories:["رعب"],price:135,
-image:"https://assets.kenzz.com/products/213813/zz-10.jpeg",
-description:"في عالم ظن فيه البشر أن الكوابيس تنتهي بمجرد الاستيقاظ، يظهر اختراع غامض يكشف ما لم يكن ينبغي رؤيته، ثم ينتشر فيروس يقلب حياة الجميع إلى جحيم. لا يعود المصابون بشرًا كما كانوا؛ إنهم الجاثومون، أجساد تسكنها أرواح الكوابيس."
-},
+{title:"إنني أتعفن رعبًا",author:"مريم الحيسي",categories:["رعب"],price:115,image:"https://cdn.salla.sa/ywmwO/d8ebc103-d78d-4fb7-96ad-a72cf8946bcb-1000x1000-hPa3VP6Uq6XipHw4siuJKjqwVtr7BzM1wkf63mB3.jpg",description:"ماريا فتاة تطاردها كوابيس مرعبة لا تستطيع التخلص منها، وبعد فشل محاولاتها للعلاج تقرر تحويل أحلامها المفزعة إلى لوحات فنية. تمر السنوات وتصبح رسامة مشهورة، إلى أن تبدأ الكوابيس المرسومة على لوحاتها في التحول إلى جرائم قتل حقيقية! فهل تستطيع إيقاف ما أطلقته بيديها؟"},
+{title:"أكتب حتى لا يأكلني الشيطان",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,image:"https://i.ebayimg.com/images/g/IvQAAOSw8M5nNj~H/s-l1200.jpg",description:"ماريانا كاتبة روايات رعب شهيرة، اعتادت أن تصنع الخوف بين صفحات كتبها، حتى تجد نفسها فجأة أسيرة رجل غامض يُلقّب بالشيطان. يمنحها خيارًا واحدًا للنجاة: أن تكتب له أكثر القصص رعبًا وإلا سيكون مصيرها الموت. تتحول الكتابة من شغف إلى معركة للبقاء."},
+{title:"أكتب حتى لا أصاب بالجنون",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,image:"https://i0.wp.com/ketabklbabk.com/wp-content/uploads/2026/01/%D8%A3%D9%83%D8%AA%D8%A8-%D8%AD%D8%AA%D9%89-%D9%84%D8%A7-%D8%A3%D8%B5%D8%A7%D8%A8-%D8%A8%D8%A7%D9%84%D8%AC%D9%86%D9%88%D9%86.png?fit=800%2C800&ssl=1",description:"تعود ماريان في الجزء الثاني لتجد نفسها غارقة في عالم تتلاشى فيه الحدود بين الحقيقة والخيال. تفتح أمامها أبواب مملكة الخوف، حيث الممالك الثماني وأسرار الملك ديموس وشقيقه فوبوس، بينما تزداد رحلتها تعقيدًا مع انكشاف أسرار عائلتها."},
+{title:"أكتب حتى لا أنكسر",author:"مريم الحيسي",categories:["دارك رومانس"],price:95,image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/9ec91386-f5e9-48b2-8cae-c59d380c5f5c.jpg",description:"تصل رحلة ماريان إلى مرحلة أكثر ظلمة، بعدما تنكشف أمامها أسرار مرعبة عن العالم الذي وجدت نفسها أسيرة له، وأسرار والدتها سارة. وبين جحيم ويليام والملك ديموس ومحاولاتها المستمرة للنجاة، تجد ماريان نفسها أمام اختبار يفوق قدرتها على الاحتمال."},
+{title:"بيتشيني",author:"مريم الحيسي",categories:["رعب"],price:115,image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/5b388c2f-e828-4f78-8b27-3bff6ce6d604-thumbnail-1000x1000-70.jpg",description:"ظل ليس قاتلًا، لكنه يمتلك هواية لا تشبه أي هواية أخرى؛ يجمع جثث الموتى ويعتني بها ويحلم بإنقاذها من النسيان. حتى يشتري يومًا جثة مجهولة من موقع غامض، ليفاجأ بأنها بلا ملامح! ومنذ تلك اللحظة تنقلب حياته."},
+{title:"نامت الأعين واستيقظت الوحوش",author:"مريم الحيسي",categories:["رعب"],price:135,image:"https://assets.kenzz.com/products/213813/zz-10.jpeg",description:"في عالم ظن فيه البشر أن الكوابيس تنتهي بمجرد الاستيقاظ، يظهر اختراع غامض يكشف ما لم يكن ينبغي رؤيته، ثم ينتشر فيروس يقلب حياة الجميع إلى جحيم. لا يعود المصابون بشرًا كما كانوا؛ إنهم الجاثومون، أجساد تسكنها أرواح الكوابيس."},
 
 // الخماسية القديمة لأسامة المسلم
-{
-title:"سعد الدباس",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
-image:"https://cdn.salla.sa/ywmwO/TNgCxxiS56GjCabsJvSvpV0Cr12DETbdtc02v58l.jpg",
-description:"بعد سنوات من الفراق، تجتمع خمس أخوات في بيت والدهم القديم، وتعود بهم جلسة عائلية إلى ذكريات طفولتهم. لكن ذكرى طفل صغير اختفى في الماضي تفتح بابًا لأحداث لم يتوقعها أحد، خاصة حين يظهر شبح طفل يطاردهم! فما حكاية ذلك الصغير؟"
-},
-{
-title:"جحيم العابرين",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
-image:"https://cdn.salla.sa/Komgp/DaWemItDBiAjtAr2yKy4GJOspfzpaQ1RDvqcr94l.jpg",
-description:"هناك طريق لا يشبه أي طريق آخر؛ يختفي المسافرون عليه في ظروف غامضة، وتتوالى البلاغات عن حوادث لا تفسير لها. وفي ليلة يتعطل شاب بسيارته بسبب نفاد الوقود، تظهر فتاة تعرض عليه المساعدة. لكنه لا يعرف أنه على وشك الدخول إلى كابوس!"
-},
-{
-title:"شبكة العنكبوت",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
-image:"https://bookfanar.com/cdn/shop/files/book-fanar_a124925d-bcc2-4e24-9eaa-b1ab50dc4c65.jpg?v=1694365316",
-description:"في عالمٍ يتغلغل فيه الشر وتبدو فيه العتمة أقوى من كل شيء، لا يبقى النور إلا في قلوب من يحاولون التمسك بالخير. رواية تأخذك إلى الجانب المظلم من النفس البشرية، وتتركك أمام سؤال مخيف: هل يكفي أن تكون طيبًا كي تنجو؟"
-},
-{
-title:"أرض القرابين",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
-image:"https://www.shoroukbookstores.com/images/Books/original/9786038333624.jpg",
-description:"يحصل تركي على تصريح لزيارة موقع تاريخي ظل مغلقًا أمام الزوار لسنوات طويلة، ويقرر خوض التجربة برفقة زوجته. تبدو الرحلة فرصة لاكتشاف مكان غامض، لكن بعض الأماكن تحمل أسرارًا لا ينبغي الاقتراب منها."
-},
-{
-title:"أجيج",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",
-image:"https://cdn.salla.sa/qxKOd/85cb71b7-4531-47a7-bfc4-6e2897d99623-1000x1000-rNdrgSmuMoTKscoLeRz7VC5b7ZfW8yQjDr8Zhm44.jpg",
-description:"يُسرى فتاة تعيش حياة قاسية داخل أسرتها، وتشعر بأنها غريبة حتى بين أقرب الناس إليها. لكنها تستيقظ لتجد كدمات غامضة على جسدها، وتسمع أصواتًا مرعبة، وتطاردها كوابيس لا تجد لها تفسيرًا."
-},
+{title:"سعد الدباس",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",image:"https://cdn.salla.sa/ywmwO/TNgCxxiS56GjCabsJvSvpV0Cr12DETbdtc02v58l.jpg",description:"بعد سنوات من الفراق، تجتمع خمس أخوات في بيت والدهم القديم، وتعود بهم جلسة عائلية إلى ذكريات طفولتهم. لكن ذكرى طفل صغير اختفى في الماضي تفتح بابًا لأحداث لم يتوقعها أحد، خاصة حين يظهر شبح طفل يطاردهم! فما حكاية ذلك الصغير؟"},
+{title:"جحيم العابرين",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",image:"https://cdn.salla.sa/Komgp/DaWemItDBiAjtAr2yKy4GJOspfzpaQ1RDvqcr94l.jpg",description:"هناك طريق لا يشبه أي طريق آخر؛ يختفي المسافرون عليه في ظروف غامضة، وتتوالى البلاغات عن حوادث لا تفسير لها. وفي ليلة يتعطل شاب بسيارته بسبب نفاد الوقود، تظهر فتاة تعرض عليه المساعدة. لكنه لا يعرف أنه على وشك الدخول إلى كابوس!"},
+{title:"شبكة العنكبوت",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",image:"https://bookfanar.com/cdn/shop/files/book-fanar_a124925d-bcc2-4e24-9eaa-b1ab50dc4c65.jpg?v=1694365316",description:"في عالمٍ يتغلغل فيه الشر وتبدو فيه العتمة أقوى من كل شيء، لا يبقى النور إلا في قلوب من يحاولون التمسك بالخير. رواية تأخذك إلى الجانب المظلم من النفس البشرية، وتتركك أمام سؤال مخيف: هل يكفي أن تكون طيبًا كي تنجو؟"},
+{title:"أرض القرابين",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",image:"https://www.shoroukbookstores.com/images/Books/original/9786038333624.jpg",description:"يحصل تركي على تصريح لزيارة موقع تاريخي ظل مغلقًا أمام الزوار لسنوات طويلة، ويقرر خوض التجربة برفقة زوجته. تبدو الرحلة فرصة لاكتشاف مكان غامض، لكن بعض الأماكن تحمل أسرارًا لا ينبغي الاقتراب منها."},
+{title:"أجيج",author:"أسامة المسلم",categories:["رعب"],price:65,series:"من الخماسية القديمة لأسامة المسلم",image:"https://cdn.salla.sa/qxKOd/85cb71b7-4531-47a7-bfc4-6e2897d99623-1000x1000-rNdrgSmuMoTKscoLeRz7VC5b7ZfW8yQjDr8Zhm44.jpg",description:"يُسرى فتاة تعيش حياة قاسية داخل أسرتها، وتشعر بأنها غريبة حتى بين أقرب الناس إليها. لكنها تستيقظ لتجد كدمات غامضة على جسدها، وتسمع أصواتًا مرعبة، وتطاردها كوابيس لا تجد لها تفسيرًا."},
 
 // سلسلة خوف
-{
-title:"خوف - الجزء الأول",author:"أسامة المسلم",categories:["رعب"],price:75,
-image:"https://cdn.salla.sa/bgjGj/4rcVupBzXCZeHtwmebMfr1rRbez2jPj33JdMyIKO.jpg",
-description:"يقوده فضوله وحبه للقراءة إلى كتاب غامض يكشف له أسرار عالم آخر تسكنه كائنات لا يعرف عنها البشر الكثير. ومع كل خطوة يخطوها في هذا العالم، تتبدل نظرته إلى الواقع، ويكتشف أن المعرفة قد تفتح أبوابًا يصعب إغلاقها."
-},
-{
-title:"خوف - الجزء الثاني",author:"أسامة المسلم",categories:["رعب"],price:75,
-image:"https://media.zid.store/3bc14b90-de24-4a2a-8c4b-dfa41c8d162c/4a6b3bcf-f361-4437-ab80-99b63eed8298.jpg",
-description:"يحاول خوف العودة إلى حياته الطبيعية بعد المغامرات التي خاضها في العالم الخفي، لكن الماضي لا يتركه وشأنه طويلًا. سرعان ما يجد نفسه في مغامرة جديدة مع عالم الجن والشياطين، ويصبح الخطر أقرب إلى أحبائه."
-},
-{
-title:"خوف - الجزء الثالث",author:"أسامة المسلم",categories:["رعب"],price:75,
-image:"https://cdn.salla.sa/AGDnZ/fMPpEu9my92bUw00SVYZDWxsgWywdiRmJlVTKQQ3.jpg",
-description:"تعود الحكاية إلى عالم خوف، حيث تتقاطع الأسرار القديمة مع اختياراته السابقة، وتقترب المواجهة من لحظتها الحاسمة. بين عوالم خفية وحقائق لم تكن واضحة، يجد خوف نفسه أمام تبعات رحلته الطويلة."
-},
+{title:"خوف - الجزء الأول",author:"أسامة المسلم",categories:["رعب"],price:75,image:"https://cdn.salla.sa/bgjGj/4rcVupBzXCZeHtwmebMfr1rRbez2jPj33JdMyIKO.jpg",description:"يقوده فضوله وحبه للقراءة إلى كتاب غامض يكشف له أسرار عالم آخر تسكنه كائنات لا يعرف عنها البشر الكثير. ومع كل خطوة يخطوها في هذا العالم، تتبدل نظرته إلى الواقع، ويكتشف أن المعرفة قد تفتح أبوابًا يصعب إغلاقها."},
+{title:"خوف - الجزء الثاني",author:"أسامة المسلم",categories:["رعب"],price:75,image:"https://media.zid.store/3bc14b90-de24-4a2a-8c4b-dfa41c8d162c/4a6b3bcf-f361-4437-ab80-99b63eed8298.jpg",description:"يحاول خوف العودة إلى حياته الطبيعية بعد المغامرات التي خاضها في العالم الخفي، لكن الماضي لا يتركه وشأنه طويلًا. سرعان ما يجد نفسه في مغامرة جديدة مع عالم الجن والشياطين، ويصبح الخطر أقرب إلى أحبائه."},
+{title:"خوف - الجزء الثالث",author:"أسامة المسلم",categories:["رعب"],price:75,image:"https://cdn.salla.sa/AGDnZ/fMPpEu9my92bUw00SVYZDWxsgWywdiRmJlVTKQQ3.jpg",description:"تعود الحكاية إلى عالم خوف، حيث تتقاطع الأسرار القديمة مع اختياراته السابقة، وتقترب المواجهة من لحظتها الحاسمة. بين عوالم خفية وحقائق لم تكن واضحة، يجد خوف نفسه أمام تبعات رحلته الطويلة."},
 
 // صخب الخسيف
-{
-title:"صخب الخسيف - السلسلة كاملة",author:"أسامة المسلم",categories:["رعب"],price:305,
-warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالأجزاء الثلاثة.",
-image:"https://media.zid.store/thumbs/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/e59e7ace-4f88-46a5-b0cf-717a1458737e-thumbnail-1000x1000-70.jpg",
-description:"ثلاثة أجزاء تأخذك إلى عالم من الحكايات المتشابكة والأحداث الغامضة، حيث تتداخل قصص البشر وتختبئ خلف كل حكاية أسرار وأسئلة لا تجد إجابات سهلة. بين الرعب والغموض والنهايات المفتوحة، يترك أسامة المسلم للقارئ مساحة للتفكير والتأويل."
-},
+{title:"صخب الخسيف - السلسلة كاملة",author:"أسامة المسلم",categories:["رعب"],price:305,warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالأجزاء الثلاثة.",image:"https://media.zid.store/thumbs/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/e59e7ace-4f88-46a5-b0cf-717a1458737e-thumbnail-1000x1000-70.jpg",description:"ثلاثة أجزاء تأخذك إلى عالم من الحكايات المتشابكة والأحداث الغامضة، حيث تتداخل قصص البشر وتختبئ خلف كل حكاية أسرار وأسئلة لا تجد إجابات سهلة. بين الرعب والغموض والنهايات المفتوحة، يترك أسامة المسلم للقارئ مساحة للتفكير والتأويل."},
 
 // الخماسية الجديدة لأسامة المسلم
-{
-title:"ليلة ماطرة",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
-image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/43fdbf23-6f84-4abb-839f-a28e632f024d.jpg",
-description:"تعيش ديمة وحدها مع قطتها البيضاء ليو، وفي ليلة يشتد فيها المطر والرعد، تسمع طرقًا غريبًا على الباب. تحاول تجاهله، لكن الصوت يعود من جديد. تتحول ليلة هادئة إلى سلسلة من الأسرار والمواقف المقلقة، فهل تجرؤ ديمة على معرفة من يقف خلف الباب؟"
-},
-{
-title:"النداء",author:"أسامة المسلم",categories:["رعب"],price:70,series:"من الخماسية الجديدة لأسامة المسلم",
-image:"https://bookfanar.com/cdn/shop/files/1_d8c87848-9edd-45eb-b3e0-8cf925dec70d.jpg?v=1694385658",
-description:"بين مخيّرٍ ومسيّر يمضي البشر في حياتهم، لكن ماذا لو جاء نداء يضع الإنسان أمام اختيارات لم يكن مستعدًا لها؟ رحلة تتشابك فيها الأسئلة والمصائر، وتكشف أن بعض النداءات لا يمكن تجاهلها."
-},
-{
-title:"الغيهب",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
-image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/53379b04-eb60-4af3-9c6a-7e78713eecdd.jpg",
-description:"العمى درجات والبصيرة هبات. في عالم يختلط فيه الغموض بالخوف، لا تكون الأشياء دائمًا كما تبدو، وقد يكون الظلام الحقيقي أبعد من مجرد غياب النور. رواية تضع النفس البشرية أمام أسرار ومواجهات غير متوقعة."
-},
-{
-title:"الوليمة",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
-image:"https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1695718039i/199147056.jpg",
-description:"بعد أن شغلت الحياة مجموعة من الأصدقاء وفرّقتهم الأيام، يقرر خالد جمعهم في قصره للحديث عن مشروع يعيد التقارب بينهم. تبدو الدعوة فرصة لاستعادة الصداقة، لكن هل تنتهي هذه الوليمة كما يتمنى الجميع؟"
-},
-{
-title:"الانتهازي",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",
-image:"https://ak-asset.jarir.com/akeneo-prod/asset/4/9/4/b/494b2bdce0c452d63f8c707f0bedcd69aa48d437_626622.jpg",
-description:"انتهاز الفرص غريزة، لكن ماذا يحدث حين تتحول هذه الغريزة إلى وسيلة لا تعرف الرحمة؟ رواية من عالم أسامة المسلم المليء بالغموض، تقترب من الجانب المظلم للطموح والمصلحة، وتضع القارئ أمام تساؤلات عن الاختيار والعواقب."
-},
+{title:"ليلة ماطرة",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/43fdbf23-6f84-4abb-839f-a28e632f024d.jpg",description:"تعيش ديمة وحدها مع قطتها البيضاء ليو، وفي ليلة يشتد فيها المطر والرعد، تسمع طرقًا غريبًا على الباب. تحاول تجاهله، لكن الصوت يعود من جديد. تتحول ليلة هادئة إلى سلسلة من الأسرار والمواقف المقلقة، فهل تجرؤ ديمة على معرفة من يقف خلف الباب؟"},
+{title:"النداء",author:"أسامة المسلم",categories:["رعب"],price:70,series:"من الخماسية الجديدة لأسامة المسلم",image:"https://bookfanar.com/cdn/shop/files/1_d8c87848-9edd-45eb-b3e0-8cf925dec70d.jpg?v=1694385658",description:"بين مخيّرٍ ومسيّر يمضي البشر في حياتهم، لكن ماذا لو جاء نداء يضع الإنسان أمام اختيارات لم يكن مستعدًا لها؟ رحلة تتشابك فيها الأسئلة والمصائر، وتكشف أن بعض النداءات لا يمكن تجاهلها."},
+{title:"الغيهب",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/53379b04-eb60-4af3-9c6a-7e78713eecdd.jpg",description:"العمى درجات والبصيرة هبات. في عالم يختلط فيه الغموض بالخوف، لا تكون الأشياء دائمًا كما تبدو، وقد يكون الظلام الحقيقي أبعد من مجرد غياب النور. رواية تضع النفس البشرية أمام أسرار ومواجهات غير متوقعة."},
+{title:"الوليمة",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",image:"https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1695718039i/199147056.jpg",description:"بعد أن شغلت الحياة مجموعة من الأصدقاء وفرّقتهم الأيام، يقرر خالد جمعهم في قصره للحديث عن مشروع يعيد التقارب بينهم. تبدو الدعوة فرصة لاستعادة الصداقة، لكن هل تنتهي هذه الوليمة كما يتمنى الجميع؟"},
+{title:"الانتهازي",author:"أسامة المسلم",categories:["رعب"],price:75,series:"من الخماسية الجديدة لأسامة المسلم",image:"https://ak-asset.jarir.com/akeneo-prod/asset/4/9/4/b/494b2bdce0c452d63f8c707f0bedcd69aa48d437_626622.jpg",description:"انتهاز الفرص غريزة، لكن ماذا يحدث حين تتحول هذه الغريزة إلى وسيلة لا تعرف الرحمة؟ رواية من عالم أسامة المسلم المليء بالغموض، تقترب من الجانب المظلم للطموح والمصلحة، وتضع القارئ أمام تساؤلات عن الاختيار والعواقب."},
 
 // روايات فردية لأسامة المسلم
-{
-title:"هذا ما حدث معي",author:"أسامة المسلم",categories:["رعب"],price:95,
-image:"https://jodi-so.com/cdn/shop/files/43cm-4.png?v=1760222628&width=1920",
-description:"برنامج إذاعي يحمل اسم «هذا ما حدث معي» يفتح أبوابه بعد منتصف الليل أمام حكايات المتصلين الغريبة. قصص وأحداث تتجاوز المألوف، وأسرار تجعل المذيع والمستمعين يتساءلون عن الحقيقة وما يختبئ خلفها."
-},
-{
-title:"هذا ما حدث معها",author:"أسامة المسلم",categories:["رعب"],price:100,
-image:"https://cdn.salla.sa/ywmwO/443e6060-e813-481a-b14c-bdb09d41bf4d-1000x1000-sSr0pm1hnY6JUCem48Su86ehPIntwUPevgKjE4jV.jpg",
-description:"نولد جميعًا بأرواح نقية، لكن الحياة قد تترك في بعضنا آثارًا لم نخترها. بين الفطرة والظروف القاسية، تضعنا الرواية أمام اختبار الإنسانية: هل نستطيع أن نحافظ على نقائنا، أم تدفعنا التجارب إلى طريق آخر؟"
-},
+{title:"هذا ما حدث معي",author:"أسامة المسلم",categories:["رعب"],price:95,image:"https://jodi-so.com/cdn/shop/files/43cm-4.png?v=1760222628&width=1920",description:"برنامج إذاعي يحمل اسم «هذا ما حدث معي» يفتح أبوابه بعد منتصف الليل أمام حكايات المتصلين الغريبة. قصص وأحداث تتجاوز المألوف، وأسرار تجعل المذيع والمستمعين يتساءلون عن الحقيقة وما يختبئ خلفها."},
+{title:"هذا ما حدث معها",author:"أسامة المسلم",categories:["رعب"],price:100,image:"https://cdn.salla.sa/ywmwO/443e6060-e813-481a-b14c-bdb09d41bf4d-1000x1000-sSr0pm1hnY6JUCem48Su86ehPIntwUPevgKjE4jV.jpg",description:"نولد جميعًا بأرواح نقية، لكن الحياة قد تترك في بعضنا آثارًا لم نخترها. بين الفطرة والظروف القاسية، تضعنا الرواية أمام اختبار الإنسانية: هل نستطيع أن نحافظ على نقائنا، أم تدفعنا التجارب إلى طريق آخر؟"},
 
 // وهج البنفسج
-{
-title:"وهج البنفسج - السلسلة كاملة",author:"أسامة المسلم",categories:["فانتازيا"],price:175,
-warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",
-image:"https://cdn.salla.sa/mDXeN/aa5653d0-ea07-4a98-961f-0c4fd4f78c78-672.05973864344x1000-yBQSLT19ebUcVlp5tWwuYfExUfVCffGzXyyF0fyl.jpg",
-description:"هياء، ابنة رجل ثري، تجد نفسها متورطة في أحداث رواية بعد خروجها لتوزيع الكعك على جيرانها. تستيقظ في عالم جديد دون أن تعرف من هي، وتبدأ رحلة غريبة تتداخل فيها عوالم الكتب والخيال. وفي الجزء الثاني، يخوض رازي ومريم رحلة مليئة بالمشاعر والمغامرة خارج حدود عالمهما المعتاد."
-},
+{title:"وهج البنفسج - السلسلة كاملة",author:"أسامة المسلم",categories:["فانتازيا"],price:175,warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",image:"https://cdn.salla.sa/mDXeN/aa5653d0-ea07-4a98-961f-0c4fd4f78c78-672.05973864344x1000-yBQSLT19ebUcVlp5tWwuYfExUfVCffGzXyyF0fyl.jpg",description:"هياء، ابنة رجل ثري، تجد نفسها متورطة في أحداث رواية بعد خروجها لتوزيع الكعك على جيرانها. تستيقظ في عالم جديد دون أن تعرف من هي، وتبدأ رحلة غريبة تتداخل فيها عوالم الكتب والخيال. وفي الجزء الثاني، يخوض رازي ومريم رحلة مليئة بالمشاعر والمغامرة خارج حدود عالمهما المعتاد."},
 
 // الدوائر الخمس
-{
-title:"الدوائر الخمس",author:"أسامة المسلم",categories:["رعب","فانتازيا"],price:85,
-image:"https://ak-asset.jarir.com/akeneo-prod/asset/c/5/9/a/c59aba0745296ec1e1996650a16ce5f4f0bbc6ce_JBB639542.jpg",
-description:"في قلب منطقة الأزهر بالقاهرة، وخلال حقبة الثمانينيات، تتشابك الأزمنة والحكايات مع تغير المكان وملامحه. رحلة غامضة تقود إلى البحث عن حقيقة الآخرين، لكن الطريق قد يكشف للباحث حقيقة نفسه التي لم يكن مستعدًا لمواجهتها."
-},
+{title:"الدوائر الخمس",author:"أسامة المسلم",categories:["رعب","فانتازيا"],price:85,image:"https://ak-asset.jarir.com/akeneo-prod/asset/c/5/9/a/c59aba0745296ec1e1996650a16ce5f4f0bbc6ce_JBB639542.jpg",description:"في قلب منطقة الأزهر بالقاهرة، وخلال حقبة الثمانينيات، تتشابك الأزمنة والحكايات مع تغير المكان وملامحه. رحلة غامضة تقود إلى البحث عن حقيقة الآخرين، لكن الطريق قد يكشف للباحث حقيقة نفسه التي لم يكن مستعدًا لمواجهتها."},
 
 // ملحمة البحور السبعة
-{
-title:"لج",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
-image:"https://assets.kenzz.com/processed/213813/001_non-125_1200.webp",
-description:"في أعماق البحار تعيش الحورية لج مع صديقها الدلفين موج، لكن اكتشاف هويتها الحقيقية يفتح أمامها أبوابًا من الأسرار والمفاجآت. تبدأ رحلتها في البحث عن أصلها وعائلتها، وتكتشف أن عالم البحور السبعة يخفي صراعات أكبر مما تخيلت."
-},
-{
-title:"ملكة الغرانيق",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
-image:"https://binyanbooks.com/cdn/shop/products/1550661877.jpg?v=1661265040&width=530",
-description:"تتواصل رحلة لج في عالم البحور السبعة، حيث تتشابك الرغبة في الحكم مع الطموح والغيرة والصراعات الخفية. فحين تنمو بذور الكراهية في النفوس، يصبح الوصول إلى السلطة طريقًا مليئًا بالمخاطر."
-},
-{
-title:"ثورة الحور",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
-image:"https://binyanbooks.com/cdn/shop/products/510x510.jpg?v=1661802368&width=530",
-description:"تعود أحداث ملحمة البحور السبعة إلى التصاعد من جديد، وتواجه لج تغيرات وصراعات تهدد ما عرفته من قبل. تتسع دائرة المواجهة وتصبح القرارات أكثر صعوبة، في عالم لا يهدأ طويلًا قبل أن تشتعل فيه ثورة جديدة."
-},
-{
-title:"صراع الملكات",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
-image:"https://binyanbooks.com/cdn/shop/products/510x510_b54bfed2-ecb4-45df-8528-120c26298b95.jpg?v=1661802347",
-description:"تتشابك المصالح وتتصادم الطموحات في عالم البحور السبعة، حيث لا تسير الحياة في تناغم دائم، وقد تكفي رغبة واحدة في تغيير القواعد لإشعال صراع لا يمكن إيقافه. فصل جديد من رحلة لج نحو السلطة والمصير."
-},
-{
-title:"فجر السايرينات",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",
-image:"https://binyanbooks.com/cdn/shop/products/510x510_5015af6d-1a92-4aa7-ac74-9268c981ae89.jpg?v=1661802375",
-description:"تصل ملحمة البحور السبعة إلى فصلها الأخير، حيث تتقاطع الطموحات مع عواقب الاختيارات السابقة. فبين الرغبة في المزيد من المكاسب والخوف من خسارة كل شيء، تقترب رحلة لج من لحظات حاسمة."
-},
+{title:"لج",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",image:"https://assets.kenzz.com/processed/213813/001_non-125_1200.webp",description:"في أعماق البحار تعيش الحورية لج مع صديقها الدلفين موج، لكن اكتشاف هويتها الحقيقية يفتح أمامها أبوابًا من الأسرار والمفاجآت. تبدأ رحلتها في البحث عن أصلها وعائلتها، وتكتشف أن عالم البحور السبعة يخفي صراعات أكبر مما تخيلت."},
+{title:"ملكة الغرانيق",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",image:"https://binyanbooks.com/cdn/shop/products/1550661877.jpg?v=1661265040&width=530",description:"تتواصل رحلة لج في عالم البحور السبعة، حيث تتشابك الرغبة في الحكم مع الطموح والغيرة والصراعات الخفية. فحين تنمو بذور الكراهية في النفوس، يصبح الوصول إلى السلطة طريقًا مليئًا بالمخاطر."},
+{title:"ثورة الحور",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",image:"https://binyanbooks.com/cdn/shop/products/510x510.jpg?v=1661802368&width=530",description:"تعود أحداث ملحمة البحور السبعة إلى التصاعد من جديد، وتواجه لج تغيرات وصراعات تهدد ما عرفته من قبل. تتسع دائرة المواجهة وتصبح القرارات أكثر صعوبة، في عالم لا يهدأ طويلًا قبل أن تشتعل فيه ثورة جديدة."},
+{title:"صراع الملكات",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",image:"https://binyanbooks.com/cdn/shop/products/510x510_b54bfed2-ecb4-45df-8528-120c26298b95.jpg?v=1661802347",description:"تتشابك المصالح وتتصادم الطموحات في عالم البحور السبعة، حيث لا تسير الحياة في تناغم دائم، وقد تكفي رغبة واحدة في تغيير القواعد لإشعال صراع لا يمكن إيقافه. فصل جديد من رحلة لج نحو السلطة والمصير."},
+{title:"فجر السايرينات",author:"أسامة المسلم",categories:["فانتازيا"],price:115,series:"من ملحمة البحور السبعة",image:"https://binyanbooks.com/cdn/shop/products/510x510_5015af6d-1a92-4aa7-ac74-9268c981ae89.jpg?v=1661802375",description:"تصل ملحمة البحور السبعة إلى فصلها الأخير، حيث تتقاطع الطموحات مع عواقب الاختيارات السابقة. فبين الرغبة في المزيد من المكاسب والخوف من خسارة كل شيء، تقترب رحلة لج من لحظات حاسمة."},
 
 // سلسلة بساتين عربستان
-{
-title:"بساتين عربستان",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
-image:"https://bookfanar.com/cdn/shop/files/1-book-fanar_ccb027ec-ddac-4a39-ad43-4afe258e79df.jpg?v=1694364474",
-description:"في زمن يسبق الإسلام، تشعل جريمة قتل شرارة ثأر لا يهدأ. تقف الساحرة الفارسية أفسار في مواجهة الساحرة العربية دعجاء، وتبدأ كل منهما في جمع الساحرات وتكوين عصبتها. ومن هنا تنطلق حرب سحرية ملحمية بين قوتين لا تعرفان الاستسلام."
-},
-{
-title:"عصبة الشياطين",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
-image:"https://cdn.salla.sa/qxKOd/8pxBdlCzl4QvDnBghxI2AoImgPdo2iLYpbrFToLQ.jpg",
-description:"بعد المجزرة التي قلبت موازين الصراع، تجد هنان نفسها أمام رغبة عارمة في الانتقام واستعادة حق من فقدتهن. ولأن مواجهة أفسار تحتاج إلى قوة استثنائية، تخوض رحلة محفوفة بالمخاطر لتكوين عصبة من الكيانات الشيطانية."
-},
-{
-title:"رياح هجر",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
-image:"https://media.zid.store/3bc14b90-de24-4a2a-8c4b-dfa41c8d162c/de6f04e7-9262-4fb1-ab23-cdc54bb6be9f.jpg",
-description:"تنتقل أجواء الحرب إلى أرض هجر، حيث تبرز نافجة بنت أملج في مواجهة التهديدات التي تحيط بأرضها. وبين التحالفات والمعارك ومحاولات فرض السيطرة، يصبح الدفاع عن الحرية والكرامة اختبارًا حقيقيًا لكل من تقف في طريق الحرب."
-},
-{
-title:"العرجاء",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
-image:"https://cdn.salla.sa/4mZLiN5NG6QXeBmNoJq5Y4BED0VAVHyJWBoH1I8R.png",
-description:"تتواصل ملحمة الساحرات في مرحلة جديدة من الصراع، وتنكشف أسرار قديمة تزيد الأحداث تعقيدًا. تتسع المواجهات وتشتد التضحيات، بينما تحاول الشخصيات الصمود أمام ماضٍ لا يتوقف عن مطاردتها."
-},
-{
-title:"الساحرة الهجينة",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
-image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1581505389i/51197880.jpg",
-description:"تتقدم أنمار إلى واجهة الأحداث في فصل جديد من الملحمة، حاملةً معها أسرارًا تتعلق بالهوية والقوة والانتماء. وبين عالمين وقدرات غير مألوفة، تتغير موازين الصراع وتظهر تحديات لم تكن في الحسبان."
-},
-{
-title:"عرين الأسد",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",
-image:"https://www.virginmegastore.qa/medias/808392-main.jpg?context=bWFzdGVyfHJvb3R8MTU1NjU1fGltYWdlL2pwZWd8YURGa0wyZzROUzh4TURBMU5EVTJOVEV6TkRNMk5pODRNRGd6T1RKZlgyMWhhVzR1YW5CbnxmOGQ0YmJlNDljMmIwY2Q3YWM2ZTI0YWEyMDlmYTk1ODE5ODk4MWRmZWM2NjYwMTQwYmI3OWM5YjdlMmE2MjU5",
-description:"في الجزء الختامي من الملحمة، تنطلق أنمار في رحلة محفوفة بالمخاطر بحثًا عن دعجاء، مدفوعة برغبة الانتقام. تتقاطع الطرق وتقترب المواجهات من نهايتها، لتُحسم مصائر الشخصيات في الفصل الأخير من حرب الساحرات."
-}
-,
+{title:"بساتين عربستان",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",image:"https://bookfanar.com/cdn/shop/files/1-book-fanar_ccb027ec-ddac-4a39-ad43-4afe258e79df.jpg?v=1694364474",description:"في زمن يسبق الإسلام، تشعل جريمة قتل شرارة ثأر لا يهدأ. تقف الساحرة الفارسية أفسار في مواجهة الساحرة العربية دعجاء، وتبدأ كل منهما في جمع الساحرات وتكوين عصبتها. ومن هنا تنطلق حرب سحرية ملحمية بين قوتين لا تعرفان الاستسلام."},
+{title:"عصبة الشياطين",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",image:"https://cdn.salla.sa/qxKOd/8pxBdlCzl4QvDnBghxI2AoImgPdo2iLYpbrFToLQ.jpg",description:"بعد المجزرة التي قلبت موازين الصراع، تجد هنان نفسها أمام رغبة عارمة في الانتقام واستعادة حق من فقدتهن. ولأن مواجهة أفسار تحتاج إلى قوة استثنائية، تخوض رحلة محفوفة بالمخاطر لتكوين عصبة من الكيانات الشيطانية."},
+{title:"رياح هجر",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",image:"https://media.zid.store/3bc14b90-de24-4a2a-8c4b-dfa41c8d162c/de6f04e7-9262-4fb1-ab23-cdc54bb6be9f.jpg",description:"تنتقل أجواء الحرب إلى أرض هجر، حيث تبرز نافجة بنت أملج في مواجهة التهديدات التي تحيط بأرضها. وبين التحالفات والمعارك ومحاولات فرض السيطرة، يصبح الدفاع عن الحرية والكرامة اختبارًا حقيقيًا لكل من تقف في طريق الحرب."},
+{title:"العرجاء",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",image:"https://cdn.salla.sa/4mZLiN5NG6QXeBmNoJq5Y4BED0VAVHyJWBoH1I8R.png",description:"تتواصل ملحمة الساحرات في مرحلة جديدة من الصراع، وتنكشف أسرار قديمة تزيد الأحداث تعقيدًا. تتسع المواجهات وتشتد التضحيات، بينما تحاول الشخصيات الصمود أمام ماضٍ لا يتوقف عن مطاردتها."},
+{title:"الساحرة الهجينة",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1581505389i/51197880.jpg",description:"تتقدم أنمار إلى واجهة الأحداث في فصل جديد من الملحمة، حاملةً معها أسرارًا تتعلق بالهوية والقوة والانتماء. وبين عالمين وقدرات غير مألوفة، تتغير موازين الصراع وتظهر تحديات لم تكن في الحسبان."},
+{title:"عرين الأسد",author:"أسامة المسلم",categories:["فانتازيا"],price:120,series:"من سلسلة بساتين عربستان",image:"https://www.virginmegastore.qa/medias/808392-main.jpg?context=bWFzdGVyfHJvb3R8MTU1NjU1fGltYWdlL2pwZWd8YURGa0wyZzROUzh4TURBMU5EVTJOVEV6TkRNMk5pODRNRGd6T1RKZlgyMWhhVzR1YW5CbnxmOGQ0YmJlNDljMmIwY2Q3YWM2ZTI0YWEyMDlmYTk1ODE5ODk4MWRmZWM2NjYwMTQwYmI3OWM5YjdlMmE2MjU5",description:"في الجزء الختامي من الملحمة، تنطلق أنمار في رحلة محفوفة بالمخاطر بحثًا عن دعجاء، مدفوعة برغبة الانتقام. تتقاطع الطرق وتقترب المواجهات من نهايتها، لتُحسم مصائر الشخصيات في الفصل الأخير من حرب الساحرات."},
+
 // الكتب الجديدة - ديسمبر 2026
-{
-isNew:true,
-title:"بيت الخناس - الجزء الأول",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:85,series:"سلسلة بيت الخناس",
-image:"https://www.shoroukbookstores.com/images/Books/original/9786038437247.jpg",
-description:"تبدأ الحكاية خلف جدران بيت غامض، حيث تتشابك جرائم مروعة مع طلاسم وأسرار مشفرة. ومع كل محاولة لكشف هوية المجرم، تقود الأحداث إلى طبقة جديدة من الغموض والخطر.",
-},
-{
-isNew:true,
-title:"بيت الخناس - الجزء الثاني",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:115,series:"سلسلة بيت الخناس",
-image:"https://cdn.salla.sa/nNyNe/3a9b7b68-f9f7-44f0-ba8a-1ee9d53ce399-919.5530726257x1000-DMNDGMbMZx4Z56eKr6zptOXUoAcZQW9DQ4MRrX3B.jpg",
-description:"بعد نجاح المحقق مروان في القبض على الساحر وكتابة رواية تكشف أحداث الجزء الأول، يثير ذلك غضب الشياطين فتبدأ رحلة انتقام جديدة. تتشابك الأسئلة حول أرض نوباتيا ونهر النيل وعودة الشر من جديد.",
-},
-{
-isNew:true,
-title:"بيت الخناس - الجزء الثالث",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:75,series:"سلسلة بيت الخناس",
-image:"https://cdn.aseeralkotb.com/storage/media/619176/conversions/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D8%B3-%D8%A7%D9%84%D8%AC%D8%B2%D8%A1-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-72109-250x375-webp.webp",
-description:"بعد سنوات من أحداث الطفل المعجزة، يواجه المحقق سيف مصيرًا يشبه ما حدث لمروان، ثم تنتقل العدوى الشيطانية إلى المحقق نايف، لتبدأ مواجهة جديدة مع أسرار السلسلة.",
-},
-{
-isNew:true,
-title:"قصاص",author:"منى محمد جان",categories:["رعب"],price:85,
-image:"https://www.neelwafurat.com/images/sa/abookstore/covers/normal/41/41544.jpg",
-description:"حين يشتد الخوف والقهر وتغيب الرحمة، تستيقظ رغبة الانتقام من الجراح القديمة. رواية عن الوحش الكامن داخل الإنسان، وعن القصاص الذي قد يحوّل الضحية إلى مصدر للرعب.",
-},
-{
-isNew:true,
-title:"العوسج - الجزء الأول",author:"الجوهرة رمال",categories:["فانتازيا","رعب"],price:75,series:"سلسلة العوسج",
-image:"https://aafaqbookstore.com/cdn/shop/files/Untitleddesign-2023-08-16T083534.959.png?v=1692164150",
-description:"يعيش جبران تحت لعنة أرق لا تنتهي، ولا ينال نومًا هادئًا إلا بعد اختيار ضحية. وعندما تظهر كمد، الجنية من قبيلة غيلان، تدله على شجرة العوسج في محاولة للتخلص من اللعنة التي تربط الماضي بالحاضر.",
-},
-{
-isNew:true,
-title:"العوسج - الجزء الثاني (ملحمة العالم السفلي)",author:"الجوهرة رمال",categories:["فانتازيا","رعب"],price:70,series:"سلسلة العوسج",
-image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/ae3c14e4-3f9c-49cb-94b6-3fb73c34b6c6.jpg",
-description:"بعد مرور الأعوام، يجد البطل نفسه محاصرًا بعوالم لا يعرفها، وتتحول لعنة قديمة إلى كابوس يجرّه إلى صراع مع عوالم أخرى، في ملحمة تتسع أسرارها ومخاطرها.",
-},
-{
-isNew:true,
-title:"العرين",author:"دعاء الجدعاني",categories:["رعب"],price:85,
-image:"https://cdn.salla.sa/nNyNe/rGl4ZgzgnM2w1YlEZMsYAY4BESfjE0bMCm2GLxh0.jpg",
-description:"تبدأ الحكاية بمجموعة أطفال في مدينة صغيرة يسعون إلى العلم، فيلجؤون إلى شيخ منبوذ يسمعون منه القصص ويتعلمون. لكن خلف لطف الشيخ حكايات غريبة وشيئًا خفيًا يتربص بهم، حتى يصبح بطل القصة في مواجهة المجهول.",
-},
-{
-isNew:true,
-title:"جمرة",author:"دعاء الجدعاني",categories:["رعب"],price:85,
-image:"https://cdn.salla.sa/mDXeN/cU56r1IBAYrJBWso9ObgPu2zQ5N7gRgLBSRThuyh.jpg",
-description:"تنشأ جمرة وسط معاملة قاسية بسبب اتهام أمها بممارسة السحر. ومنذ طفولتها تشهد طقوسًا ومخلوقات مرعبة وجلسات لصرف الجن، في رحلة تكشف أثر الخوف والوصمة على حياة طفلة.",
-},
-{
-isNew:true,
-title:"بين الأساطير",author:"دعاء الجدعاني",categories:["فانتازيا"],price:75,
-image:"https://cdn.salla.sa/QlObr/dc96d147-223f-4e20-a698-54cb8f1fe864-1000x1000-vofxUERTE5cBieno3uBHeQVFQDSFXGRVOg9xeBKZ.jpg",
-description:"في زمن اندثر، يحاول رجل استعادة جسد ابنته بمساعدة شيطانه، لكن المقابل الذي تطلبه منه يكاد يكون مستحيلًا. حكاية فانتازية عن الأبوة والعهود والثمن الذي قد يفرضه العالم الخفي.",
-},
-{
-isNew:true,
-title:"ساحرة آدغشتري",author:"دعاء الجدعاني",categories:["فانتازيا"],price:100,
-image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1733073997i/222129645.jpg",
-description:"في عالم البحار والقراصنة والسحر، تتشابك مصائر شخصيات تقودها الأسرار والصراعات، وتظهر ساحرة آدغشتري في حكاية تجمع المغامرة والمخلوقات الغامضة والمواجهات البحرية.",
-},
-{
-isNew:true,
-title:"دمو",author:"نجاح سلامة",categories:["جريمة وتحقيق"],price:75,
-image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/24ad5d1a-1033-4efa-9431-99320572a033-thumbnail-770x770-70.jpg",
-description:"يحاول شاب ترك ماضيه الدموي والعيش بهدوء، لكن مقتل أخته الوحيدة يعيده إلى طريق الانتقام. وفي الوقت نفسه تقع جرائم تستهدف فتيات من دول مختلفة، فيلتقي بإحدى الناجيات ويحاول إنقاذها وسط شبكة من الأسرار.",
-},
-{
-isNew:true,
-title:"قوت",author:"نجاح سلامة",categories:["فانتازيا"],price:95,
-image:"https://cdn.salla.sa/nNyNe/be5c2db3-0456-4975-abf7-a9719334d7c9-665x1000-VRpalgW7b0BPjM9PPbUimmZXFZBfTqU5c6ohBx8u.jpg",
-description:"في عالم تتشابك فيه أساطير المحيط مع البشر، تبدأ الأحداث بجريمة غامضة وهروب شاب فاقد الذاكرة وفتاة أسيرة. وتدخل قوت، الحورية الحارسة لقلب الجواهر، في صراع يكشف أسرارًا عن عالم البحر وتجارب خفية ومصائر متشابكة.",
-},
-{
-isNew:true,
-title:"العين الحمراء",author:"ندى سمير شريف",categories:["فانتازيا"],price:75,
-image:"https://www.jarir.com/cdn-cgi/image/fit%3Dcontain%2Cwidth%3D380%2Cheight%3D380%2Cquality%3D100%2Cmetadata%3Dnone/https%3A/ak-asset.jarir.com/akeneo-prod/asset/5/1/5/3/5153b80d3e596cb7f7ea89d5af1f49a37a0dbb0b_634273.jpg",
-description:"ستة رفاق أنهكتهم الحياة يحصلون على فرصة للانتقال إلى عالم تتحقق فيه الأمنيات. لكن تحقيق ما تمنوه لا يضمن سعادتهم، فلكل أمنية ثمن، وفي عالم لا حياة فيه ولا موت يصبح البؤس أكثر تعقيدًا.",
-},
-{
-isNew:true,
-title:"الصدف السوداء",author:"ندى سمير شريف",categories:["فانتازيا"],price:75,
-image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/85db7e12-7bfd-4d61-9be3-cb868fc77762-thumbnail-770x770-70.jpg",
-description:"تأخذ الرواية القارئ إلى عالم تتداخل فيه الأسرار والمخاطر، حيث تتحول الصدف إلى بداية لأحداث غير متوقعة، وتظهر قوى غامضة تجعل النجاة مرتبطة بكشف ما تخفيه العتمة.",
-},
-{
-isNew:true,
-title:"مدينة الموتى - الجزء الأول",author:"حسن الجندي",categories:["رعب"],price:70,series:"سلسلة مخطوطة بن إسحاق",
-image:"https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/d3/9b/0b/d39b0b6e-9725-7bc8-3924-71958b79a222/1051745170.jpg/1200x1200wy.jpg",
-description:"تبدأ ثلاثية مخطوطة بن إسحاق برحلة إلى عالم المخطوطات والرموز والطقوس الغامضة، حيث تقود الأسرار القديمة أبطال الرواية إلى وقائع مرعبة تتجاوز المألوف.",
-},
-{
-isNew:true,
-title:"المرتد - الجزء الثاني",author:"حسن الجندي",categories:["رعب"],price:70,series:"سلسلة مخطوطة بن إسحاق",
-image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/73048a18-1592-4789-b65f-9eb205ec75fd-thumbnail-1000x1000-70.jpg",
-description:"تستكمل الرواية عالم مخطوطة بن إسحاق، وتعود الأصوات والرموز الغامضة لتطارد الشخصيات، في تصاعد من الرعب النفسي والأحداث التي يصعب تفسيرها.",
-},
-{
-    isNew:true,
-title:"العائد - الجزء الثالث",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة مخطوطة بن إسحاق",
-image:"https://www.neelwafurat.com/images/eg/abookstore/covers/normal/208/208300.jpg",
-description:"يختتم العائد ثلاثية مخطوطة بن إسحاق، في مواجهة أخيرة مع الأصوات والأسرار التي رافقت رحلة الكتابة والمخطوطات، حيث يحاول البطل فهم ما يحدث وإيقاف ما يطارده.",
-},
-{
-isNew:true,
-title:"الجزار",author:"حسن الجندي",categories:["رعب"],price:75,
-image:"https://cdn.salla.sa/wWNZgn/40c08b0a-3d5f-47d2-b524-7bd83b0d6f6b-691.89453125x1000-LdtOlTJkHeFJZUjBmcUSaCFJZoZvfKgvw5vMyF3j.jpg",
-description:"رواية رعب عن طريق يختاره الإنسان بإرادته، ثم يكتشف أنه فقد القدرة على الرجوع عنه. تتصاعد الأحداث في أجواء دموية ونفسية تكشف الوجه المظلم للاختيارات والعواقب.",
-},
-{
-isNew:true,
-title:"ابتسم فأنت ميت",author:"حسن الجندي",categories:["رعب"],price:75,
-image:"https://cdn.salla.sa/ywmwO/6VbefIvuohE6Jc1h30TkRCh3ej8ZipawgYDglBek.jpg",
-description:"مجموعة من الحكايات المرعبة التي تضع الشخصيات أمام مواقف يتداخل فيها الخوف مع الموت، وتترك القارئ أمام حقيقة قاسية: أحيانًا تكون الابتسامة الأخيرة هي الأكثر رعبًا.",
-},
-{
-isNew:true,
-title:"أذكار الموت",author:"حسن الجندي",categories:["رعب"],price:70,
-image:"https://cdn.salla.sa/NZBGr/7em4Ko739aNEja5GCo90APrP8HcCY0esuxPMsnTd.png",
-description:"تبدأ الأحداث بجلسة لتحضير الأرواح، ثم نتابع حياة الروائي داود حسن داود الذي يواجه مرضًا خطيرًا واضطرابات نوم موروثة، بينما تتداخل حياته مع حكاية قاتل متسلسل يعرف عنه أكثر مما ينبغي.",
-},
-{
-isNew:true,
-title:"منزل أبو خطوة - الجزء الأول",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",
-image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/314760c9-466d-4c10-b2e5-93f4188222e1.jpg",
-description:"منذ طفولته يمر الراوي بمنزل يخشاه أهل المنطقة، ويظل الفضول يطارده لمعرفة سره. وعندما يجرؤ أخيرًا على الاقتراب واكتشاف الحقيقة، يندم ويقرر الكتابة عما رآه.",
-},
-{
-isNew:true,
-title:"الرصد - الجزء الثاني",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",
-image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/2818a253-fc1e-4a71-b90f-ac81e0baaf51.jpg",
-description:"في الجزء الثاني من ليلة في جهنم، تتكشف وقائع لا تبدو كما يراها الناس، ويقود الرصد إلى مواجهة مع حقائق مرعبة تختبئ خلف المظاهر.",
-},
-{
-isNew:true,
-title:"أيام الباشا - الجزء الثالث",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",
-image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1579558272i/50607589.jpg",
-description:"تختلط الحقيقة بالخيال في حكاية تستدعي الماضي وأجواء مصرية غامضة، وتضع القارئ أمام أحداث لا يمكن تفسيرها إلا إذا صدّق ما ينكره عقله.",
-},
-{
-isNew:true,
-title:"نوح المذبوح",author:"حسن الجندي",categories:["رعب"],price:75,
-image:"https://cdn.salla.sa/wWNZgn/f4811767-b83e-4c5b-96a7-2e8af50e4cd5-692.3828125x1000-kYtup3f7w4bcFiZ5Vrwt56dJX2ImQJ1JweG3YAUT.jpg",
-description:"في قرية مصرية مقام قديم لرجل اسمه نوح، يقال إنه ذُبح على يد أعدائه لكنه لم يمت، بل عاد ليلًا لينتقم من الظالمين. وتجد عزيزة وعائلتها نفسيهما أمام أسئلة عن حقيقة المقام وما يخفيه الماضي.",
-},
-{
-isNew:true,
-title:"مخلوقات الليل - الجزء الأول",author:"فجر سليمان",categories:["فانتازيا"],price:75,series:"سلسلة مخلوقات الليل",
-warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",
-image:"https://cdn.abjjad.com/pub/10ac375b-184b-4ebf-90ca-c1b449a9cd75.jpg",
-description:"في الغابات والكهوف والأماكن التي لا تصلها الشمس، تختبئ كائنات أسطورية أطلق عليها البشر اسم مخلوقات الليل. تفتح الرواية بابًا إلى عالم مظلم من الأساطير والوحوش والأسرار.",
-},
-{
-isNew:true,
-title:"مخلوقات الليل - الجزء الثاني",author:"فجر سليمان",categories:["فانتازيا"],price:110,series:"سلسلة مخلوقات الليل",
-warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",
-image:"https://bookfanar.com/cdn/shop/files/34faf7cf-a740-4b1e-b461-c2b164dd779a-thumbnail-1000x1000-70.jpg?v=1729057949",
-description:"تتسع حكاية مخلوقات الليل لتشمل صراعات أوسع في المملكة، وتتكشف أسرار أبناء القمر وأبناء الشمس مع انتقال الشخصيات من الطفولة إلى مرحلة الشباب.",
-},
-{
-isNew:true,
-title:"أبابيل - الجزء الأول",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",
-image:"https://i0.wp.com/ketabklbabk.com/wp-content/uploads/2020/04/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A3%D8%A8%D8%A7%D8%A8%D9%8A%D9%84.png?fit=510%2C510&ssl=1",
-description:"تدور الأحداث بين قبائل الجن وتنظيم الجاثوم، حول حب جمانة، ابنة ملك الجن، لبحر الإنسان. ينتج عن هذا الحب طفل هجين، وتبدأ حروب وتضحيات وصراعات لحماية العائلة والحب.",
-},
-{
-isNew:true,
-title:"الجساسة - الجزء الثاني",author:"أحمد آل حمدان",categories:["فانتازيا"],price:75,series:"ملحمة الطين والنار",
-image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/040faf06-9080-4efe-8eaa-e081e602634f-thumbnail-770x770-70.jpg",
-description:"في قرية الجساسة يولد طفل غير عادي، ثم يجد الملك عاصف نفسه في مواجهة عدو خفي ومعارك تهدد مملكته وأسرته. رواية عن صراع السلطة والواجب والمعركة التي يخوضها الإنسان مع ذاته.",
-},
-{
-isNew:true,
-title:"جومانا - الجزء الثالث",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",
-image:"https://ketabklbabk.com/wp-content/uploads/2022/10/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%AC%D9%88%D9%85%D8%A7%D9%86%D8%A7-510x510.png.webp",
-description:"تحكي الرواية قصة جومانا، أميرة الجن، وبحر الإنسان، وكيف تتخلى عن قوتها الخارقة لتختار الحب. وتكشف الأحداث ما يترتب على هذا القرار من تضحيات وصراعات بين عالمين.",
-},
-{
-isNew:true,
-title:"السجيل - الجزء الرابع",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",
-image:"https://bookfanar.com/cdn/shop/files/WhatsAppImage2024-01-20at20.41.jpg?v=1707052099",
-description:"تتواصل الملحمة مع سر غامض رأته إحدى الشخصيات في البرزخ، سر قد يغير تاريخ الأرض إلى الأبد، وتتشابك المصائر مع اقتراب المواجهة الكبرى.",
-},
-{
-isNew:true,
-title:"الزمهرير - الجزء الخامس",author:"أحمد آل حمدان",categories:["فانتازيا"],price:95,series:"ملحمة الطين والنار",
-image:"https://ketabklbabk.com/wp-content/uploads/2026/01/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B2%D9%85%D9%87%D8%B1%D9%8A%D8%B1-247x296.png.webp",
-description:"تبدأ فصول هذا الجزء بلحظة تكشف ملامح ملكة أبابيل القادمة، فتستيقظ أسرار قديمة وتعود لتطالب بثمنها، وتدخل المملكة في طرق جديدة من الصراع والقدر.",
-},
-{
-isNew:true,
-title:"آزر",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,
-image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/61da1cac-037a-47b8-80f0-c73f6cf149e7.png",
-description:"تأخذ الرواية القارئ إلى زمن الجاهلية في حكاية فانتازية تاريخية عن آزر، ابن ذئبة الوادي، حيث يتقاطع المجد مع الألم وتتشكل المصائر وسط عالم الجزيرة العربية.",
-},
-{
-isNew:true,
-title:"آرسس - الجزء الأول",author:"أحمد آل حمدان",categories:["فانتازيا"],price:70,series:"سلسلة آرسس",
-image:"https://cdn.ysk-book.com/books/images/Rb7INMUZFyYr8i1qAvcUczh9HKc7ofxR3mdbVy82.jpg",
-description:"يرصد قسم أبحاث سري جسمًا غريبًا في السماء، فيرسل فريقًا علميًا لاستكشافه. لكن المهمة تكشف مفاجآت وأسرارًا تتجاوز حدود المعرفة، وتضع المشاركين أمام تهديد غير مألوف.",
-},
-{
-isNew:true,
-title:"آرسس - الجزء الثاني",author:"أحمد آل حمدان",categories:["فانتازيا"],price:70,series:"سلسلة آرسس",
-image:"https://cdn.salla.sa/mQOoE/ef9bf961-8701-4991-bfc6-e754ef59b27f-1000x1000-ULDlQoqLCgY1IIV1csHJuq9AmwM8crJ9LQ0lBJKO.png",
-description:"تعود الأبحاث السرية لاستكشاف الجسم الغريب، وتتعمق الأسرار حول أصل الحكاية. يواجه الفريق تحديات جديدة، بينما تتشابك المصالح العلمية والسياسية في رحلة البحث عن الحقيقة.",
-},
-{
-isNew:true,
-title:"مدينة الحب لا يسكنها العقلاء - الجزء الأول",author:"أحمد آل حمدان",categories:["رومانس"],price:65,series:"سلسلة مدينة الحب لا يسكنها العقلاء",
-image:"https://www.shoroukbookstores.com/images/Books/original/9786030248407.jpg",
-description:"كتاب وجداني عن الحب والفراق، يكتب فيه البطل رسائل إلى امرأة غابت عنه، محاولًا الوصول إليها بالكلمات بعدما عجز عن الوصول إليها في الواقع. حكاية عن الحنين والخذلان والذكريات.",
-},
-{
-isNew:true,
-title:"أنت كل أشيائي الجميلة - الجزء الثاني",author:"أحمد آل حمدان",categories:["رومانس"],price:70,series:"سلسلة مدينة الحب لا يسكنها العقلاء",
-image:"https://onsbookstore.com/cdn/shop/files/IMG-6307.jpg?v=1758369045&width=533",
-description:"عمل عاطفي عن التفاصيل الصغيرة والذكريات التي تمنح الحياة معناها، وعن شخص يجد في محبوبته سندًا وجمالًا وسط عالم يخذل الجميع. الجزء الثاني من ثلاثية مدينة الحب لا يسكنها العقلاء.",
-},
-{
-isNew:true,
-title:"ردني إليك - الجزء الثالث",author:"أحمد آل حمدان",categories:["رومانس"],price:75,series:"سلسلة مدينة الحب لا يسكنها العقلاء",
-image:"https://cdn.abjjad.com/pub/f82f117f-b93d-4331-834d-c4de0bf51049.png",
-description:"رسائل واعترافات ومذكرات عن علاقة تجمع أحمد وغيمة، بين جدة والرياض، وبين الحنين والانكسار. يحاول البطل الوصول إلى من فقدها، فيكتب لها كتابًا على أمل أن تقع عينها عليه يومًا.",
-}
+{isNew:true,title:"بيت الخناس - الجزء الأول",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:85,series:"سلسلة بيت الخناس",image:"https://www.shoroukbookstores.com/images/Books/original/9786038437247.jpg",description:"تبدأ الحكاية خلف جدران بيت غامض، حيث تتشابك جرائم مروعة مع طلاسم وأسرار مشفرة. ومع كل محاولة لكشف هوية المجرم، تقود الأحداث إلى طبقة جديدة من الغموض والخطر."},
+{isNew:true,title:"بيت الخناس - الجزء الثاني",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:115,series:"سلسلة بيت الخناس",image:"https://cdn.salla.sa/nNyNe/3a9b7b68-f9f7-44f0-ba8a-1ee9d53ce399-919.5530726257x1000-DMNDGMbMZx4Z56eKr6zptOXUoAcZQW9DQ4MRrX3B.jpg",description:"بعد نجاح المحقق مروان في القبض على الساحر وكتابة رواية تكشف أحداث الجزء الأول، يثير ذلك غضب الشياطين فتبدأ رحلة انتقام جديدة. تتشابك الأسئلة حول أرض نوباتيا ونهر النيل وعودة الشر من جديد."},
+{isNew:true,title:"بيت الخناس - الجزء الثالث",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:75,series:"سلسلة بيت الخناس",image:"https://cdn.aseeralkotb.com/storage/media/619176/conversions/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D8%B3-%D8%A7%D9%84%D8%AC%D8%B2%D8%A1-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-72109-250x375-webp.webp",description:"بعد سنوات من أحداث الطفل المعجزة، يواجه المحقق سيف مصيرًا يشبه ما حدث لمروان، ثم تنتقل العدوى الشيطانية إلى المحقق نايف، لتبدأ مواجهة جديدة مع أسرار السلسلة."},
+{isNew:true,title:"قصاص",author:"منى محمد جان",categories:["رعب"],price:85,image:"https://www.neelwafurat.com/images/sa/abookstore/covers/normal/41/41544.jpg",description:"حين يشتد الخوف والقهر وتغيب الرحمة، تستيقظ رغبة الانتقام من الجراح القديمة. رواية عن الوحش الكامن داخل الإنسان، وعن القصاص الذي قد يحوّل الضحية إلى مصدر للرعب."},
+{isNew:true,title:"العوسج - الجزء الأول",author:"الجوهرة رمال",categories:["فانتازيا","رعب"],price:75,series:"سلسلة العوسج",image:"https://aafaqbookstore.com/cdn/shop/files/Untitleddesign-2023-08-16T083534.959.png?v=1692164150",description:"يعيش جبران تحت لعنة أرق لا تنتهي، ولا ينال نومًا هادئًا إلا بعد اختيار ضحية. وعندما تظهر كمد، الجنية من قبيلة غيلان، تدله على شجرة العوسج في محاولة للتخلص من اللعنة التي تربط الماضي بالحاضر."},
+{isNew:true,title:"العوسج - الجزء الثاني (ملحمة العالم السفلي)",author:"الجوهرة رمال",categories:["فانتازيا","رعب"],price:70,series:"سلسلة العوسج",image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/ae3c14e4-3f9c-49cb-94b6-3fb73c34b6c6.jpg",description:"بعد مرور الأعوام، يجد البطل نفسه محاصرًا بعوالم لا يعرفها، وتتحول لعنة قديمة إلى كابوس يجرّه إلى صراع مع عوالم أخرى، في ملحمة تتسع أسرارها ومخاطرها."},
+{isNew:true,title:"العرين",author:"دعاء الجدعاني",categories:["رعب"],price:85,image:"https://cdn.salla.sa/nNyNe/rGl4ZgzgnM2w1YlEZMsYAY4BESfjE0bMCm2GLxh0.jpg",description:"تبدأ الحكاية بمجموعة أطفال في مدينة صغيرة يسعون إلى العلم، فيلجؤون إلى شيخ منبوذ يسمعون منه القصص ويتعلمون. لكن خلف لطف الشيخ حكايات غريبة وشيئًا خفيًا يتربص بهم، حتى يصبح بطل القصة في مواجهة المجهول."},
+{isNew:true,title:"جمرة",author:"دعاء الجدعاني",categories:["رعب"],price:85,image:"https://cdn.salla.sa/mDXeN/cU56r1IBAYrJBWso9ObgPu2zQ5N7gRgLBSRThuyh.jpg",description:"تنشأ جمرة وسط معاملة قاسية بسبب اتهام أمها بممارسة السحر. ومنذ طفولتها تشهد طقوسًا ومخلوقات مرعبة وجلسات لصرف الجن، في رحلة تكشف أثر الخوف والوصمة على حياة طفلة."},
+{isNew:true,title:"بين الأساطير",author:"دعاء الجدعاني",categories:["فانتازيا"],price:75,image:"https://cdn.salla.sa/QlObr/dc96d147-223f-4e20-a698-54cb8f1fe864-1000x1000-vofxUERTE5cBieno3uBHeQVFQDSFXGRVOg9xeBKZ.jpg",description:"في زمن اندثر، يحاول رجل استعادة جسد ابنته بمساعدة شيطانه، لكن المقابل الذي تطلبه منه يكاد يكون مستحيلًا. حكاية فانتازية عن الأبوة والعهود والثمن الذي قد يفرضه العالم الخفي."},
+{isNew:true,title:"ساحرة آدغشتري",author:"دعاء الجدعاني",categories:["فانتازيا"],price:100,image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1733073997i/222129645.jpg",description:"في عالم البحار والقراصنة والسحر، تتشابك مصائر شخصيات تقودها الأسرار والصراعات، وتظهر ساحرة آدغشتري في حكاية تجمع المغامرة والمخلوقات الغامضة والمواجهات البحرية."},
+{isNew:true,title:"دمو",author:"نجاح سلامة",categories:["جريمة وتحقيق"],price:75,image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/24ad5d1a-1033-4efa-9431-99320572a033-thumbnail-770x770-70.jpg",description:"يحاول شاب ترك ماضيه الدموي والعيش بهدوء، لكن مقتل أخته الوحيدة يعيده إلى طريق الانتقام. وفي الوقت نفسه تقع جرائم تستهدف فتيات من دول مختلفة، فيلتقي بإحدى الناجيات ويحاول إنقاذها وسط شبكة من الأسرار."},
+{isNew:true,title:"قوت",author:"نجاح سلامة",categories:["فانتازيا"],price:95,image:"https://cdn.salla.sa/nNyNe/be5c2db3-0456-4975-abf7-a9719334d7c9-665x1000-VRpalgW7b0BPjM9PPbUimmZXFZBfTqU5c6ohBx8u.jpg",description:"في عالم تتشابك فيه أساطير المحيط مع البشر، تبدأ الأحداث بجريمة غامضة وهروب شاب فاقد الذاكرة وفتاة أسيرة. وتدخل قوت، الحورية الحارسة لقلب الجواهر، في صراع يكشف أسرارًا عن عالم البحر وتجارب خفية ومصائر متشابكة."},
+{isNew:true,title:"العين الحمراء",author:"ندى سمير شريف",categories:["فانتازيا"],price:75,image:"https://www.jarir.com/cdn-cgi/image/fit%3Dcontain%2Cwidth%3D380%2Cheight%3D380%2Cquality%3D100%2Cmetadata%3Dnone/https%3A/ak-asset.jarir.com/akeneo-prod/asset/5/1/5/3/5153b80d3e596cb7f7ea89d5af1f49a37a0dbb0b_634273.jpg",description:"ستة رفاق أنهكتهم الحياة يحصلون على فرصة للانتقال إلى عالم تتحقق فيه الأمنيات. لكن تحقيق ما تمنوه لا يضمن سعادتهم، فلكل أمنية ثمن، وفي عالم لا حياة فيه ولا موت يصبح البؤس أكثر تعقيدًا."},
+{isNew:true,title:"الصدف السوداء",author:"ندى سمير شريف",categories:["فانتازيا"],price:75,image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/85db7e12-7bfd-4d61-9be3-cb868fc77762-thumbnail-770x770-70.jpg",description:"تأخذ الرواية القارئ إلى عالم تتداخل فيه الأسرار والمخاطر، حيث تتحول الصدف إلى بداية لأحداث غير متوقعة، وتظهر قوى غامضة تجعل النجاة مرتبطة بكشف ما تخفيه العتمة."},
+{isNew:true,title:"مدينة الموتى - الجزء الأول",author:"حسن الجندي",categories:["رعب"],price:70,series:"سلسلة مخطوطة بن إسحاق",image:"https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/d3/9b/0b/d39b0b6e-9725-7bc8-3924-71958b79a222/1051745170.jpg/1200x1200wy.jpg",description:"تبدأ ثلاثية مخطوطة بن إسحاق برحلة إلى عالم المخطوطات والرموز والطقوس الغامضة، حيث تقود الأسرار القديمة أبطال الرواية إلى وقائع مرعبة تتجاوز المألوف."},
+{isNew:true,title:"المرتد - الجزء الثاني",author:"حسن الجندي",categories:["رعب"],price:70,series:"سلسلة مخطوطة بن إسحاق",image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/73048a18-1592-4789-b65f-9eb205ec75fd-thumbnail-1000x1000-70.jpg",description:"تستكمل الرواية عالم مخطوطة بن إسحاق، وتعود الأصوات والرموز الغامضة لتطارد الشخصيات، في تصاعد من الرعب النفسي والأحداث التي يصعب تفسيرها."},
+{isNew:true,title:"العائد - الجزء الثالث",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة مخطوطة بن إسحاق",image:"https://www.neelwafurat.com/images/eg/abookstore/covers/normal/208/208300.jpg",description:"يختتم العائد ثلاثية مخطوطة بن إسحاق، في مواجهة أخيرة مع الأصوات والأسرار التي رافقت رحلة الكتابة والمخطوطات، حيث يحاول البطل فهم ما يحدث وإيقاف ما يطارده."},
+{isNew:true,title:"الجزار",author:"حسن الجندي",categories:["رعب"],price:75,image:"https://cdn.salla.sa/wWNZgn/40c08b0a-3d5f-47d2-b524-7bd83b0d6f6b-691.89453125x1000-LdtOlTJkHeFJZUjBmcUSaCFJZoZvfKgvw5vMyF3j.jpg",description:"رواية رعب عن طريق يختاره الإنسان بإرادته، ثم يكتشف أنه فقد القدرة على الرجوع عنه. تتصاعد الأحداث في أجواء دموية ونفسية تكشف الوجه المظلم للاختيارات والعواقب."},
+{isNew:true,title:"ابتسم فأنت ميت",author:"حسن الجندي",categories:["رعب"],price:75,image:"https://cdn.salla.sa/ywmwO/6VbefIvuohE6Jc1h30TkRCh3ej8ZipawgYDglBek.jpg",description:"مجموعة من الحكايات المرعبة التي تضع الشخصيات أمام مواقف يتداخل فيها الخوف مع الموت، وتترك القارئ أمام حقيقة قاسية: أحيانًا تكون الابتسامة الأخيرة هي الأكثر رعبًا."},
+{isNew:true,title:"أذكار الموت",author:"حسن الجندي",categories:["رعب"],price:70,image:"https://cdn.salla.sa/NZBGr/7em4Ko739aNEja5GCo90APrP8HcCY0esuxPMsnTd.png",description:"تبدأ الأحداث بجلسة لتحضير الأرواح، ثم نتابع حياة الروائي داود حسن داود الذي يواجه مرضًا خطيرًا واضطرابات نوم موروثة، بينما تتداخل حياته مع حكاية قاتل متسلسل يعرف عنه أكثر مما ينبغي."},
+{isNew:true,title:"منزل أبو خطوة - الجزء الأول",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/314760c9-466d-4c10-b2e5-93f4188222e1.jpg",description:"منذ طفولته يمر الراوي بمنزل يخشاه أهل المنطقة، ويظل الفضول يطارده لمعرفة سره. وعندما يجرؤ أخيرًا على الاقتراب واكتشاف الحقيقة، يندم ويقرر الكتابة عما رآه."},
+{isNew:true,title:"الرصد - الجزء الثاني",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/2818a253-fc1e-4a71-b90f-ac81e0baaf51.jpg",description:"في الجزء الثاني من ليلة في جهنم، تتكشف وقائع لا تبدو كما يراها الناس، ويقود الرصد إلى مواجهة مع حقائق مرعبة تختبئ خلف المظاهر."},
+{isNew:true,title:"أيام الباشا - الجزء الثالث",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1579558272i/50607589.jpg",description:"تختلط الحقيقة بالخيال في حكاية تستدعي الماضي وأجواء مصرية غامضة، وتضع القارئ أمام أحداث لا يمكن تفسيرها إلا إذا صدّق ما ينكره عقله."},
+{isNew:true,title:"نوح المذبوح",author:"حسن الجندي",categories:["رعب"],price:75,image:"https://cdn.salla.sa/wWNZgn/f4811767-b83e-4c5b-96a7-2e8af50e4cd5-692.3828125x1000-kYtup3f7w4bcFiZ5Vrwt56dJX2ImQJ1JweG3YAUT.jpg",description:"في قرية مصرية مقام قديم لرجل اسمه نوح، يقال إنه ذُبح على يد أعدائه لكنه لم يمت، بل عاد ليلًا لينتقم من الظالمين. وتجد عزيزة وعائلتها نفسيهما أمام أسئلة عن حقيقة المقام وما يخفيه الماضي."},
+{isNew:true,title:"مخلوقات الليل - الجزء الأول",author:"فجر سليمان",categories:["فانتازيا"],price:75,series:"سلسلة مخلوقات الليل",warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",image:"https://cdn.abjjad.com/pub/10ac375b-184b-4ebf-90ca-c1b449a9cd75.jpg",description:"في الغابات والكهوف والأماكن التي لا تصلها الشمس، تختبئ كائنات أسطورية أطلق عليها البشر اسم مخلوقات الليل. تفتح الرواية بابًا إلى عالم مظلم من الأساطير والوحوش والأسرار."},
+{isNew:true,title:"مخلوقات الليل - الجزء الثاني",author:"فجر سليمان",categories:["فانتازيا"],price:110,series:"سلسلة مخلوقات الليل",warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",image:"https://bookfanar.com/cdn/shop/files/34faf7cf-a740-4b1e-b461-c2b164dd779a-thumbnail-1000x1000-70.jpg?v=1729057949",description:"تتسع حكاية مخلوقات الليل لتشمل صراعات أوسع في المملكة، وتتكشف أسرار أبناء القمر وأبناء الشمس مع انتقال الشخصيات من الطفولة إلى مرحلة الشباب."},
+{isNew:true,title:"أبابيل - الجزء الأول",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",image:"https://i0.wp.com/ketabklbabk.com/wp-content/uploads/2020/04/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A3%D8%A8%D8%A7%D8%A8%D9%8A%D9%84.png?fit=510%2C510&ssl=1",description:"تدور الأحداث بين قبائل الجن وتنظيم الجاثوم، حول حب جمانة، ابنة ملك الجن، لبحر الإنسان. ينتج عن هذا الحب طفل هجين، وتبدأ حروب وتضحيات وصراعات لحماية العائلة والحب."},
+{isNew:true,title:"الجساسة - الجزء الثاني",author:"أحمد آل حمدان",categories:["فانتازيا"],price:75,series:"ملحمة الطين والنار",image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/040faf06-9080-4efe-8eaa-e081e602634f-thumbnail-770x770-70.jpg",description:"في قرية الجساسة يولد طفل غير عادي، ثم يجد الملك عاصف نفسه في مواجهة عدو خفي ومعارك تهدد مملكته وأسرته. رواية عن صراع السلطة والواجب والمعركة التي يخوضها الإنسان مع ذاته."},
+{isNew:true,title:"جومانا - الجزء الثالث",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",image:"https://ketabklbabk.com/wp-content/uploads/2022/10/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%AC%D9%88%D9%85%D8%A7%D9%86%D8%A7-510x510.png.webp",description:"تحكي الرواية قصة جومانا، أميرة الجن، وبحر الإنسان، وكيف تتخلى عن قوتها الخارقة لتختار الحب. وتكشف الأحداث ما يترتب على هذا القرار من تضحيات وصراعات بين عالمين."},
+{isNew:true,title:"السجيل - الجزء الرابع",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",image:"https://bookfanar.com/cdn/shop/files/WhatsAppImage2024-01-20at20.41.jpg?v=1707052099",description:"تتواصل الملحمة مع سر غامض رأته إحدى الشخصيات في البرزخ، سر قد يغير تاريخ الأرض إلى الأبد، وتتشابك المصائر مع اقتراب المواجهة الكبرى."},
+{isNew:true,title:"الزمهرير - الجزء الخامس",author:"أحمد آل حمدان",categories:["فانتازيا"],price:95,series:"ملحمة الطين والنار",image:"https://ketabklbabk.com/wp-content/uploads/2026/01/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B2%D9%85%D9%87%D8%B1%D9%8A%D8%B1-247x296.png.webp",description:"تبدأ فصول هذا الجزء بلحظة تكشف ملامح ملكة أبابيل القادمة، فتستيقظ أسرار قديمة وتعود لتطالب بثمنها، وتدخل المملكة في طرق جديدة من الصراع والقدر."},
+{isNew:true,title:"آزر",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/61da1cac-037a-47b8-80f0-c73f6cf149e7.png",description:"تأخذ الرواية القارئ إلى زمن الجاهلية في حكاية فانتازية تاريخية عن آزر، ابن ذئبة الوادي، حيث يتقاطع المجد مع الألم وتتشكل المصائر وسط عالم الجزيرة العربية."},
+{isNew:true,title:"آرسس - الجزء الأول",author:"أحمد آل حمدان",categories:["فانتازيا"],price:70,series:"سلسلة آرسس",image:"https://cdn.ysk-book.com/books/images/Rb7INMUZFyYr8i1qAvcUczh9HKc7ofxR3mdbVy82.jpg",description:"يرصد قسم أبحاث سري جسمًا غريبًا في السماء، فيرسل فريقًا علميًا لاستكشافه. لكن المهمة تكشف مفاجآت وأسرارًا تتجاوز حدود المعرفة، وتضع المشاركين أمام تهديد غير مألوف."},
+{isNew:true,title:"آرسس - الجزء الثاني",author:"أحمد آل حمدان",categories:["فانتازيا"],price:70,series:"سلسلة آرسس",image:"https://cdn.salla.sa/mQOoE/ef9bf961-8701-4991-bfc6-e754ef59b27f-1000x1000-ULDlQoqLCgY1IIV1csHJuq9AmwM8crJ9LQ0lBJKO.png",description:"تعود الأبحاث السرية لاستكشاف الجسم الغريب، وتتعمق الأسرار حول أصل الحكاية. يواجه الفريق تحديات جديدة، بينما تتشابك المصالح العلمية والسياسية في رحلة البحث عن الحقيقة."},
+{isNew:true,title:"مدينة الحب لا يسكنها العقلاء - الجزء الأول",author:"أحمد آل حمدان",categories:["رومانس"],price:65,series:"سلسلة مدينة الحب لا يسكنها العقلاء",image:"https://www.shoroukbookstores.com/images/Books/original/9786030248407.jpg",description:"كتاب وجداني عن الحب والفراق، يكتب فيه البطل رسائل إلى امرأة غابت عنه، محاولًا الوصول إليها بالكلمات بعدما عجز عن الوصول إليها في الواقع. حكاية عن الحنين والخذلان والذكريات."},
+{isNew:true,title:"أنت كل أشيائي الجميلة - الجزء الثاني",author:"أحمد آل حمدان",categories:["رومانس"],price:70,series:"سلسلة مدينة الحب لا يسكنها العقلاء",image:"https://onsbookstore.com/cdn/shop/files/IMG-6307.jpg?v=1758369045&width=533",description:"عمل عاطفي عن التفاصيل الصغيرة والذكريات التي تمنح الحياة معناها، وعن شخص يجد في محبوبته سندًا وجمالًا وسط عالم يخذل الجميع. الجزء الثاني من ثلاثية مدينة الحب لا يسكنها العقلاء."},
+{isNew:true,title:"ردني إليك - الجزء الثالث",author:"أحمد آل حمدان",categories:["رومانس"],price:75,series:"سلسلة مدينة الحب لا يسكنها العقلاء",image:"https://cdn.abjjad.com/pub/f82f117f-b93d-4331-834d-c4de0bf51049.png",description:"رسائل واعترافات ومذكرات عن علاقة تجمع أحمد وغيمة، بين جدة والرياض، وبين الحنين والانكسار. يحاول البطل الوصول إلى من فقدها، فيكتب لها كتابًا على أمل أن تقع عينها عليه يومًا."},
 
+// سلسلة تحقيقات نوح الألفي - ميرنا المهدي
+{isNew:true,title:"ست الحسن - الجزء الأول",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:75,series:"سلسلة تحقيقات نوح الألفي",image:"https://cc02fu17ufx0v59u.public.blob.vercel-storage.com/covers/9789776743861.webp",description:"تبدأ السلسلة بمجموعة من الجرائم الغامضة التي تبدو بلا رابط واضح. يتولى الضابط نوح الألفي التحقيق بمساعدة زميله قطز، لكن نوح يمتلك قدرة استثنائية تجعله يرى ما لا يراه الآخرون."},
+{isNew:true,title:"لوز مر - الجزء الثاني",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:75,series:"سلسلة تحقيقات نوح الألفي",image:"https://egbookfair.com/cdn/shop/products/12_e0d0c966-b639-4613-abda-24cd6310f18a_700x.jpg?v=1674965362",description:"تبدأ مغامرة جديدة لنوح الألفي بعد أن تتحول ليلة كان ينتظرها إلى سلسلة من حوادث القتل الغامضة. تتشابك النبوءات والأسرار، ويجد نوح وقطز نفسيهما أمام قضية يصعب تفسيرها."},
+{isNew:true,title:"عنب الثعلب - الجزء الثالث",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:70,series:"سلسلة تحقيقات نوح الألفي",image:"https://egbookfair.com/cdn/shop/products/f70f912845766e80983322f1579bcb6d_700x.jpg?v=1706147800",description:"تتشابك خيوط قضية غريبة تجمع بين اختفاء رضيع وحادثة انتحار ولوحة فنية وروح تبحث عن شيء لا يعرفه أحد. يجد نوح الألفي نفسه أمام لغز جديد."},
+{isNew:true,title:"ذيل القط - الجزء الرابع",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:80,series:"سلسلة تحقيقات نوح الألفي",image:"https://egbookfair.com/cdn/shop/files/Untitled_design_13_700x.png?v=1755628673",description:"تبدأ القضية بجرائم تستهدف موظفي وردية المساء في مركز اتصالات، ويقود التحقيق نوح الألفي إلى مجموعة من المواصفات الغريبة التي ترسم صورة قاتل غير متوقع."},
+{isNew:true,title:"مخالب القط - الجزء الخامس",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:95,series:"سلسلة تحقيقات نوح الألفي",image:"https://cc02fu17ufx0v59u.public.blob.vercel-storage.com/covers/9789779603599.webp",description:"يواجه نوح الألفي لغزًا جديدًا يبدأ بانجذابه إلى رائحة غريبة، بينما يجد قطز نفسه أمام أصعب قضية في حياته، بعدما يصبح صديقه نوح هو الضحية."},
+{isNew:true,title:"قضية السنوات السبع - الجزء السادس",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:80,series:"سلسلة تحقيقات نوح الألفي",image:"https://egbookfair.com/cdn/shop/files/70d1ff886c299fe3a77575d43ad51848_700x.jpg?v=1790359860",description:"تعود قضايا نوح الألفي وقطز المحمدي في مغامرة جديدة، تبدأ بمشهد دموي ورأس مقطوع يتدحرج أمام نوح، لتفتح أمامهما قضية جديدة مليئة بالأسرار."},
+
+// روايات مستقلة - ميرنا المهدي
+{isNew:true,title:"صديقي السيكوباتي",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:80,image:"https://cc02fu17ufx0v59u.public.blob.vercel-storage.com/covers/9789779603292.webp",description:"رواية جريمة وتشويق تتناول عالمًا مضطربًا من العلاقات والسلوكيات المتناقضة، وتضع القارئ أمام شخصيات يصعب فهم دوافعها أو التنبؤ بخطواتها."},
+{isNew:true,title:"جاز و روك",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:80,image:"https://cc02fu17ufx0v59u.public.blob.vercel-storage.com/covers/9789779603261.webp",description:"تبدأ الحكاية بتفاصيل منزلية تبدو عادية، لكن خلف الحياة اليومية تختبئ أسرار وجريمة تقود إلى عالم من الغموض والمفاجآت."},
+{isNew:true,title:"دليل جدتي لقتل الأوغاد",author:"ميرنا المهدي",categories:["جريمة وتحقيق"],price:70,image:"https://cc02fu17ufx0v59u.public.blob.vercel-storage.com/covers/9789778648065.webp",description:"يكتشف عيسى أن عائلته تخفي أسرارًا غير متوقعة، وأن جدته ليست امرأة عادية كما تبدو. تبدأ الأحداث بجثة جديدة، لتتحول الحكاية إلى مزيج من الجريمة والكوميديا السوداء."},
+
+// روايات عثمان عابد
+{isNew:true,title:"سفاح الأزقة",author:"عثمان عابد",categories:["جريمة وتحقيق"],price:70,image:"https://cdn.abjjad.com/pub/64a8ccb2-fb0f-4342-bdd4-dcdeb560d29a.png",description:"يُكلّف المحقق أديم بالعودة إلى الطائف للتحقيق في قضية هزّت المدينة. ومع ظهور جرائم متتابعة، يبدأ في تتبع الأدلة بحثًا عن هوية السفاح."},
+{isNew:true,title:"طائفة الشعيبة",author:"عثمان عابد",categories:["جريمة وتحقيق"],price:70,image:"https://cdn.salla.sa/qxKOd/a7bf8e42-df15-41b4-8dea-647a6b2da938-1000x1000-DC8ef6iw0jbFLkSMx2DkF9T9TwLv6AiHc4ENWh6V.jpg",description:"يجد المحقق أديم نفسه أمام منتجع مهجور ومسرح غريب وآثار طقوس غامضة. تتشابك الخيوط لتكشف أسرار جماعة تحيط بها الشكوك."},
+{isNew:true,title:"طائرة 3:15 فجراً",author:"عثمان عابد",categories:["جريمة وتحقيق"],price:70,image:"https://cdn.salla.sa/ywmwO/480bf4a3-a549-4aaf-b161-b0567f29fc97-1000x1000-FKIEfqIRReQfDfbfGBVaFxStBmGwHWDOr7ueIHtP.jpg",description:"تتحول رحلة جوية إلى لغز عندما يُعثر على جثة داخل حمام الطائرة. ومع وجود الركاب في مكان مغلق، تبدأ الأسئلة حول هوية القاتل وما حدث قبل اكتشاف الجريمة."},
+
+// ثنائية دماء تتاروبيت - سارة أيت باحمد
+{isNew:true,title:"دماء تتاروبيت - الجزء الأول",author:"سارة أيت باحمد",categories:["فانتازيا","رعب"],price:75,series:"ثنائية دماء تتاروبيت",image:"https://cdn.salla.sa/qxKOd/bcbefd39-9c32-496b-bdc3-486f8fa6278a-1000x1000-kIpRT7s9X2vBIMyTPSVUJtbgq9hPaGtNj3bFT5Zn.jpg",description:"تأخذ الرواية القارئ إلى عالم تتداخل فيه الأحلام والكوابيس مع الواقع، حيث تصبح الحدود بين ما نراه في النوم وما نعيشه في الحقيقة غير واضحة."},
+{isNew:true,title:"عصر التحف الفنية - الجزء الثاني",author:"سارة أيت باحمد",categories:["فانتازيا","رعب"],price:80,series:"ثنائية دماء تتاروبيت",image:"https://ak-asset.jarir.com/akeneo-prod/asset/e/f/9/8/ef98256e9a9c98ae6d919afe638ccd981dcb1911_663207.jpg",description:"تصل أحداث ثنائية دماء تتاروبيت إلى مرحلة أكثر تعقيدًا، مع ظهور شخصيات جديدة وتشابك الخيوط التي بدأت في الجزء الأول، لتتجه الحكاية نحو منعطف حاسم."},
+
+// الكتب المترجمة
+{isNew:true,title:"لا تستيقظي",author:"ليز لاولر (Liz Lawler)",categories:["الكتب المترجمة"],price:120,image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/eca5a6ac-7e77-46d3-b36c-3ab2e401e65b.webp",warning:"⚠️ هذا الكتاب +18، ومحتواه مخصص للبالغين.",description:"تجد بطلة الرواية نفسها عالقة في دوامة زمنية تعيد فيها عيش ليلة جريمة مروعة، وعليها فك خيوط الحقيقة قبل أن تتكرر النهاية ذاتها."},
+{isNew:true,title:"ميت حتى حلول الظلام - الجزء الأول",author:"تشارلين هاريس (Charlaine Harris)",categories:["الكتب المترجمة"],price:80,series:"سلسلة ميت حتى حلول الظلام",image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/1c27dac0-321d-4b6b-bd51-b683ec48169f.jpg",warning:"⚠️ يجب شراء الكتابين معًا، ولا يمكن شراء جزء منفرد.",description:"في بلدة صغيرة تحاول التعايش مع وجود مصاصي الدماء، تنجذب نادلة قادرة على قراءة الأفكار إلى سلسلة جرائم تغيّر حياتها إلى الأبد."},
+{isNew:true,title:"موتى دالاس الأحياء - الجزء الثاني",author:"تشارلين هاريس (Charlaine Harris)",categories:["الكتب المترجمة"],price:85,series:"سلسلة ميت حتى حلول الظلام",image:"https://cdn.salla.sa/qxKOd/1e80b37a-f903-4d02-8dd9-d3670c9a3e5b-500x500-7wbVFhX0msQgJ1V9BW53qtUvkCfxRNXcSdtMpeIm.jpg",warning:"⚠️ يجب شراء الكتابين معًا، ولا يمكن شراء جزء منفرد.",description:"تستدعي أحداث غامضة البطلة إلى دالاس لكشف مصير شخص يهمها وسط صراعات خفية بين فصائل ما وراء الطبيعة."},
+{isNew:true,title:"متجر دالجوت للأحلام - الجزء الأول",author:"لي مي ييه (Lee Mi-ye)",categories:["الكتب المترجمة"],price:95,series:"ثنائية متجر دالجوت للأحلام",image:"https://www.yallatoys.com/cdn/shop/files/9789779923178_1.jpg?v=1771872653",warning:"⚠️ يجب شراء الكتابين معًا، ولا يمكن شراء جزء منفرد.",description:"في حي لا ينام، يبيع متجر صغير أحلامًا جاهزة للزبائن مقابل ما يشعرون به من امتنان، لتتحول الأحلام إلى مرآة لشفاء القلوب."},
+{isNew:true,title:"متجر دالجوت للأحلام - الجزء الثاني",author:"لي مي ييه (Lee Mi-ye)",categories:["الكتب المترجمة"],price:80,series:"ثنائية متجر دالجوت للأحلام",image:"https://cdn.salla.sa/qxKOd/59f83fb0-8b0b-496b-b38e-d0f7f95e328c-1000x1000-TrFeNBhiJ3t45BvcMqkugNkX0G9msry3XjHZZjzM.jpg",warning:"⚠️ يجب شراء الكتابين معًا، ولا يمكن شراء جزء منفرد.",description:"تعود الشخصيات إلى المتجر لتواجه أسئلة أعمق عن معنى الأحلام المنسية وكيف تصنع الذاكرة هويتنا."},
+{isNew:true,title:"دماء الملوك الأوائل",author:"سونغ إل-كيم (Sung-il Kim)",categories:["الكتب المترجمة"],price:110,image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/05e50a78-469e-473e-a5b3-d895f8dea067.jpg",description:"في مملكة تحكمها سلالات ملكية مرتبطة بقوى قديمة، يشتعل صراع وراثة يختبر الولاء والبقاء وسط مؤامرات القصر."},
+{isNew:true,title:"الكل هنا يكذب",author:"شاري لابينا (Shari Lapena)",categories:["الكتب المترجمة"],price:80,image:"https://assets.kenzz.com/processed/213813/001_cc-3_1200.webp",description:"عقب اختفاء مأساوي في مجتمع يبدو مثاليًا، تبدأ التحقيقات في كشف أسرار وخيانة تخفيها كل أسرة خلف أبوابها المغلقة."},
+{isNew:true,title:"السيرك الليلي",author:"إيرين مورجنسترن (Erin Morgenstern)",categories:["الكتب المترجمة"],price:95,image:"https://cdn.salla.sa/qxKOd/iCXITmaJj1P88esojAcRcwXuPxvxfLW6DS1IfRXH.jpg",description:"سيرك يظهر دون سابق إنذار ليلًا فقط، ليكون ساحة لمنافسة سحرية خفية بين متدربين يقعان في حب يهدد قواعد اللعبة."},
+{isNew:true,title:"مملكة الأشرار - الجزء الأول",author:"كيري مانيسكالكو (Kerri Maniscalco)",categories:["الكتب المترجمة"],price:95,series:"سلسلة مملكة الأشرار",image:"https://store.jarirreader.com/images/original/1712572836_41293.jpg",warning:"⚠️ يجب شراء السلسلة كاملة بأجزائها الثلاثة معًا.",description:"تتحالف ساحرة شابة مع أحد أمراء الجحيم لكشف قاتل شقيقتها التوأم وسط دوائر السلطة والخطر."},
+{isNew:true,title:"مملكة المرعبين - الجزء الثاني",author:"كيري مانيسكالكو (Kerri Maniscalco)",categories:["الكتب المترجمة"],price:95,series:"سلسلة مملكة الأشرار",image:"https://cdn.salla.sa/mDXeN/2ad0443e-9e19-4c5e-8289-59b046473cde-1000x1000-bbis7F4JKvkrbaOuqIAsM5j5k909tteW7VO2RoM0.jpg",warning:"⚠️ يجب شراء السلسلة كاملة بأجزائها الثلاثة معًا.",description:"تتعمق التحالفات الهشة داخل الممالك السبع وتتصاعد المواجهات مع انكشاف أسرار العرش."},
+{isNew:true,title:"مملكة الملعونين - الجزء الثالث",author:"كيري مانيسكالكو (Kerri Maniscalco)",categories:["الكتب المترجمة"],price:95,series:"سلسلة مملكة الأشرار",image:"https://cdn.salla.sa/nNyNe/5c225764-9a9d-4c30-a43a-567b2ead5404-1000x1000-AOzx1GR3FUJ2EN0wL3GpvXCyLdNatXUSMMHIUuLZ.jpg",warning:"⚠️ يجب شراء السلسلة كاملة بأجزائها الثلاثة معًا.",description:"تصل الحرب على العرش إلى ذروتها في مواجهة حاسمة تحدد مصير البشر والشياطين."},
+{isNew:true,title:"الشيطان والمياه المظلمة",author:"ستيوارت تورتون (Stuart Turton)",categories:["الكتب المترجمة"],price:115,image:"https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1703526771i/202507462.jpg",description:"على متن سفينة متجهة من باتافيا إلى أمستردام، تقع جرائم ووقائع غامضة يربطها البعض بلعنة بحرية قديمة."},
+{isNew:true,title:"كل أزرق سماء",author:"ميليسا دا كوستا (Mélissa Da Costa)",categories:["الكتب المترجمة"],price:115,image:"https://ainbookstore.com/image/cache/catalog/%D9%83%D9%84%20%D8%A3%D8%B2%D8%B1%D9%82%20%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D8%A1-502x800.jpg",description:"ينطلق شاب في رحلة برية أخيرة برفقة رفيقة غامضة، لتتحول الطرق المفتوحة إلى مساحة للتصالح والحب والذاكرة."},
+{isNew:true,title:"كل أزرق سماء - نسخة هارد كافر",author:"ميليسا دا كوستا (Mélissa Da Costa)",categories:["الكتب المترجمة"],price:135,image:"https://ketabklbabk.com/wp-content/uploads/2025/06/%D9%83%D9%84-%D8%A3%D8%B2%D8%B1%D9%82-%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D8%A1%E2%80%8E.jpg.webp",description:"ينطلق شاب في رحلة برية أخيرة برفقة رفيقة غامضة، لتتحول الطرق المفتوحة إلى مساحة للتصالح والحب والذاكرة."},
+{isNew:true,title:"المنزل قبل الظلام",author:"رايلي ساجر (Riley Sager)",categories:["الكتب المترجمة"],price:100,image:"https://d11v1jq8owgw3u.cloudfront.net/wp-content/uploads/2024/09/02100927/WhatsApp-Image-2024-09-01-at-6.19.14-AM-674x1024.jpeg",description:"ترث امرأة منزلًا قديمًا يلاحقه ماضٍ دموي، لتجد نفسها مضطرة لمواجهة ما إذا كانت ذكريات عائلتها حقيقة أم وهماً."},
+{isNew:true,title:"النزيل",author:"سيباستيان فيتزيك (Sebastian Fitzek)",categories:["الكتب المترجمة"],price:95,image:"https://media.zid.store/thumbs/6e6836fc-e53d-41e4-899b-5ed9a4473aa1/55afb770-8e13-4c83-83d1-983047b1ad8e-thumbnail-770x770-70.jpg",description:"يدخل أب مصحة نفسية متخفيًا للبحث عن ابنه المختفي، ليكتشف أن الخروج منها قد يكون أصعب من الدخول."},
+{isNew:true,title:"ظل النوم",author:"سيباستيان فيتزيك (Sebastian Fitzek)",categories:["الكتب المترجمة"],price:95,image:"https://media.zid.store/6e6836fc-e53d-41e4-899b-5ed9a4473aa1/866e9ff1-2f89-45ec-a15a-bed8be63e893.jpg",description:"تتقاطع خيوط اختفاء غامض مع اضطرابات نوم حادة، في مطاردة نفسية تكشف أن الحقيقة ليست دائمًا في اليقظة."},
+{isNew:true,title:"بدافع القتل",author:"أنتوني هورويتز (Anthony Horowitz)",categories:["الكتب المترجمة"],price:100,image:"https://cc02fu17ufx0v59u.public.blob.vercel-storage.com/covers/9789779603001.webp",description:"يستعين محقق سابق بكاتب لمتابعة قضية قتل غامضة تبدو فيها كل تفصيلة كأنها فصل مكتوب مسبقًا."},
+{isNew:true,title:"في عالم الأشباح الجائعة",author:"د. جابور ماتيه (Gabor Maté)",categories:["الكتب المترجمة"],price:110,image:"https://ak-asset.jarir.com/akeneo-prod/asset/1/f/7/f/1f7f24c51fbb10cec64c9e8b1e400e29a6c25b21_630627.jpg",description:"يفحص الكتاب الجذور النفسية والعاطفية للإدمان وكيف تتحول المحاولات المبكرة للهروب من الألم إلى أسر طويل."},
+{isNew:true,title:"المكتبة المفقودة",author:"إيفي وودز (Evie Woods)",categories:["الكتب المترجمة"],price:100,image:"https://ak-asset.jarir.com/akeneo-prod/asset/4/7/0/0/4700ff373d28785df32da5e007e9b86de04d2fba_656158.jpg",description:"يقود دفتر قديم ورسائل غامضة إلى مكتبة خفية تجمع بين أرواح الكتب وحكايات نساء فرّقتهن الأزمنة."}
 ];
-
-// بيانات سلاسل الروايات
 
 const seriesData=[
-
-{
-name:"الخماسية القديمة",
-author:"أسامة المسلم",
-description:"خمس روايات من عالم الرعب والغموض، تأخذك في حكايات مختلفة مليئة بالأسرار والأحداث غير المتوقعة.",
-seriesName:"من الخماسية القديمة لأسامة المسلم"
-},
-
-{
-name:"سلسلة خوف",
-author:"أسامة المسلم",
-description:"رحلة خوف في عالم خفي مليء بالأسرار والكائنات الغامضة، تبدأ بكتاب غريب وتتوسع أحداثها عبر ثلاثة أجزاء.",
-bookTitles:[
-"خوف - الجزء الأول",
-"خوف - الجزء الثاني",
-"خوف - الجزء الثالث"
-]
-},
-
-{
-name:"صخب الخسيف",
-author:"أسامة المسلم",
-description:"ثلاثة أجزاء في مجموعة واحدة، تأخذك إلى حكايات متشابكة وأحداث غامضة من عالم أسامة المسلم.",
-bookTitles:["صخب الخسيف - السلسلة كاملة"]
-},
-
-{
-name:"الخماسية الجديدة",
-author:"أسامة المسلم",
-description:"خمس حكايات جديدة تجمع بين الغموض والرعب والأحداث غير المتوقعة.",
-seriesName:"من الخماسية الجديدة لأسامة المسلم"
-},
-
-{
-name:"وهج البنفسج",
-author:"أسامة المسلم",
-description:"رحلة فانتازيا بين عوالم الكتب والخيال، في مجموعة تضم الجزأين معًا.",
-bookTitles:["وهج البنفسج - السلسلة كاملة"]
-},
-
-{
-name:"ملحمة البحور السبعة",
-author:"أسامة المسلم",
-description:"ملحمة فانتازيا بحرية تبدأ مع الحورية لج، وتتشابك فيها الأسرار والصراعات والطموحات عبر خمسة أجزاء.",
-seriesName:"من ملحمة البحور السبعة"
-},
-
-{
-name:"بساتين عربستان",
-author:"أسامة المسلم",
-description:"ملحمة فانتازيا عربية تدور حول الساحرات والصراعات والثأر، في عالم واسع من السحر والمغامرات.",
-seriesName:"من سلسلة بساتين عربستان"
-}
-
-,
-{
-name:"سلسلة بيت الخناس",author:"معن بن هلال الهنائي",
-description:"ثلاثة أجزاء تمزج الرعب بالجريمة والتحقيق، وتدور حول محققين وسحرة وأسرار تقود إلى أحداث شيطانية متتابعة.",
-seriesName:"سلسلة بيت الخناس"
-},
-{
-name:"سلسلة العوسج",author:"الجوهرة رمال",
-description:"رحلة فانتازيا ورعب تبدأ بلعنة وشجرة غامضة، ثم تتسع إلى عوالم أخرى وملحمة في العالم السفلي.",
-seriesName:"سلسلة العوسج"
-},
-{
-name:"مخطوطة بن إسحاق",author:"حسن الجندي",
-description:"ثلاثية رعب وغموض تدور حول المخطوطات والرموز والطقوس والأصوات التي تطارد أبطالها.",
-seriesName:"سلسلة مخطوطة بن إسحاق"
-},
-{
-name:"ليلة في جهنم",author:"حسن الجندي",
-description:"ثلاث روايات رعب تتنقل بين منزل غامض ووقائع لا تبدو كما نراها وحكايات يختلط فيها الواقع بالخيال.",
-seriesName:"سلسلة ليلة في جهنم"
-},
-{
-name:"سلسلة مخلوقات الليل",author:"فجر سليمان",
-description:"جزآن من الفانتازيا عن كائنات أسطورية وممالك وصراعات بين أبناء القمر وأبناء الشمس. يجب شراء الجزأين معًا.",
-seriesName:"سلسلة مخلوقات الليل"
-},
-{
-name:"ملحمة الطين والنار",author:"أحمد آل حمدان",
-description:"ملحمة فانتازيا عربية تمتد عبر خمسة أجزاء، وتتشابك فيها عوالم الإنس والجن والحروب والعهود والحب والتضحيات.",
-seriesName:"ملحمة الطين والنار"
-},
-{
-name:"سلسلة آرسس",author:"أحمد آل حمدان",
-description:"روايتان من الخيال العلمي والتشويق، تنطلقان من اكتشاف جسم غريب في السماء ومهمة بحث سرية تكشف أسرارًا جديدة.",
-seriesName:"سلسلة آرسس"
-},
-{
-name:"سلسلة مدينة الحب لا يسكنها العقلاء",author:"أحمد آل حمدان",
-description:"ثلاثية رومانسية وجدانية عن الحب والغياب والرسائل والذكريات، وما يتركه الفراق في القلب.",
-seriesName:"سلسلة مدينة الحب لا يسكنها العقلاء"
-}
-
+{name:"الخماسية القديمة",author:"أسامة المسلم",description:"خمس روايات من عالم الرعب والغموض، تأخذك في حكايات مختلفة مليئة بالأسرار والأحداث غير المتوقعة.",seriesName:"من الخماسية القديمة لأسامة المسلم"},
+{name:"سلسلة خوف",author:"أسامة المسلم",description:"رحلة خوف في عالم خفي مليء بالأسرار والكائنات الغامضة، تبدأ بكتاب غريب وتتوسع أحداثها عبر ثلاثة أجزاء.",bookTitles:["خوف - الجزء الأول","خوف - الجزء الثاني","خوف - الجزء الثالث"]},
+{name:"صخب الخسيف",author:"أسامة المسلم",description:"ثلاثة أجزاء في مجموعة واحدة، تأخذك إلى حكايات متشابكة وأحداث غامضة من عالم أسامة المسلم.",bookTitles:["صخب الخسيف - السلسلة كاملة"]},
+{name:"الخماسية الجديدة",author:"أسامة المسلم",description:"خمس حكايات جديدة تجمع بين الغموض والرعب والأحداث غير المتوقعة.",seriesName:"من الخماسية الجديدة لأسامة المسلم"},
+{name:"وهج البنفسج",author:"أسامة المسلم",description:"رحلة فانتازيا بين عوالم الكتب والخيال، في مجموعة تضم الجزأين معًا.",bookTitles:["وهج البنفسج - السلسلة كاملة"]},
+{name:"ملحمة البحور السبعة",author:"أسامة المسلم",description:"ملحمة فانتازيا بحرية تبدأ مع الحورية لج، وتتشابك فيها الأسرار والصراعات والطموحات عبر خمسة أجزاء.",seriesName:"من ملحمة البحور السبعة"},
+{name:"بساتين عربستان",author:"أسامة المسلم",description:"ملحمة فانتازيا عربية تدور حول الساحرات والصراعات والثأر، في عالم واسع من السحر والمغامرات.",seriesName:"من سلسلة بساتين عربستان"},
+{name:"سلسلة بيت الخناس",author:"معن بن هلال الهنائي",description:"ثلاثة أجزاء تمزج الرعب بالجريمة والتحقيق، وتدور حول محققين وسحرة وأسرار تقود إلى أحداث شيطانية متتابعة.",seriesName:"سلسلة بيت الخناس"},
+{name:"سلسلة العوسج",author:"الجوهرة رمال",description:"رحلة فانتازيا ورعب تبدأ بلعنة وشجرة غامضة، ثم تتسع إلى عوالم أخرى وملحمة في العالم السفلي.",seriesName:"سلسلة العوسج"},
+{name:"مخطوطة بن إسحاق",author:"حسن الجندي",description:"ثلاثية رعب وغموض تدور حول المخطوطات والرموز والطقوس والأصوات التي تطارد أبطالها.",seriesName:"سلسلة مخطوطة بن إسحاق"},
+{name:"ليلة في جهنم",author:"حسن الجندي",description:"ثلاث روايات رعب تتنقل بين منزل غامض ووقائع لا تبدو كما نراها وحكايات يختلط فيها الواقع بالخيال.",seriesName:"سلسلة ليلة في جهنم"},
+{name:"سلسلة مخلوقات الليل",author:"فجر سليمان",description:"جزآن من الفانتازيا عن كائنات أسطورية وممالك وصراعات بين أبناء القمر وأبناء الشمس. يجب شراء الجزأين معًا.",seriesName:"سلسلة مخلوقات الليل"},
+{name:"ملحمة الطين والنار",author:"أحمد آل حمدان",description:"ملحمة فانتازيا عربية تمتد عبر خمسة أجزاء، وتتشابك فيها عوالم الإنس والجن والحروب والعهود والحب والتضحيات.",seriesName:"ملحمة الطين والنار"},
+{name:"سلسلة آرسس",author:"أحمد آل حمدان",description:"روايتان من الخيال العلمي والتشويق، تنطلقان من اكتشاف جسم غريب في السماء ومهمة بحث سرية تكشف أسرارًا جديدة.",seriesName:"سلسلة آرسس"},
+{name:"سلسلة مدينة الحب لا يسكنها العقلاء",author:"أحمد آل حمدان",description:"ثلاثية رومانسية وجدانية عن الحب والغياب والرسائل والذكريات، وما يتركه الفراق في القلب.",seriesName:"سلسلة مدينة الحب لا يسكنها العقلاء"},
+{name:"تحقيقات نوح الألفي",author:"ميرنا المهدي",description:"سلسلة من ست قضايا بوليسية يتولى التحقيق فيها نوح الألفي وقطز المحمدي، وتمزج بين الجريمة والغموض والقدرات الخارقة.",seriesName:"سلسلة تحقيقات نوح الألفي"},
+{name:"ثنائية دماء تتاروبيت",author:"سارة أيت باحمد",description:"ثنائية فانتازيا ورعب تمتزج فيها الأحلام بالكوابيس، وتتطور أحداثها عبر جزأين متصلين.",seriesName:"ثنائية دماء تتاروبيت"},
+{name:"سلسلة ميت حتى حلول الظلام",author:"تشارلين هاريس",description:"سلسلة تجمع بين الفانتازيا والرعب والرومانسية. ⚠️ يجب شراء الكتابين معًا.",seriesName:"سلسلة ميت حتى حلول الظلام"},
+{name:"ثنائية متجر دالجوت للأحلام",author:"لي مي ييه (Lee Mi-ye)",description:"ثنائية من الفانتازيا الدافئة. ⚠️ يجب شراء الكتابين معًا.",seriesName:"ثنائية متجر دالجوت للأحلام"},
+{name:"سلسلة مملكة الأشرار",author:"كيري مانيسكالكو (Kerri Maniscalco)",description:"ثلاثية تجمع بين الفانتازيا المظلمة والرومانسية والغموض. ⚠️ يجب شراء السلسلة كاملة بأجزائها الثلاثة معًا.",seriesName:"سلسلة مملكة الأشرار"}
 ];
 
-// جلب كتب كل سلسلة
 function getSeriesBooks(series){
-
-if(series.seriesName){
-return books.filter(book=>book.series===series.seriesName);
-}
-
+if(series.seriesName)return books.filter(book=>book.series===series.seriesName);
 return books.filter(book=>series.bookTitles.includes(book.title));
-
 }
-const bookPublicationData = {
-    "إنني أتعفن رعبًا": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "655 صفحة" },
-    "أكتب حتى لا يأكلني الشيطان": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "482 صفحة" },
-    "أكتب حتى لا أصاب بالجنون": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
-    "أكتب حتى لا أنكسر": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "294–296 صفحة (بحسب بيانات الطبعة)" },
-    "بيتشيني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "600 صفحة" },
-    "نامت الأعين واستيقظت الوحوش": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "836 صفحة (تحتاج مطابقة الطبعة)" },
-    "سعد الدباس": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "111 صفحة" },
-    "جحيم العابرين": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "111 صفحة" },
-    "شبكة العنكبوت": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "119 صفحة" },
-    "أرض القرابين": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "119 صفحة" },
-    "أجيج": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "119 صفحة" },
-    "خوف - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
-    "خوف - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
-    "خوف - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
-    "صخب الخسيف - السلسلة كاملة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "3 أجزاء؛ لا يوجد عدد موحد للنسخة المجمعة" },
-    "ليلة ماطرة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "160 صفحة" },
-    "النداء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "144 صفحة" },
-    "الغيهب": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "192 صفحة" },
-    "الوليمة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "247 صفحة" },
-    "الانتهازي": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "208 صفحة" },
-    "هذا ما حدث معي": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "447–448 صفحة (بحسب الطبعة)" },
-    "هذا ما حدث معها": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "430 صفحة" },
-    "وهج البنفسج - السلسلة كاملة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "جزآن؛ 304 + 424 صفحة (الإجمالي 728)" },
-    "الدوائر الخمس": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "352 صفحة" },
-    "لج": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "512 صفحة" },
-    "ملكة الغرانيق": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "512 صفحة" },
-    "ثورة الحور": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
-    "صراع الملكات": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
-    "فجر السايرينات": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "غير مثبت لطبعة محددة" },
-    "بساتين عربستان": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "535–536 صفحة (بحسب الطبعة)" },
-    "عصبة الشياطين": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "512 صفحة" },
-    "رياح هجر": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "573 صفحة" },
-    "العرجاء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "509–512 صفحة (بحسب الطبعة)" },
-    "الساحرة الهجينة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "464–528 صفحة (بحسب الطبعة)" },
-    "عرين الأسد": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "655–656 صفحة (بحسب الطبعة)" },
-    "بيت الخناس - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "382 صفحة" },
-    "بيت الخناس - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "606 صفحة" },
-    "بيت الخناس - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "191 صفحة" },
-    "قصاص": { publisher: "دار الأدب العربي للنشر والتوزيع", pages: "332 صفحة" },
-    "العوسج - الجزء الأول": { publisher: "مركز الأدب العربي للنشر", pages: "279 صفحة" },
-    "العوسج - الجزء الثاني (ملحمة العالم السفلي)": { publisher: "مركز الأدب العربي للنشر", pages: "159 صفحة" },
-    "العرين": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "443 صفحة" },
-    "جمرة": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "349 صفحة" },
-    "بين الأساطير": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "239–240 صفحة بحسب الطبعة" },
-    "ساحرة آدغشتري": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "467 صفحة" },
-    "دمو": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "270–272 صفحة بحسب الطبعة" },
-    "قوت": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "384 صفحة" },
-    "العين الحمراء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "258 صفحة" },
-    "الصدف السوداء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "328 صفحة" },
-    "مدينة الموتى - الجزء الأول": { publisher: "دارك للنشر والتوزيع", pages: "192 صفحة" },
-    "المرتد - الجزء الثاني": { publisher: "دارك للنشر والتوزيع", pages: "253 صفحة" },
-    "العائد - الجزء الثالث": { publisher: "دارك للنشر والتوزيع", pages: "304 صفحة" },
-    "الجزار": { publisher: "دارك للنشر والتوزيع", pages: "249 صفحة" },
-    "ابتسم فأنت ميت": { publisher: "دارك للنشر والتوزيع", pages: "277–280 صفحة بحسب الطبعة" },
-    "أذكار الموت": { publisher: "دارك للنشر والتوزيع", pages: "251–256 صفحة بحسب الطبعة" },
-    "منزل أبو خطوة - الجزء الأول": { publisher: "دارك للنشر والتوزيع", pages: "248 صفحة" },
-    "الرصد - الجزء الثاني": { publisher: "دارك للنشر والتوزيع", pages: "311–312 صفحة بحسب الطبعة" },
-    "أيام الباشا - الجزء الثالث": { publisher: "دارك للنشر والتوزيع", pages: "248–317 صفحة بحسب الطبعة" },
-    "نوح المذبوح": { publisher: "دارك للنشر والتوزيع", pages: "288 صفحة" },
-    "مخلوقات الليل - الجزء الأول": { publisher: "نوفا بلس للنشر والتوزيع", pages: "364 صفحة" },
-    "مخلوقات الليل - الجزء الثاني": { publisher: "نوفا بلس للنشر والتوزيع", pages: "496 صفحة" },
-    "أبابيل - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "404 صفحة" },
-    "الجساسة - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "340 صفحة" },
-    "جومانا - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "331 صفحة" },
-    "السجيل - الجزء الرابع": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "356–358 صفحة بحسب الطبعة" },
-    "الزمهرير - الجزء الخامس": { publisher: "دار إرفاء للنشر والتوزيع", pages: "373 صفحة" },
-    "آزر": { publisher: "دار إرفاء للنشر والتوزيع", pages: "420 صفحة" },
-    "آرسس - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "227 صفحة" },
-    "آرسس - الجزء الثاني": { publisher: "دار إرفاء للنشر والتوزيع", pages: "249 صفحة" },
-    "مدينة الحب لا يسكنها العقلاء - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "144 صفحة" },
-    "أنت كل أشيائي الجميلة - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "220–222 صفحة بحسب الطبعة" },
-    "ردني إليك - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "293–296 صفحة بحسب الطبعة" }
+
+const bookPublicationData={
+"إنني أتعفن رعبًا":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"655 صفحة"},
+"أكتب حتى لا يأكلني الشيطان":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"482 صفحة"},
+"أكتب حتى لا أصاب بالجنون":{publisher:"غير محددة",pages:"416 صفحة"},
+"أكتب حتى لا أنكسر":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"294–296 صفحة (بحسب بيانات الطبعة)"},
+"بيتشيني":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"600 صفحة"},
+"نامت الأعين واستيقظت الوحوش":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"836 صفحة (تحتاج مطابقة الطبعة)"},
+"سعد الدباس":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"111 صفحة"},
+"جحيم العابرين":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"111 صفحة"},
+"شبكة العنكبوت":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"119 صفحة"},
+"أرض القرابين":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"119 صفحة"},
+"أجيج":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"119 صفحة"},
+"خوف - الجزء الأول":{publisher:"غير محددة",pages:"302 صفحة"},
+"خوف - الجزء الثاني":{publisher:"غير محددة",pages:"312 صفحة"},
+"خوف - الجزء الثالث":{publisher:"غير محددة",pages:"319 صفحة"},
+"صخب الخسيف - السلسلة كاملة":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"3 أجزاء؛ لا يوجد عدد موحد للنسخة المجمعة"},
+"ليلة ماطرة":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"160 صفحة"},
+"النداء":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"144 صفحة"},
+"الغيهب":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"192 صفحة"},
+"الوليمة":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"247 صفحة"},
+"الانتهازي":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"208 صفحة"},
+"هذا ما حدث معي":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"447–448 صفحة (بحسب الطبعة)"},
+"هذا ما حدث معها":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"430 صفحة"},
+"وهج البنفسج - السلسلة كاملة":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"جزآن؛ 304 + 424 صفحة (الإجمالي 728)"},
+"الدوائر الخمس":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"352 صفحة"},
+"لج":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"512 صفحة"},
+"ملكة الغرانيق":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"512 صفحة"},
+"ثورة الحور":{publisher:"غير محددة",pages:"504 صفحة"},
+"صراع الملكات":{publisher:"غير محددة",pages:"535 صفحة"},
+"فجر السايرينات":{publisher:"غير محددة",pages:"528 صفحة"},
+"بساتين عربستان":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"535–536 صفحة (بحسب الطبعة)"},
+"عصبة الشياطين":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"512 صفحة"},
+"رياح هجر":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"573 صفحة"},
+"العرجاء":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"509–512 صفحة (بحسب الطبعة)"},
+"الساحرة الهجينة":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"464–528 صفحة (بحسب الطبعة)"},
+"عرين الأسد":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"655–656 صفحة (بحسب الطبعة)"},
+"بيت الخناس - الجزء الأول":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"382 صفحة"},
+"بيت الخناس - الجزء الثاني":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"606 صفحة"},
+"بيت الخناس - الجزء الثالث":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"191 صفحة"},
+"قصاص":{publisher:"دار الأدب العربي للنشر والتوزيع",pages:"332 صفحة"},
+"العوسج - الجزء الأول":{publisher:"مركز الأدب العربي للنشر",pages:"279 صفحة"},
+"العوسج - الجزء الثاني (ملحمة العالم السفلي)":{publisher:"مركز الأدب العربي للنشر",pages:"159 صفحة"},
+"العرين":{publisher:"دار صفحات كتاب للنشر والتوزيع",pages:"443 صفحة"},
+"جمرة":{publisher:"دار صفحات كتاب للنشر والتوزيع",pages:"349 صفحة"},
+"بين الأساطير":{publisher:"دار صفحات كتاب للنشر والتوزيع",pages:"239–240 صفحة بحسب الطبعة"},
+"ساحرة آدغشتري":{publisher:"دار صفحات كتاب للنشر والتوزيع",pages:"467 صفحة"},
+"دمو":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"270–272 صفحة بحسب الطبعة"},
+"قوت":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"384 صفحة"},
+"العين الحمراء":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"258 صفحة"},
+"الصدف السوداء":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"328 صفحة"},
+"مدينة الموتى - الجزء الأول":{publisher:"دارك للنشر والتوزيع",pages:"192 صفحة"},
+"المرتد - الجزء الثاني":{publisher:"دارك للنشر والتوزيع",pages:"253 صفحة"},
+"العائد - الجزء الثالث":{publisher:"دارك للنشر والتوزيع",pages:"304 صفحة"},
+"الجزار":{publisher:"دارك للنشر والتوزيع",pages:"249 صفحة"},
+"ابتسم فأنت ميت":{publisher:"دارك للنشر والتوزيع",pages:"277–280 صفحة بحسب الطبعة"},
+"أذكار الموت":{publisher:"دارك للنشر والتوزيع",pages:"251–256 صفحة بحسب الطبعة"},
+"منزل أبو خطوة - الجزء الأول":{publisher:"دارك للنشر والتوزيع",pages:"248 صفحة"},
+"الرصد - الجزء الثاني":{publisher:"دارك للنشر والتوزيع",pages:"311–312 صفحة بحسب الطبعة"},
+"أيام الباشا - الجزء الثالث":{publisher:"دارك للنشر والتوزيع",pages:"248–317 صفحة بحسب الطبعة"},
+"نوح المذبوح":{publisher:"دارك للنشر والتوزيع",pages:"288 صفحة"},
+"مخلوقات الليل - الجزء الأول":{publisher:"نوفا بلس للنشر والتوزيع",pages:"364 صفحة"},
+"مخلوقات الليل - الجزء الثاني":{publisher:"نوفا بلس للنشر والتوزيع",pages:"496 صفحة"},
+"أبابيل - الجزء الأول":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"404 صفحة"},
+"الجساسة - الجزء الثاني":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"340 صفحة"},
+"جومانا - الجزء الثالث":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"331 صفحة"},
+"السجيل - الجزء الرابع":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"356–358 صفحة بحسب الطبعة"},
+"الزمهرير - الجزء الخامس":{publisher:"دار إرفاء للنشر والتوزيع",pages:"373 صفحة"},
+"آزر":{publisher:"دار إرفاء للنشر والتوزيع",pages:"420 صفحة"},
+"آرسس - الجزء الأول":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"227 صفحة"},
+"آرسس - الجزء الثاني":{publisher:"دار إرفاء للنشر والتوزيع",pages:"249 صفحة"},
+"مدينة الحب لا يسكنها العقلاء - الجزء الأول":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"144 صفحة"},
+"أنت كل أشيائي الجميلة - الجزء الثاني":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"220–222 صفحة بحسب الطبعة"},
+"ردني إليك - الجزء الثالث":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"293–296 صفحة بحسب الطبعة"},
+"ست الحسن - الجزء الأول":{publisher:"دار الكرمة",pages:"304 صفحات"},
+"لوز مر - الجزء الثاني":{publisher:"دار الكرمة",pages:"312 صفحة"},
+"عنب الثعلب - الجزء الثالث":{publisher:"دار الكرمة",pages:"264 صفحة"},
+"ذيل القط - الجزء الرابع":{publisher:"دار الكرمة",pages:"304 صفحات"},
+"مخالب القط - الجزء الخامس":{publisher:"دار الكرمة",pages:"352 صفحة"},
+"قضية السنوات السبع - الجزء السادس":{publisher:"دار الكرمة",pages:"352 صفحة"},
+"صديقي السيكوباتي":{publisher:"دار الكرمة",pages:"336 صفحة"},
+"جاز و روك":{publisher:"دار الكرمة",pages:"360 صفحة"},
+"دليل جدتي لقتل الأوغاد":{publisher:"دار الكرمة",pages:"248 صفحة"},
+"سفاح الأزقة":{publisher:"مركز الأدب العربي",pages:"240 صفحة"},
+"طائفة الشعيبة":{publisher:"مركز الأدب العربي",pages:"248 صفحة"},
+"طائرة 3:15 فجراً":{publisher:"مركز الأدب العربي",pages:"223 صفحة"},
+"دماء تتاروبيت - الجزء الأول":{publisher:"مركز الأدب العربي",pages:"256 صفحة"},
+"عصر التحف الفنية - الجزء الثاني":{publisher:"مركز الأدب العربي",pages:"319 صفحة"},
+"لا تستيقظي":{publisher:"دار الخان",pages:"495 صفحة"},
+"ميت حتى حلول الظلام - الجزء الأول":{publisher:"دار الخان",pages:"486 صفحة"},
+"موتى دالاس الأحياء - الجزء الثاني":{publisher:"دار الخان",pages:"404 صفحات"},
+"متجر دالجوت للأحلام - الجزء الأول":{publisher:"عصير الكتب",pages:"256 صفحة"},
+"متجر دالجوت للأحلام - الجزء الثاني":{publisher:"عصير الكتب",pages:"263 صفحة"},
+"دماء الملوك الأوائل":{publisher:"دار الخان",pages:"447 صفحة"},
+"الكل هنا يكذب":{publisher:"عصير الكتب",pages:"304 صفحات"},
+"السيرك الليلي":{publisher:"عصير الكتب",pages:"445 صفحة"},
+"مملكة الأشرار - الجزء الأول":{publisher:"مكتبة جرير",pages:"421 صفحة"},
+"مملكة المرعبين - الجزء الثاني":{publisher:"مكتبة جرير",pages:"389 صفحة"},
+"مملكة الملعونين - الجزء الثالث":{publisher:"مكتبة جرير",pages:"415 صفحة"},
+"الشيطان والمياه المظلمة":{publisher:"دار الخان",pages:"676 صفحة"},
+"كل أزرق سماء":{publisher:"منشورات وسم",pages:"676 صفحة"},
+"كل أزرق سماء - نسخة هارد كافر":{publisher:"منشورات وسم",pages:"676 صفحة"},
+"المنزل قبل الظلام":{publisher:"دار الرواق",pages:"478 صفحة"},
+"النزيل":{publisher:"بيت الكتب",pages:"380 صفحة"},
+"ظل النوم":{publisher:"بيت الكتب",pages:"344 صفحة"},
+"بدافع القتل":{publisher:"دار الكرمة",pages:"576 صفحة"},
+"في عالم الأشباح الجائعة":{publisher:"عصير الكتب",pages:"528 صفحة"},
+"المكتبة المفقودة":{publisher:"بيت الكتب",pages:"472 صفحة"}
 };
 
-// عناصر الصفحة
 const booksGrid=document.getElementById("booksGrid");
 const searchInput=document.getElementById("searchInput");
+const maxPriceInput=document.getElementById("maxPriceInput");
 const libraryTitle=document.getElementById("libraryTitle");
 const emptyMessage=document.getElementById("emptyMessage");
 
-// إعادة إظهار الصفحة الرئيسية والمكتبة
-function restoreMainPage(){
-
-document.getElementById("categories").style.display="block";
-document.getElementById("library").style.display="block";
-document.getElementById("seriesPage").style.display="none";
-
+// الوضع الليلي والنهاري
+function applySavedTheme(){
+const saved=localStorage.getItem("novellaTheme")||"light";
+const isDark=saved==="dark";
+document.body.classList.toggle("dark-mode",isDark);
+const btn=document.getElementById("themeToggle");
+if(btn){
+btn.textContent=isDark?"☀️":"🌙";
+btn.style.color=isDark?"#f3d8a8":"var(--burgundy)";
+}
+}
+function toggleTheme(){
+const next=document.body.classList.contains("dark-mode")?"light":"dark";
+localStorage.setItem("novellaTheme",next);
+applySavedTheme();
 }
 
-// إدارة المفضلة
-let favorites=[];
-try{favorites=JSON.parse(localStorage.getItem("novellaFavorites")||"[]")}catch(error){favorites=[]}
+// ومضة يومية ثابتة طوال اليوم
+function renderDailySpark(){
+const dayIndex=Math.floor(Date.now()/86400000);
+const sparks=[
+{type:"اقتباس مميز",title:"من حكايات NOVELLA",text:"«بعض الكتب لا تنتهي بإغلاق صفحتها الأخيرة، بل تبدأ إقامتها الحقيقية في الذاكرة.»"},
+{type:"كتاب مميز",title:books[dayIndex%books.length].title,text:`تأليف: ${books[dayIndex%books.length].author} — ${books[dayIndex%books.length].price} جنيه`},
+{type:"بيت شعري مميز",title:"من ديوان الذاكرة",text:"أعزُّ مكانٍ في الدُّنا سرجُ سابحٍ ** وخيرُ جليسٍ في الزمانِ كتابُ"}
+];
+const current=sparks[dayIndex%sparks.length];
+document.getElementById("dailySpark").innerHTML=`
+<div class="daily-spark-head">
+<h3>✦ ومضة من عالم الحكايات</h3>
+<span class="daily-spark-tag">${current.type}</span>
+</div>
+<p><strong>${current.title}</strong> — ${current.text}</p>
+`;
+}
 
+function restoreMainPage(){
+document.getElementById("categories").style.display="block";
+document.getElementById("library").style.display="block";
+document.getElementById("reviewsSection").style.display="block";
+document.getElementById("seriesPage").style.display="none";
+document.getElementById("bookDetailsPage").style.display="none";
+document.getElementById("thankYouPage").style.display="none";
+}
+
+let favorites=[];
+try{favorites=JSON.parse(localStorage.getItem("novellaFavorites")||"[]")}catch(e){favorites=[]}
 let currentBooks=[];
+let activeCategory=null;
+let showingNewArrivals=false;
 let showingFavorites=false;
+let detailsReturnTo="library";
+let lastOpenedSeriesIndex=null;
 
 function saveFavorites(){
 localStorage.setItem("novellaFavorites",JSON.stringify(favorites));
 updateFavoritesCount();
 }
-
 function isFavorite(title){return favorites.includes(title)}
-
 function updateFavoritesCount(){
 const count=document.getElementById("favoritesCount");
-if(count) count.textContent=favorites.length;
+if(count)count.textContent=favorites.length;
 }
-
 function toggleFavorite(title){
-
-if(isFavorite(title)){
-favorites=favorites.filter(item=>item!==title);
-}else{
-favorites.push(title);
-}
-
+if(isFavorite(title))favorites=favorites.filter(item=>item!==title);
+else favorites.push(title);
 saveFavorites();
-
 if(document.getElementById("bookDetailsPage").style.display==="block"){
-openBookDetails(title, detailsReturnTo);
+openBookDetails(title,detailsReturnTo);
 return;
 }
-
-if(showingFavorites){
-renderBooks(books.filter(book=>isFavorite(book.title)));
-}else{
-renderBooks(currentBooks);
+applyFilters(false);
 }
-
-}
-
 function showFavorites(){
 restoreMainPage();
 showingFavorites=true;
+showingNewArrivals=false;
+activeCategory=null;
 searchInput.value="";
-document.querySelectorAll(".category").forEach(button=>button.classList.remove("active"));
-booksGrid.classList.add("favorites-mode");
-emptyMessage.textContent="لسه مفيش كتب في المفضلة.";
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
 libraryTitle.textContent="♡ ركن حكاياتي المفضلة";
-renderBooks(books.filter(book=>isFavorite(book.title)));
-document.getElementById("library").scrollIntoView({behavior:"smooth"});
+applyFilters(true);
 }
 
-// عرض الكتب
 function renderBooks(list){
 currentBooks=list;
 booksGrid.innerHTML="";
-
-if(list.length===0){
-emptyMessage.style.display="block";
-return;
-}
-
+if(list.length===0){emptyMessage.style.display="block";return;}
 emptyMessage.style.display="none";
-
 list.forEach(book=>{
 const card=document.createElement("article");
 card.className="book-card";
-
 card.innerHTML=`
-<button class="favorite-btn ${isFavorite(book.title)?"active":""}"
-data-title="${encodeURIComponent(book.title)}"
-onclick="toggleFavorite(decodeURIComponent(this.dataset.title))"
-aria-label="إضافة إلى المفضلة">${isFavorite(book.title)?"♥":"♡"}</button>
-
-<img class="book-cover" src="${book.image}" alt="${book.title}" loading="lazy"
-data-title="${encodeURIComponent(book.title)}"
-onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')"
-style="cursor:pointer"
-onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
-
+<button class="favorite-btn ${isFavorite(book.title)?"active":""}" data-title="${encodeURIComponent(book.title)}" onclick="toggleFavorite(decodeURIComponent(this.dataset.title))" aria-label="إضافة إلى المفضلة">${isFavorite(book.title)?"♥":"♡"}</button>
+<img class="book-cover" src="${book.image}" alt="${book.title}" loading="lazy" data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')" style="cursor:pointer" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
 <div class="book-info">
-<h3 data-title="${encodeURIComponent(book.title)}"
-onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')"
-style="cursor:pointer">${book.title}</h3>
-
+<h3 data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')" style="cursor:pointer">${book.title}</h3>
 <p class="author">تأليف: ${book.author}</p>
 ${book.series?`<div class="series-label">${book.series}</div>`:""}
 ${book.warning?`<div class="warning">${book.warning}</div>`:""}
 <p class="description">${book.description}</p>
-
 <div class="book-bottom">
 <div class="price">${book.price} جنيه</div>
-<button class="add-cart-btn" data-title="${encodeURIComponent(book.title)}"
-onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
+<button class="add-cart-btn" data-title="${encodeURIComponent(book.title)}" onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
 </div>
 </div>`;
-
 booksGrid.appendChild(card);
 });
 }
 
-// فتح صفحة السلاسل
-function showSeriesPage(){
+function applyFilters(shouldScroll=false){
+let base=books;
+if(showingFavorites)base=base.filter(b=>isFavorite(b.title));
+else if(showingNewArrivals)base=base.filter(b=>b.isNew===true);
+else if(activeCategory)base=base.filter(b=>b.categories.includes(activeCategory));
 
-document.getElementById("categories").style.display="none";
-document.getElementById("library").style.display="none";
-document.getElementById("seriesPage").style.display="block";
-
-document.getElementById("seriesGrid").style.display="grid";
-document.getElementById("seriesDetail").style.display="none";
-
-renderSeries();
-
-document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
-
+const q=searchInput.value.trim().toLowerCase();
+if(q){
+base=base.filter(b=>
+b.title.toLowerCase().includes(q)||
+b.author.toLowerCase().includes(q)||
+b.categories.some(c=>c.toLowerCase().includes(q))||
+(b.series&&b.series.toLowerCase().includes(q))
+);
 }
 
-// عرض بطاقات السلاسل
-function renderSeries(){
-
-const grid=document.getElementById("seriesGrid");
-grid.innerHTML="";
-
-seriesData.forEach((series,index)=>{
-
-const seriesBooks=getSeriesBooks(series);
-const cover=seriesBooks.length?seriesBooks[0].image:"";
-
-const card=document.createElement("div");
-card.className="series-card";
-
-card.innerHTML=`
-
-<img src="${cover}" alt="${series.name}"
-onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
-
-<div class="series-card-info">
-
-<h3>${series.name}</h3>
-
-<p>تأليف: ${series.author}</p>
-
-<p>${seriesBooks.length} ${seriesBooks.length===1?"كتاب":"كتب"}</p>
-
-<button class="series-open-btn" onclick="openSeries(${index})">
-استكشفي السلسلة
-</button>
-
-</div>
-`;
-
-grid.appendChild(card);
-
-});
-
-}
-// فتح تفاصيل سلسلة
-function openSeries(index){
-
-lastOpenedSeriesIndex = index;
-
-const series=seriesData[index];
-const seriesBooks=getSeriesBooks(series);
-
-document.getElementById("seriesGrid").style.display="none";
-document.getElementById("seriesDetail").style.display="block";
-
-let content=`
-
-<div class="series-detail-head">
-
-<h2>${series.name}</h2>
-
-<p>تأليف: ${series.author}</p>
-
-<p>${series.description}</p>
-
-</div>
-
-<div class="series-books-grid">
-`;
-
-seriesBooks.forEach(book=>{
-
-content+=`
-
-<article class="book-card">
-
-<img class="book-cover" src="${book.image}"
-alt="${book.title}" loading="lazy"
-data-title="${encodeURIComponent(book.title)}"
-onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')"
-style="cursor:pointer"
-onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
-
-<div class="book-info">
-
-<h3 data-title="${encodeURIComponent(book.title)}"
-onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')"
-style="cursor:pointer">${book.title}</h3>
-
-<p class="author">تأليف: ${book.author}</p>
-
-${book.warning?`<div class="warning">${book.warning}</div>`:""}
-
-<p class="description">${book.description}</p>
-
-<div class="book-bottom">
-
-<div class="price">${book.price} جنيه</div>
-
-<button class="add-cart-btn"
-data-title="${encodeURIComponent(book.title)}"
-onclick="addToCart(decodeURIComponent(this.dataset.title))">
-أضف إلى السلة 🛒
-</button>
-
-</div>
-</div>
-</article>
-
-`;
-
-});
-
-content+="</div>";
-
-document.getElementById("seriesDetailContent").innerHTML=content;
-
-document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
-
+const maxPrice=Number(maxPriceInput.value);
+if(maxPriceInput.value.trim()!==""&&!Number.isNaN(maxPrice)){
+base=base.filter(b=>b.price<=maxPrice);
 }
 
-// العودة لقائمة السلاسل
-function backToSeries(){
-
-document.getElementById("seriesDetail").style.display="none";
-document.getElementById("seriesGrid").style.display="grid";
-
-document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
-
+renderBooks(base);
+if(shouldScroll)document.getElementById("library").scrollIntoView({behavior:"smooth"});
 }
 
-// عرض وصل حديثًا
+function clearPriceFilter(){maxPriceInput.value="";applyFilters();}
+function searchBooks(){applyFilters(false);}
+
 function showNewArrivals(button){
 restoreMainPage();
-booksGrid.classList.remove("favorites-mode");
-showingFavorites=false;
+showingFavorites=false;showingNewArrivals=true;activeCategory=null;
 searchInput.value="";
-document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
+document.querySelectorAll(".category").forEach(i=>i.classList.remove("active"));
 button.classList.add("active");
 libraryTitle.textContent="✦ وصل حديثًا ✦";
-emptyMessage.textContent="لسه مفيش كتب مضافة لقائمة وصل حديثًا.";
-const filtered=books.filter(book=>book.isNew===true);
-renderBooks(filtered);
-document.getElementById("library").scrollIntoView({behavior:"smooth"});
+applyFilters(true);
 }
 
-// عرض كل الكتب
 function showAllBooks(){
-
-    document.getElementById("categories").style.display="";
-    document.getElementById("library").style.display="";
-    document.getElementById("seriesPage").style.display="none";
-
-    booksGrid.classList.remove("favorites-mode");
-    showingFavorites=false;
-
-    searchInput.value="";
-    libraryTitle.textContent="مكتبة NOVELLA";
-    emptyMessage.textContent="مفيش كتب مطابقة للبحث.";
-
-    document.querySelectorAll(".category").forEach(button=>{
-        button.classList.remove("active");
-    });
-
-    renderBooks(books);
-
-    document.getElementById("library").scrollIntoView({
-        behavior:"smooth"
-    });
+restoreMainPage();
+showingFavorites=false;showingNewArrivals=false;activeCategory=null;
+searchInput.value="";
+libraryTitle.textContent="مكتبة NOVELLA";
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+applyFilters(true);
 }
 
-// تصفية الكتب حسب القسم
 function filterCategory(category,button){
 restoreMainPage();
-booksGrid.classList.remove("favorites-mode");
-showingFavorites=false;
+showingFavorites=false;showingNewArrivals=false;activeCategory=category;
 searchInput.value="";
-document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
+document.querySelectorAll(".category").forEach(i=>i.classList.remove("active"));
 button.classList.add("active");
 libraryTitle.textContent="قسم "+category;
-emptyMessage.textContent="مفيش كتب في القسم ده حاليًا.";
-const filtered=books.filter(book=>book.categories.includes(category));
-renderBooks(filtered);
-document.getElementById("library").scrollIntoView({behavior:"smooth"});
+applyFilters(true);
 }
 
-// البحث
-function searchBooks(){
-restoreMainPage();
-booksGrid.classList.remove("favorites-mode");
-showingFavorites=false;
-const query=searchInput.value.trim().toLowerCase();
-document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
-libraryTitle.textContent=query?"نتائج البحث":"مكتبة NOVELLA";
-emptyMessage.textContent="مفيش كتب مطابقة للبحث.";
-const filtered=books.filter(book=>
-book.title.toLowerCase().includes(query)||
-book.author.toLowerCase().includes(query)||
-book.categories.some(category=>category.toLowerCase().includes(query))||
-(book.series&&book.series.toLowerCase().includes(query))
-);
-renderBooks(filtered);
+function pickRandomBook(){
+const pool=currentBooks.length?currentBooks:books;
+const chosen=pool[Math.floor(Math.random()*pool.length)];
+if(chosen)openBookDetails(chosen.title,"library");
 }
 
-// إدارة سلة المشتريات
+function showSeriesPage(){
+document.getElementById("categories").style.display="none";
+document.getElementById("library").style.display="none";
+document.getElementById("reviewsSection").style.display="none";
+document.getElementById("thankYouPage").style.display="none";
+document.getElementById("seriesPage").style.display="block";
+document.getElementById("seriesGrid").style.display="grid";
+document.getElementById("seriesDetail").style.display="none";
+renderSeries();
+document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
+}
+
+function renderSeries(){
+const grid=document.getElementById("seriesGrid");
+grid.innerHTML="";
+seriesData.forEach((series,index)=>{
+const seriesBooks=getSeriesBooks(series);
+const cover=seriesBooks.length?seriesBooks[0].image:"";
+const card=document.createElement("div");
+card.className="series-card";
+card.innerHTML=`
+<img src="${cover}" alt="${series.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
+<div class="series-card-info">
+<h3>${series.name}</h3>
+<p>تأليف: ${series.author}</p>
+<p>${seriesBooks.length} ${seriesBooks.length===1?"كتاب":"كتب"}</p>
+<button class="series-open-btn" onclick="openSeries(${index})">استكشفي السلسلة</button>
+</div>`;
+grid.appendChild(card);
+});
+}
+
+function openSeries(index){
+lastOpenedSeriesIndex=index;
+const series=seriesData[index];
+const seriesBooks=getSeriesBooks(series);
+document.getElementById("seriesGrid").style.display="none";
+document.getElementById("seriesDetail").style.display="block";
+let content=`<div class="series-detail-head"><h2>${series.name}</h2><p>تأليف: ${series.author}</p><p>${series.description}</p></div><div class="series-books-grid">`;
+seriesBooks.forEach(book=>{
+content+=`
+<article class="book-card">
+<img class="book-cover" src="${book.image}" alt="${book.title}" loading="lazy" data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')" style="cursor:pointer">
+<div class="book-info">
+<h3 data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')" style="cursor:pointer">${book.title}</h3>
+<p class="author">تأليف: ${book.author}</p>
+${book.warning?`<div class="warning">${book.warning}</div>`:""}
+<p class="description">${book.description}</p>
+<div class="book-bottom">
+<div class="price">${book.price} جنيه</div>
+<button class="add-cart-btn" data-title="${encodeURIComponent(book.title)}" onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
+</div>
+</div>
+</article>`;
+});
+content+="</div>";
+document.getElementById("seriesDetailContent").innerHTML=content;
+}
+
+function backToSeries(){
+document.getElementById("seriesDetail").style.display="none";
+document.getElementById("seriesGrid").style.display="grid";
+}
+
+// السلة وحفظها
 let cart={};
-try{cart=JSON.parse(localStorage.getItem("novellaCart")||"{}")}catch(error){cart={}}
+try{cart=JSON.parse(localStorage.getItem("novellaCart")||"{}")}catch(e){cart={}}
+let cartToastTimer;
 
 function saveCart(){
 localStorage.setItem("novellaCart",JSON.stringify(cart));
 updateCartCount();
 }
-
 function updateCartCount(){
 const count=Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
 document.getElementById("cartCount").textContent=count;
 }
-
-let cartToastTimer;
-
 function addToCart(title){
 const book=books.find(item=>item.title===title);
 if(!book)return;
-if(cart[title]){
-cart[title].quantity+=1;
-}else{
-cart[title]={title:book.title,price:book.price,quantity:1};
-}
+if(cart[title])cart[title].quantity+=1;
+else cart[title]={title:book.title,price:book.price,quantity:1};
 saveCart();
 renderCart();
 const toast=document.getElementById("cartToast");
-
 if(toast){
 toast.style.display="block";
-toast.style.zIndex="99999";
-toast.style.position="fixed";
-toast.style.top="20px";
-toast.style.left="50%";
-toast.style.transform="translateX(-50%)";
-
 clearTimeout(cartToastTimer);
-
-cartToastTimer=setTimeout(()=>{
-toast.style.display="none";
-},2200);
+cartToastTimer=setTimeout(()=>{toast.style.display="none";},2200);
 }
 }
-
 function changeQuantity(title,amount){
 if(!cart[title])return;
 cart[title].quantity+=amount;
@@ -1797,18 +1064,31 @@ if(cart[title].quantity<=0)delete cart[title];
 saveCart();
 renderCart();
 }
-
 function removeFromCart(title){
 delete cart[title];
 saveCart();
 renderCart();
 }
 
-// تحديث محتويات السلة
+function syncGiftBookSelect(items){
+const select=document.getElementById("giftBookSelect");
+if(!select)return;
+const options=['<option value="كل الكتب في الطلب">كل الكتب في الطلب</option>'];
+items.forEach(item=>{
+options.push(`<option value="${item.title}">${item.title} (${item.quantity})</option>`);
+});
+select.innerHTML=options.join("");
+}
+
+function toggleGiftFields(){
+const checked=document.getElementById("isGiftCheckbox").checked;
+document.getElementById("giftFields").style.display=checked?"grid":"none";
+}
+
 function renderCart(){
 const container=document.getElementById("cartItems");
 const items=Object.values(cart);
-
+syncGiftBookSelect(items);
 if(items.length===0){
 container.innerHTML='<p class="cart-empty">السلة فارغة حاليًا، اختاري الكتب اللي بتحبيها أولًا ❤️</p>';
 }else{
@@ -1826,34 +1106,24 @@ container.innerHTML=items.map(item=>`
 </div>
 </div>`).join("");
 }
-
 const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 const method=document.querySelector('input[name="shippingMethod"]:checked');
 const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
-let shippingCost=0;
-let shippingText="لم يتم الاختيار";
-
+let shippingCost=0,shippingText="لم يتم الاختيار";
 if(method&&governorate){
 shippingCost=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
 shippingText=shippingCost+" جنيه";
 }
-
-const total=booksTotal+shippingCost;
 document.getElementById("booksTotal").textContent=booksTotal+" جنيه";
 document.getElementById("cartShipping").textContent=shippingText;
-document.getElementById("cartTotal").textContent=total+" جنيه";
+document.getElementById("cartTotal").textContent=(booksTotal+shippingCost)+" جنيه";
 updateCartCount();
 }
 
-// فتح وإغلاق السلة
-function openCart(){
-renderCart();
-document.getElementById("cartOverlay").style.display="flex";
-}
-function closeCart(){document.getElementById("cartOverlay").style.display="none"}
-function closeCartOnBackdrop(event){if(event.target.id==="cartOverlay")closeCart()}
+function openCart(){renderCart();document.getElementById("cartOverlay").style.display="flex";}
+function closeCart(){document.getElementById("cartOverlay").style.display="none";}
+function closeCartOnBackdrop(e){if(e.target.id==="cartOverlay")closeCart();}
 
-// أسعار الشحن حسب المحافظة
 const shippingPrices={
 "أسوان":105,"أسيوط":105,"الإسكندرية":85,"الإسماعيلية":85,"الأقصر":105,
 "البحر الأحمر":135,"البحيرة":85,"الجيزة":70,"الدقهلية":85,"السويس":85,
@@ -1862,15 +1132,8 @@ const shippingPrices={
 "بورسعيد":85,"جنوب سيناء":145,"دمياط":85,"سوهاج":105,
 "شمال سيناء":null,"قنا":105,"كفر الشيخ":85,"مطروح":145
 };
+const governorates=Object.keys(shippingPrices);
 
-const governorates=[
-"أسوان","أسيوط","الإسكندرية","الإسماعيلية","الأقصر","البحر الأحمر",
-"البحيرة","الجيزة","الدقهلية","السويس","الشرقية","الغربية","الفيوم",
-"القاهرة","القليوبية","المنوفية","المنيا","الوادي الجديد","بني سويف",
-"بورسعيد","جنوب سيناء","دمياط","سوهاج","شمال سيناء","قنا","كفر الشيخ","مطروح"
-];
-
-// إظهار المحافظات حسب طريقة الشحن
 function showGovernorates(){
 const method=document.querySelector('input[name="shippingMethod"]:checked');
 const section=document.getElementById("governorateSection");
@@ -1879,194 +1142,175 @@ const priceBox=document.getElementById("shippingPrice");
 if(!method)return;
 section.style.display="block";
 priceBox.textContent="";
-
-list.innerHTML=governorates.map(governorate=>{
-const price=method.value==="البريد المصري"?65:shippingPrices[governorate];
-if(price===null){
-return `<label class="governorate-option unavailable"><input type="radio" disabled><span>${governorate}</span><small>لا يوجد توصيل منزلي بهذه الشركة</small></label>`;
-}
-return `<label class="governorate-option">
-<input type="radio" name="customerGovernorate" value="${governorate}" onchange="updateShippingPrice();renderCart()">
-<span>${governorate}</span><strong>${price} جنيه</strong>
-</label>`;
+list.innerHTML=governorates.map(gov=>{
+const price=method.value==="البريد المصري"?65:shippingPrices[gov];
+if(price===null)return `<label class="governorate-option"><input type="radio" disabled><span>${gov}</span><small>غير متاح</small></label>`;
+return `<label class="governorate-option"><input type="radio" name="customerGovernorate" value="${gov}" onchange="updateShippingPrice();renderCart()"><span>${gov}</span><strong>${price} جنيه</strong></label>`;
 }).join("");
 }
 
-// تحديث سعر الشحن
 function updateShippingPrice(){
 const method=document.querySelector('input[name="shippingMethod"]:checked');
 const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
 const priceBox=document.getElementById("shippingPrice");
-
-if(!method||!governorate){
-priceBox.textContent="";
-renderCart();
-return;
-}
-
+if(!method||!governorate){priceBox.textContent="";renderCart();return;}
 const price=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
-
-if(method.value==="البريد المصري"){
-priceBox.innerHTML=`
-<div class="shipping-price">
-<strong>سعر الشحن: 65 جنيه</strong>
-<p class="shipping-warning">
-⚠️ ملحوظة: إذا زاد وزن الشحنة عن 2 كيلو، تُضاف 10 جنيهات على سعر الشحن.
-سيتم تأكيد السعر النهائي بعد مراجعة الطلب ووزن الكتب.
-</p>
-</div>`;
-}else{
 priceBox.textContent="سعر الشحن: "+price+" جنيه";
 }
 
-const booksTotal=Object.values(cart).reduce((sum,item)=>sum+item.price*item.quantity,0);
-const total=booksTotal+price;
-document.getElementById("cartTotal").textContent=total+" جنيه";
+function generateOrderCode(){
+const num=Math.floor(1000+Math.random()*9000);
+return "NV_"+num;
 }
 
-// تأكيد الطلب عبر واتساب
 function checkoutOrder(event){
 if(event)event.preventDefault();
 const items=Object.values(cart);
-
-if(items.length===0){
-alert("السلة فارغة! أضيفي كتابًا واحدًا على الأقل.");
-return;
-}
-
+if(items.length===0){alert("السلة فارغة! أضيفي كتابًا واحدًا على الأقل.");return;}
 const name=document.getElementById("customerName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
 const phone2=document.getElementById("customerPhone2").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
-
 const shippingMethod=document.querySelector('input[name="shippingMethod"]:checked');
 const selectedGovernorate=document.querySelector('input[name="customerGovernorate"]:checked');
+if(!shippingMethod||!selectedGovernorate){alert("من فضلك اختاري طريقة الشحن ومحافظتك.");return;}
+if(!name||!phone||!address){alert("من فضلك اكتبي اسمك ورقم هاتفك الأساسي وعنوان التوصيل.");return;}
 
-if(!shippingMethod||!selectedGovernorate){
-alert("من فضلك اختاري طريقة الشحن ومحافظتك.");
-return;
-}
+const isGift=document.getElementById("isGiftCheckbox").checked;
+const giftBook=document.getElementById("giftBookSelect").value;
+const giftMsg=document.getElementById("giftMessage").value.trim();
 
 const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 const shippingCost=shippingMethod.value==="البريد المصري"?65:shippingPrices[selectedGovernorate.value];
 const total=booksTotal+shippingCost;
+const orderCode=generateOrderCode();
 
-if(!name||!phone||!address){
-alert("من فضلك اكتبي اسمك ورقم هاتفك الأساسي وعنوان التوصيل.");
-return;
-}
+const orderRecord={
+code:orderCode,name,phone,phone2,address,
+shippingMethod:shippingMethod.value,
+governorate:selectedGovernorate.value,
+total,isGift,giftBook,giftMsg,
+createdAt:new Date().toISOString()
+};
+localStorage.setItem("novellaLastOrder",JSON.stringify(orderRecord));
 
-let message="مرحبًا NOVELLA، أريد تأكيد الطلب التالي:\n\n";
-items.forEach((item,index)=>{
-message+=`${index+1}- ${item.title} — الكمية: ${item.quantity} — ${item.price*item.quantity} جنيه\n`;
+let message=`مرحبًا NOVELLA، أريد تأكيد الطلب التالي:\nرقم الطلب: ${orderCode}\n\n`;
+items.forEach((item,i)=>{
+message+=`${i+1}- ${item.title} — الكمية: ${item.quantity} — ${item.price*item.quantity} جنيه\n`;
 });
-
-message+=
-`\nإجمالي الكتب: ${booksTotal} جنيه
-طريقة الشحن: ${shippingMethod.value}
-المحافظة: ${selectedGovernorate.value}
-سعر الشحن: ${shippingCost} جنيه
-الإجمالي شامل الشحن: ${total} جنيه
-
-${shippingMethod.value==="البريد المصري"?"⚠️ ملحوظة: إذا زاد وزن الشحنة عن 2 كيلو، تُضاف 10 جنيهات على سعر الشحن. سيتم تأكيد السعر النهائي بعد مراجعة الطلب ووزن الكتب.":""}
-
-الاسم: ${name}
-رقم الهاتف الأساسي: ${phone}
-رقم الهاتف الآخر: ${phone2||"غير متوفر"}
-عنوان التوصيل: ${address}
-
-برجاء تأكيد توافر الكتب وتكلفة التوصيل.`;
+message+=`\nإجمالي الكتب: ${booksTotal} جنيه\nطريقة الشحن: ${shippingMethod.value}\nالمحافظة: ${selectedGovernorate.value}\nسعر الشحن: ${shippingCost} جنيه\nالإجمالي شامل الشحن: ${total} جنيه\n`;
+if(isGift){
+message+=`\n🎁 الطلب هدية\nالكتاب المهدى: ${giftBook}\nرسالة الهدية: ${giftMsg||"بدون رسالة"}\n`;
+}
+message+=`\nالاسم: ${name}\nرقم الهاتف الأساسي: ${phone}\nرقم الهاتف الآخر: ${phone2||"غير متوفر"}\nعنوان التوصيل: ${address}`;
 
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
+closeCart();
+showThankYouPage(orderRecord);
 }
 
-// تشغيل الموقع
+function showThankYouPage(order){
+document.getElementById("categories").style.display="none";
+document.getElementById("library").style.display="none";
+document.getElementById("reviewsSection").style.display="none";
+document.getElementById("seriesPage").style.display="none";
+document.getElementById("bookDetailsPage").style.display="none";
+document.getElementById("thankYouPage").style.display="block";
+
+document.getElementById("thankYouContent").innerHTML=`
+<h2 style="color:var(--burgundy)">شكرًا لطلبك من NOVELLA ❤️</h2>
+<p style="margin-top:10px;color:var(--body-copy)">سعداء باختيارك عالمنا من الحكايات</p>
+<div class="order-code-box">${order.code}</div>
+<p style="color:var(--muted);font-size:13px">احتفظي برقم الطلب لمتابعته.</p>
+${order.isGift?`<p style="margin-top:12px;color:var(--burgundy)">🎁 هدية: ${order.giftBook} — "${order.giftMsg||""}"</p>`:""}
+<button class="all-books-btn" style="margin-top:20px" onclick="restoreMainPage()">العودة للمتجر</button>
+`;
+}
+
+// آراء العملاء
+const defaultReviews=[
+{name:"سارة محمود",rating:5,text:"التغليف ممتاز والكتب وصلت بحالة رائعة وفي الموعد."},
+{name:"منة الله طارق",rating:5,text:"تنوع السلاسل والترجمة مريح جدًا والأسعار مناسبة."}
+];
+let reviews=[];
+try{reviews=JSON.parse(localStorage.getItem("novellaReviews")||"null")||defaultReviews;}catch(e){reviews=defaultReviews;}
+
+function renderReviews(){
+const grid=document.getElementById("reviewsGrid");
+grid.innerHTML=reviews.map(r=>`
+<article class="review-card">
+<div class="review-head">
+<strong>${r.name}</strong>
+<span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
+</div>
+<p class="description" style="margin:0">${r.text}</p>
+</article>`).join("");
+}
+function addReview(e){
+e.preventDefault();
+const name=document.getElementById("reviewerName").value.trim();
+const rating=Number(document.getElementById("reviewRating").value);
+const text=document.getElementById("reviewText").value.trim();
+if(!name||!text)return;
+reviews.unshift({name,rating,text});
+localStorage.setItem("novellaReviews",JSON.stringify(reviews));
+renderReviews();
+e.target.reset();
+}
+
+// تفاصيل الكتاب
+function openBookDetails(title,source="library"){
+const book=books.find(b=>b.title===title);
+if(!book)return;
+detailsReturnTo=source;
+document.getElementById("categories").style.display="none";
+document.getElementById("library").style.display="none";
+document.getElementById("reviewsSection").style.display="none";
+document.getElementById("seriesPage").style.display="none";
+document.getElementById("thankYouPage").style.display="none";
+document.getElementById("bookDetailsPage").style.display="block";
+
+const pub=bookPublicationData[book.title]||{};
+document.getElementById("bookDetailsContent").innerHTML=`
+<div class="book-details-card">
+<img class="details-cover" src="${book.image}" alt="${book.title}">
+<div class="details-info">
+<h2>${book.title}</h2>
+<p class="details-author">تأليف: ${book.author||"غير محدد"}</p>
+<div class="details-publication">
+<p><strong>دار النشر:</strong> ${pub.publisher||"غير محددة"}</p>
+<p><strong>عدد الصفحات:</strong> ${pub.pages||"غير متاح حاليًا"}</p>
+</div>
+<h3 class="details-synopsis-title">نبذة عن القصة</h3>
+<p class="details-description">${book.description||""}</p>
+<p class="details-edition-note">ملحوظة: عدد الصفحات قد يختلف باختلاف الطبعة، والنسخ المعروضة في المتجر هاي كوبي.</p>
+<div class="details-price">${book.price} جنيه</div>
+${book.warning?`<p class="warning">${book.warning}</p>`:""}
+<div class="details-actions">
+<button class="details-cart-btn" onclick="addToCart(decodeURIComponent(this.dataset.title))" data-title="${encodeURIComponent(book.title)}">أضيفي للسلة 🛒</button>
+<button class="details-fav-btn ${isFavorite(book.title)?"active":""}" onclick="toggleFavorite(decodeURIComponent(this.dataset.title))" data-title="${encodeURIComponent(book.title)}">${isFavorite(book.title)?"♥ إزالة من المفضلة":"♡ أضيفي للمفضلة"}</button>
+</div>
+</div>
+</div>`;
+}
+
+function closeBookDetails(){
+document.getElementById("bookDetailsPage").style.display="none";
+if(detailsReturnTo==="series"){
+document.getElementById("seriesPage").style.display="block";
+document.getElementById("seriesGrid").style.display="none";
+document.getElementById("seriesDetail").style.display="block";
+}else{
+restoreMainPage();
+}
+}
+
+applySavedTheme();
+renderDailySpark();
 updateCartCount();
 updateFavoritesCount();
 renderBooks(books);
-
-let detailsReturnTo = "library";
-let lastOpenedSeriesIndex = null;
-
-// فتح تفاصيل الكتاب
-function openBookDetails(title, source = "library") {
-    const book = books.find(b => b.title === title);
-
-    if (!book) return;
-
-    detailsReturnTo = source;
-
-    document.getElementById("categories").style.display = "none";
-    document.getElementById("library").style.display = "none";
-    document.getElementById("seriesPage").style.display = "none";
-    document.getElementById("bookDetailsPage").style.display = "block";
-
-    document.getElementById("bookDetailsContent").innerHTML = `
-        <div class="book-details-card">
-
-            <img class="details-cover" src="${book.image}" alt="${book.title}">
-
-            <div class="details-info">
-                <h2>${book.title}</h2>
-
-                <p class="details-author">
-                    تأليف: ${book.author || "غير محدد"}
-                </p>
-
-                <div class="details-publication">
-                    <p><strong>دار النشر:</strong> ${bookPublicationData[book.title]?.publisher || "غير محددة"}</p>
-                    <p><strong>عدد الصفحات:</strong> ${bookPublicationData[book.title]?.pages || "غير متاح حاليًا"}</p>
-                </div>
-
-                <h3 class="details-synopsis-title">نبذة عن القصة</h3>
-                <p class="details-description">
-                    ${book.description || "لا توجد نبذة موثقة متاحة عن الكتاب حاليًا."}
-                </p>
-                <p class="details-edition-note">ملحوظة: عدد الصفحات قد يختلف باختلاف الطبعة، والنسخ المعروضة في المتجر هاي كوبي.</p>
-
-                <div class="details-price">
-                    ${book.price} جنيه
-                </div>
-
-                ${book.warning ? `
-                    <p class="details-warning">${book.warning}</p>
-                ` : ""}
-
-               <div class="details-actions">
-
-    <button class="details-cart-btn"
-        onclick="addToCart(decodeURIComponent(this.dataset.title))"
-        data-title="${encodeURIComponent(book.title)}">
-        أضيفي للسلة 🛒
-    </button>
-
-<button class="details-fav-btn ${isFavorite(book.title) ? "active" : ""}"
-        onclick="toggleFavorite(decodeURIComponent(this.dataset.title))"
-        data-title="${encodeURIComponent(book.title)}">
-        ${isFavorite(book.title) ? "♥ إزالة من المفضلة" : "♡ أضيفي للمفضلة"}
-    </button>
-
-</div>
-            </div>
-
-        </div>
-    `;
-}
-
-// إغلاق تفاصيل الكتاب
-function closeBookDetails() {
-    document.getElementById("bookDetailsPage").style.display = "none";
-
-    if (detailsReturnTo === "series") {
-        document.getElementById("categories").style.display = "none";
-        document.getElementById("library").style.display = "none";
-        document.getElementById("seriesPage").style.display = "block";
-        document.getElementById("seriesGrid").style.display = "none";
-        document.getElementById("seriesDetail").style.display = "block";
-    } else {
-        restoreMainPage();
-    }
-}
+renderReviews();
 </script>
 </body>
 </html>
