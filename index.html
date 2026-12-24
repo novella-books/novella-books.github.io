@@ -343,7 +343,7 @@ section{padding:40px 5%}
 
 <div class="top-bar">
 للطلب والاستفسار تواصلوا معنا عبر واتساب:
-<a href="https://wa.me/201145049326" target="_blank">01145049326</a>
+<a href="https://wa.me/201145049326" target="_blank" rel="noopener">01145049326</a>
 </div>
 
 <header>
@@ -575,6 +575,15 @@ NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 
 <script>
 const whatsappNumber="201145049326";
+
+function escapeHtml(str){
+return String(str??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#39;");
+}
 
 const books=[
 {title:"إنني أتعفن رعبًا",author:"مريم الحيسي",categories:["رعب"],price:115,image:"https://cdn.salla.sa/ywmwO/d8ebc103-d78d-4fb7-96ad-a72cf8946bcb-1000x1000-hPa3VP6Uq6XipHw4siuJKjqwVtr7BzM1wkf63mB3.jpg",description:"ماريا فتاة تطاردها كوابيس مرعبة لا تستطيع التخلص منها، وبعد فشل محاولاتها للعلاج تقرر تحويل أحلامها المفزعة إلى لوحات فنية. تمر السنوات وتصبح رسامة مشهورة، إلى أن تبدأ الكوابيس المرسومة على لوحاتها في التحول إلى جرائم قتل حقيقية! فهل تستطيع إيقاف ما أطلقته بيديها؟"},
@@ -846,18 +855,19 @@ applySavedTheme();
 
 function renderDailySpark(){
 const dayIndex=Math.floor(Date.now()/86400000);
+const book=books[dayIndex%books.length];
 const sparks=[
 {type:"اقتباس مميز",title:"من حكايات NOVELLA",text:"«بعض الكتب لا تنتهي بإغلاق صفحتها الأخيرة، بل تبدأ إقامتها الحقيقية في الذاكرة.»"},
-{type:"كتاب مميز",title:books[dayIndex%books.length].title,text:`تأليف: ${books[dayIndex%books.length].author} — ${books[dayIndex%books.length].price} جنيه`},
+{type:"كتاب مميز",title:book.title,text:`تأليف: ${book.author} — ${book.price} جنيه`},
 {type:"بيت شعري مميز",title:"من ديوان الذاكرة",text:"أعزُّ مكانٍ في الدُّنا سرجُ سابحٍ ** وخيرُ جليسٍ في الزمانِ كتابُ"}
 ];
 const current=sparks[dayIndex%sparks.length];
 document.getElementById("dailySpark").innerHTML=`
 <div class="daily-spark-head">
 <h3>✦ ومضة من عالم الحكايات</h3>
-<span class="daily-spark-tag">${current.type}</span>
+<span class="daily-spark-tag">${escapeHtml(current.type)}</span>
 </div>
-<p><strong>${current.title}</strong> — ${current.text}</p>
+<p><strong>${escapeHtml(current.title)}</strong> — ${escapeHtml(current.text)}</p>
 `;
 }
 
@@ -917,18 +927,20 @@ emptyMessage.style.display="none";
 list.forEach(book=>{
 const card=document.createElement("article");
 card.className="book-card";
+const safeTitle=escapeHtml(book.title);
+const encodedTitle=encodeURIComponent(book.title);
 card.innerHTML=`
-<button class="favorite-btn ${isFavorite(book.title)?"active":""}" data-title="${encodeURIComponent(book.title)}" onclick="toggleFavorite(decodeURIComponent(this.dataset.title))" aria-label="إضافة إلى المفضلة">${isFavorite(book.title)?"♥":"♡"}</button>
-<img class="book-cover" src="${book.image}" alt="${book.title}" loading="lazy" data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')" style="cursor:pointer" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
+<button class="favorite-btn ${isFavorite(book.title)?"active":""}" data-title="${encodedTitle}" onclick="toggleFavorite(decodeURIComponent(this.dataset.title))" aria-label="إضافة إلى المفضلة">${isFavorite(book.title)?"♥":"♡"}</button>
+<img class="book-cover" src="${escapeHtml(book.image)}" alt="${safeTitle}" loading="lazy" data-title="${encodedTitle}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')" style="cursor:pointer" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
 <div class="book-info">
-<h3 data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')" style="cursor:pointer">${book.title}</h3>
-<p class="author">تأليف: ${book.author}</p>
-${book.series?`<div class="series-label">${book.series}</div>`:""}
-${book.warning?`<div class="warning">${book.warning}</div>`:""}
-<p class="description">${book.description}</p>
+<h3 data-title="${encodedTitle}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'library')" style="cursor:pointer">${safeTitle}</h3>
+<p class="author">تأليف: ${escapeHtml(book.author)}</p>
+${book.series?`<div class="series-label">${escapeHtml(book.series)}</div>`:""}
+${book.warning?`<div class="warning">${escapeHtml(book.warning)}</div>`:""}
+<p class="description">${escapeHtml(book.description)}</p>
 <div class="book-bottom">
 <div class="price">${book.price} جنيه</div>
-<button class="add-cart-btn" data-title="${encodeURIComponent(book.title)}" onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
+<button class="add-cart-btn" data-title="${encodedTitle}" onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
 </div>
 </div>`;
 booksGrid.appendChild(card);
@@ -1019,12 +1031,12 @@ const cover=seriesBooks.length?seriesBooks[0].image:"";
 const card=document.createElement("div");
 card.className="series-card";
 card.innerHTML=`
-<img src="${cover}" alt="${series.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
+<img src="${escapeHtml(cover)}" alt="${escapeHtml(series.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
 <div class="series-card-info">
-<h3>${series.name}</h3>
-<p>تأليف: ${series.author}</p>
+<h3>${escapeHtml(series.name)}</h3>
+<p>تأليف: ${escapeHtml(series.author)}</p>
 <p>${seriesBooks.length} ${seriesBooks.length===1?"كتاب":"كتب"}</p>
-<button class="series-open-btn" onclick="openSeries(${index})">استكشفي السلسلة</button>
+<button class="series-open-btn" data-index="${index}" onclick="openSeries(Number(this.dataset.index))">استكشفي السلسلة</button>
 </div>`;
 grid.appendChild(card);
 });
@@ -1033,22 +1045,25 @@ grid.appendChild(card);
 function openSeries(index){
 lastOpenedSeriesIndex=index;
 const series=seriesData[index];
+if(!series)return;
 const seriesBooks=getSeriesBooks(series);
 document.getElementById("seriesGrid").style.display="none";
 document.getElementById("seriesDetail").style.display="block";
-let content=`<div class="series-detail-head"><h2>${series.name}</h2><p>تأليف: ${series.author}</p><p>${series.description}</p></div><div class="series-books-grid">`;
+let content=`<div class="series-detail-head"><h2>${escapeHtml(series.name)}</h2><p>تأليف: ${escapeHtml(series.author)}</p><p>${escapeHtml(series.description)}</p></div><div class="series-books-grid">`;
 seriesBooks.forEach(book=>{
+const safeTitle=escapeHtml(book.title);
+const encodedTitle=encodeURIComponent(book.title);
 content+=`
 <article class="book-card">
-<img class="book-cover" src="${book.image}" alt="${book.title}" loading="lazy" data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')" style="cursor:pointer">
+<img class="book-cover" src="${escapeHtml(book.image)}" alt="${safeTitle}" loading="lazy" data-title="${encodedTitle}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')" style="cursor:pointer" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
 <div class="book-info">
-<h3 data-title="${encodeURIComponent(book.title)}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')" style="cursor:pointer">${book.title}</h3>
-<p class="author">تأليف: ${book.author}</p>
-${book.warning?`<div class="warning">${book.warning}</div>`:""}
-<p class="description">${book.description}</p>
+<h3 data-title="${encodedTitle}" onclick="openBookDetails(decodeURIComponent(this.dataset.title),'series')" style="cursor:pointer">${safeTitle}</h3>
+<p class="author">تأليف: ${escapeHtml(book.author)}</p>
+${book.warning?`<div class="warning">${escapeHtml(book.warning)}</div>`:""}
+<p class="description">${escapeHtml(book.description)}</p>
 <div class="book-bottom">
 <div class="price">${book.price} جنيه</div>
-<button class="add-cart-btn" data-title="${encodeURIComponent(book.title)}" onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
+<button class="add-cart-btn" data-title="${encodedTitle}" onclick="addToCart(decodeURIComponent(this.dataset.title))">أضف إلى السلة 🛒</button>
 </div>
 </div>
 </article>`;
@@ -1166,14 +1181,15 @@ let qtyOptions="";
 for(let q=1;q<=item.quantity;q++){
 qtyOptions+=`<option value="${q}" ${q===currentGiftQty?"selected":""}>${q}</option>`;
 }
+const encodedTitle=encodeURIComponent(item.title);
 return `
 <div class="gift-book-row ${checked?"selected":""}">
-<label class="gift-book-check" data-title="${encodeURIComponent(item.title)}">
+<label class="gift-book-check" data-title="${encodedTitle}">
 <input type="checkbox" ${checked?"checked":""} onchange="toggleGiftBook(decodeURIComponent(this.closest('.gift-book-check').dataset.title),this.checked)">
-<span>${item.title} <small>(في السلة: ${item.quantity})</small></span>
+<span>${escapeHtml(item.title)} <small>(في السلة: ${item.quantity})</small></span>
 </label>
 ${item.quantity>1?`
-<div class="gift-qty-wrap" data-title="${encodeURIComponent(item.title)}">
+<div class="gift-qty-wrap" data-title="${encodedTitle}">
 <span>نسخ الهدية:</span>
 <select class="gift-qty-select" ${checked?"":"disabled"} onchange="changeGiftBookQty(decodeURIComponent(this.closest('.gift-qty-wrap').dataset.title),this.value)">
 ${qtyOptions}
@@ -1236,8 +1252,8 @@ const governorates=Object.keys(shippingPrices);
 function renderGovOptions(listEl,radioName,methodValue,onChangeExpr){
 listEl.innerHTML=governorates.map(gov=>{
 const price=methodValue==="البريد المصري"?65:shippingPrices[gov];
-if(price===null)return `<label class="governorate-option"><input type="radio" disabled><span>${gov}</span><small>غير متاح</small></label>`;
-return `<label class="governorate-option"><input type="radio" name="${radioName}" value="${gov}" onchange="${onChangeExpr}"><span>${gov}</span><strong>${price} جنيه</strong></label>`;
+if(price===null)return `<label class="governorate-option"><input type="radio" disabled><span>${escapeHtml(gov)}</span><small>غير متاح</small></label>`;
+return `<label class="governorate-option"><input type="radio" name="${radioName}" value="${escapeHtml(gov)}" onchange="${onChangeExpr}"><span>${escapeHtml(gov)}</span><strong>${price} جنيه</strong></label>`;
 }).join("");
 }
 
@@ -1288,19 +1304,22 @@ syncGiftChecklist(items);
 if(items.length===0){
 container.innerHTML='<p class="cart-empty">السلة فارغة حاليًا، اختاري الكتب اللي بتحبيها أولًا ❤️</p>';
 }else{
-container.innerHTML=items.map(item=>`
+container.innerHTML=items.map(item=>{
+const encodedTitle=encodeURIComponent(item.title);
+return `
 <div class="cart-item">
 <div>
-<h3>${item.title}</h3>
+<h3>${escapeHtml(item.title)}</h3>
 <small>${item.price} جنيه × ${item.quantity} = ${item.price*item.quantity} جنيه</small>
 <div class="cart-actions">
-<button type="button" class="qty-btn" data-title="${encodeURIComponent(item.title)}" onclick="changeQuantity(decodeURIComponent(this.dataset.title),1)">+</button>
+<button type="button" class="qty-btn" data-title="${encodedTitle}" onclick="changeQuantity(decodeURIComponent(this.dataset.title),1)">+</button>
 <strong>${item.quantity}</strong>
-<button type="button" class="qty-btn" data-title="${encodeURIComponent(item.title)}" onclick="changeQuantity(decodeURIComponent(this.dataset.title),-1)">−</button>
-<button type="button" class="remove-btn" data-title="${encodeURIComponent(item.title)}" onclick="removeFromCart(decodeURIComponent(this.dataset.title))">حذف</button>
+<button type="button" class="qty-btn" data-title="${encodedTitle}" onclick="changeQuantity(decodeURIComponent(this.dataset.title),-1)">−</button>
+<button type="button" class="remove-btn" data-title="${encodedTitle}" onclick="removeFromCart(decodeURIComponent(this.dataset.title))">حذف</button>
 </div>
 </div>
-</div>`).join("");
+</div>`;
+}).join("");
 }
 const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 const method=document.querySelector('input[name="shippingMethod"]:checked');
@@ -1441,7 +1460,7 @@ message+=`
 رقم الهاتف الآخر: ${phone2||"غير متوفر"}
 عنوان التوصيل: ${address}`;
 
-window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
+window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank","noopener");
 closeCart();
 showThankYouPage(orderRecord);
 }
@@ -1457,17 +1476,17 @@ document.getElementById("thankYouPage").style.display="block";
 document.getElementById("thankYouContent").innerHTML=`
 <h2 style="color:var(--burgundy)">شكرًا لطلبك من NOVELLA ❤️</h2>
 <p style="margin-top:10px;color:var(--body-copy)">سعداء باختيارك عالمنا من الحكايات</p>
-<div class="order-code-box">${order.code}</div>
+<div class="order-code-box">${escapeHtml(order.code)}</div>
 <p style="color:var(--muted);font-size:13px">احتفظي برقم الطلب لمتابعته.</p>
 ${order.isGift?`
 <div style="margin-top:16px;text-align:right;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13px;line-height:2">
 <strong style="color:var(--burgundy)">🎁 تفاصيل الهدية:</strong><br>
-الكتب المهداة: ${order.giftBook}<br>
-صاحب الهدية: ${order.giftRecipientName} — ${order.giftRecipientPhone}<br>
-عنوان الهدية: ${order.giftRecipientAddress}<br>
-شحن الهدية: ${order.giftShippingMethod} (${order.giftGovernorate}) — ${order.giftShippingCost} جنيه<br>
-إفشاء الاسم: ${order.giftRevealName}<br>
-${order.giftMsg?`الرسالة: "${order.giftMsg}"`:""}
+الكتب المهداة: ${escapeHtml(order.giftBook)}<br>
+صاحب الهدية: ${escapeHtml(order.giftRecipientName)} — ${escapeHtml(order.giftRecipientPhone)}<br>
+عنوان الهدية: ${escapeHtml(order.giftRecipientAddress)}<br>
+شحن الهدية: ${escapeHtml(order.giftShippingMethod)} (${escapeHtml(order.giftGovernorate)}) — ${order.giftShippingCost} جنيه<br>
+إفشاء الاسم: ${escapeHtml(order.giftRevealName)}<br>
+${order.giftMsg?`الرسالة: "${escapeHtml(order.giftMsg)}"`:""}
 </div>`:""}
 <button class="all-books-btn" style="margin-top:20px" onclick="restoreMainPage()">العودة للمتجر</button>
 `;
@@ -1479,14 +1498,17 @@ try{reviews=JSON.parse(localStorage.getItem("novellaReviews")||"null")||defaultR
 
 function renderReviews(){
 const grid=document.getElementById("reviewsGrid");
-grid.innerHTML=reviews.map(r=>`
+grid.innerHTML=reviews.map(r=>{
+const rating=Math.min(5,Math.max(1,Number(r.rating)||5));
+return `
 <article class="review-card">
 <div class="review-head">
-<strong>${r.name}</strong>
-<span class="review-stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
+<strong>${escapeHtml(r.name)}</strong>
+<span class="review-stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</span>
 </div>
-<p class="description" style="margin:0">${r.text}</p>
-</article>`).join("");
+<p class="description" style="margin:0">${escapeHtml(r.text)}</p>
+</article>`;
+}).join("");
 }
 function addReview(e){
 e.preventDefault();
@@ -1512,24 +1534,25 @@ document.getElementById("thankYouPage").style.display="none";
 document.getElementById("bookDetailsPage").style.display="block";
 
 const pub=bookPublicationData[book.title]||{};
+const encodedTitle=encodeURIComponent(book.title);
 document.getElementById("bookDetailsContent").innerHTML=`
 <div class="book-details-card">
-<img class="details-cover" src="${book.image}" alt="${book.title}">
+<img class="details-cover" src="${escapeHtml(book.image)}" alt="${escapeHtml(book.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x550/f1e9df/681d35?text=NOVELLA';">
 <div class="details-info">
-<h2>${book.title}</h2>
-<p class="details-author">تأليف: ${book.author||"غير محدد"}</p>
+<h2>${escapeHtml(book.title)}</h2>
+<p class="details-author">تأليف: ${escapeHtml(book.author||"غير محدد")}</p>
 <div class="details-publication">
-<p><strong>دار النشر:</strong> ${pub.publisher||"غير محددة"}</p>
-<p><strong>عدد الصفحات:</strong> ${pub.pages||"غير متاح حاليًا"}</p>
+<p><strong>دار النشر:</strong> ${escapeHtml(pub.publisher||"غير محددة")}</p>
+<p><strong>عدد الصفحات:</strong> ${escapeHtml(pub.pages||"غير متاح حاليًا")}</p>
 </div>
 <h3 class="details-synopsis-title">نبذة عن القصة</h3>
-<p class="details-description">${book.description||""}</p>
+<p class="details-description">${escapeHtml(book.description||"")}</p>
 <p class="details-edition-note">ملحوظة: عدد الصفحات قد يختلف باختلاف الطبعة، والنسخ المعروضة في المتجر هاي كوبي.</p>
 <div class="details-price">${book.price} جنيه</div>
-${book.warning?`<p class="warning">${book.warning}</p>`:""}
+${book.warning?`<p class="warning">${escapeHtml(book.warning)}</p>`:""}
 <div class="details-actions">
-<button class="details-cart-btn" onclick="addToCart(decodeURIComponent(this.dataset.title))" data-title="${encodeURIComponent(book.title)}">أضيفي للسلة 🛒</button>
-<button class="details-fav-btn ${isFavorite(book.title)?"active":""}" onclick="toggleFavorite(decodeURIComponent(this.dataset.title))" data-title="${encodeURIComponent(book.title)}">${isFavorite(book.title)?"♥ إزالة من المفضلة":"♡ أضيفي للمفضلة"}</button>
+<button class="details-cart-btn" onclick="addToCart(decodeURIComponent(this.dataset.title))" data-title="${encodedTitle}">أضيفي للسلة 🛒</button>
+<button class="details-fav-btn ${isFavorite(book.title)?"active":""}" onclick="toggleFavorite(decodeURIComponent(this.dataset.title))" data-title="${encodedTitle}">${isFavorite(book.title)?"♥ إزالة من المفضلة":"♡ أضيفي للمفضلة"}</button>
 </div>
 </div>
 </div>`;
