@@ -44,7 +44,7 @@ header{
 background:var(--white);padding:17px 6%;display:flex;
 align-items:center;justify-content:space-between;gap:14px;
 flex-wrap:wrap;border-bottom:1px solid var(--border);
-position:sticky;top:0;z-index:500;
+position:static;z-index:500;
 }
 
 .logo{color:var(--burgundy);font-size:30px;font-weight:800;letter-spacing:3px}
@@ -239,18 +239,35 @@ overflow:auto;border-radius:15px;padding:22px;box-shadow:0 15px 50px #0003;
 .qty-btn,.remove-btn{border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit;font-weight:800}
 .qty-btn{background:#f0e3d8;color:var(--burgundy)}
 .remove-btn{background:#fff0ed;color:#b42318}
-.cart-total{display:flex;justify-content:space-between;font-size:19px;font-weight:800;color:var(--burgundy);padding:12px 0}
+.cart-total{display:flex;justify-content:space-between;font-size:17px;font-weight:800;color:var(--burgundy);padding:9px 0}
+.cart-total.final-total{font-size:20px;border-top:1px solid var(--border);margin-top:4px;padding-top:12px}
 .cart-empty{text-align:center;color:var(--muted);padding:25px 5px}
 
 .checkout-fields{display:grid;gap:10px;margin:10px 0 15px}
-.checkout-fields input,.checkout-fields textarea,.gift-box textarea,.gift-box select{
+.checkout-fields input,.checkout-fields textarea,.gift-box input,.gift-box textarea,.gift-box select{
 width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;
 font-family:inherit;font-size:14px;background:var(--cream);color:var(--text);
 }
 .gift-box{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0;display:grid;gap:10px}
+.gift-recipient-title{font-size:13px;font-weight:800;color:var(--burgundy);margin-top:2px}
+.gift-hint{font-size:12px;color:var(--muted);line-height:1.7}
+.gift-mode-row{display:flex;gap:8px;flex-wrap:wrap}
+.gift-mode-chip{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--white);cursor:pointer;font-size:12px;font-weight:700;color:var(--burgundy)}
+.gift-mode-chip input[type="radio"]{accent-color:var(--burgundy);cursor:pointer}
+.gift-checklist{display:grid;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:9px;padding:10px}
+.gift-book-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--cream)}
+.gift-book-row.selected{border-color:var(--burgundy);background:#f7ece8}
+body.dark-mode .gift-book-row.selected{background:#342129}
+.gift-book-check{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:700;flex:1;min-width:190px}
+.gift-book-check input[type="checkbox"]{width:18px;height:18px;accent-color:var(--burgundy);cursor:pointer;flex-shrink:0}
+.gift-qty-wrap{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--burgundy)}
+.gift-qty-select{width:auto !important;padding:5px 8px !important;font-size:12px !important;border-radius:6px !important}
+.gift-selection-summary{font-size:12px;font-weight:700;color:var(--burgundy);line-height:1.7}
+.gift-shipping-box{background:var(--white);border:1px solid var(--border);border-radius:9px;padding:12px;margin-top:4px}
 .shipping-choice{margin:12px 0}
 .shipping-method{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;margin-top:8px;cursor:pointer}
 .governorate-option{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px}
+.shipping-price-line{margin-top:8px;font-size:13px;font-weight:800;color:var(--burgundy)}
 .checkout-btn{display:block;text-align:center;background:#168447;color:#fff;padding:13px;border-radius:8px;font-family:inherit;font-weight:800;border:0;width:100%;cursor:pointer}
 .checkout-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:9px}
 
@@ -304,8 +321,14 @@ font-size:26px;font-weight:800;letter-spacing:2px;
 .book-details-card{grid-template-columns:1fr;padding:18px;gap:20px}
 }
 @media(max-width:600px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center;gap:13px}
+header{justify-content:space-between;text-align:right;padding:10px 4%}
+nav{display:none}
+.logo{font-size:22px;letter-spacing:1.5px}
+.header-actions{gap:6px}
+.theme-toggle{width:34px;height:34px;font-size:15px}
+.cart-toggle{padding:8px 11px;font-size:12px}
+.top-favorites-btn{padding:7px 10px;font-size:12px}
+.sticky-wa-btn{padding:6px 8px;font-size:10px}
 .hero h1{font-size:32px}
 section{padding:40px 5%}
 .categories{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -447,31 +470,69 @@ section{padding:40px 5%}
 <div id="cartItems"></div>
 <div class="cart-summary">
 <div class="cart-total"><span>إجمالي الكتب</span><span id="booksTotal">0 جنيه</span></div>
-<div class="cart-total"><span>سعر التوصيل</span><span id="cartShipping">لم يتم الاختيار</span></div>
+<div class="cart-total"><span>شحن طلبك</span><span id="cartShipping">لم يتم الاختيار</span></div>
+<div class="cart-total" id="giftShippingSummaryRow" style="display:none;"><span>شحن الهدية</span><span id="giftCartShipping">لم يتم الاختيار</span></div>
 <div class="cart-total final-total"><strong>الإجمالي الكلي</strong><strong id="cartTotal">0 جنيه</strong></div>
 </div>
 <div class="checkout-fields">
-<input id="customerName" type="text" placeholder="اسمك بالكامل *">
-<input id="customerPhone" type="tel" placeholder="رقم الهاتف الأساسي *" required>
+<input id="customerName" type="text" placeholder="اسمك بالكامل (بياناتك أنت) *">
+<input id="customerPhone" type="tel" placeholder="رقم هاتفك الأساسي *" required>
 <input id="customerPhone2" type="tel" placeholder="رقم هاتف آخر (اختياري)">
-<textarea id="customerAddress" rows="2" placeholder="عنوان التوصيل *"></textarea>
+<textarea id="customerAddress" rows="2" placeholder="عنوان التوصيل الخاص بك *"></textarea>
 </div>
 
 <div class="gift-box">
 <label>
 <input type="checkbox" id="isGiftCheckbox" onchange="toggleGiftFields()">
-<strong>الطلب ده هدية لشخص؟ 🎁</strong>
+<strong>الطلب ده فيه هدية لشخص؟ 🎁</strong>
 </label>
-<div id="giftFields" style="display:none;display:grid;gap:8px;">
-<select id="giftBookSelect" aria-label="اختاري الكتاب المهدى">
-<option value="كل الكتب في الطلب">كل الكتب في الطلب</option>
+<div id="giftFields" style="display:none;gap:8px;">
+<div class="gift-mode-row" role="radiogroup" aria-label="نوع الهدية">
+<label class="gift-mode-chip">
+<input type="radio" name="giftMode" value="full" onchange="setGiftMode('full')">
+<span>🎁 الأوردر كله هدية</span>
+</label>
+<label class="gift-mode-chip">
+<input type="radio" name="giftMode" value="partial" checked onchange="setGiftMode('partial')">
+<span>✂️ تحديد كتب معينة كهدية</span>
+</label>
+</div>
+<p class="gift-hint" id="giftModeHint">اختاري بعلامة صح الكتب اللي عايزاها هدية من السلة (والباقي هيفضل ليكي)، ولو فيه كتاب أكتر من نسخة تقدري تحددي عدد نسخ الهدية.</p>
+<div id="giftBooksChecklist" class="gift-checklist"></div>
+<div id="giftSelectionSummary" class="gift-selection-summary"></div>
+<div class="gift-recipient-title">بيانات الشخص صاحب الهدية</div>
+<input id="giftRecipientName" type="text" placeholder="اسم الشخص صاحب الهدية *">
+<input id="giftRecipientPhone" type="tel" placeholder="رقم هاتف صاحب الهدية *">
+<textarea id="giftRecipientAddress" rows="2" placeholder="عنوان توصيل الهدية (المنطقة، الشارع، تفاصيل) *"></textarea>
+<select id="giftRevealName" aria-label="هل نقول اسمك لصاحب الهدية؟">
+<option value="نعم، نقول اسمك للشخص">حابب نقول اسمك للشخص؟ — نعم، نقول اسمك</option>
+<option value="لا، أنت هتعرفه بنفسك">حابب نقول اسمك للشخص؟ — لا، أنت هتعرفه بنفسك</option>
 </select>
-<textarea id="giftMessage" rows="2" placeholder="اكتبي رسالة قصيرة لصاحب الهدية..."></textarea>
+<textarea id="giftMessage" rows="2" placeholder="اكتبي رسالة قصيرة لصاحب الهدية (اختياري)..."></textarea>
+
+<div class="gift-shipping-box">
+<strong style="color:var(--burgundy);font-size:13px;">🚚 شحن الهدية (منفصل عن شحنك)</strong>
+<label class="shipping-method">
+<input type="radio" name="giftShippingMethod" value="البريد المصري" onchange="showGiftGovernorates()">
+📮 البريد المصري
+<small>استلام الهدية من أقرب مكتب بريد لصاحبها</small>
+</label>
+<label class="shipping-method">
+<input type="radio" name="giftShippingMethod" value="شركة الشحن" onchange="showGiftGovernorates()">
+🏠 شركة الشحن
+<small>توصيل الهدية لحد باب بيت صاحبها</small>
+</label>
+<div id="giftGovernorateSection" style="display:none;margin-top:8px;">
+<strong style="color:var(--burgundy);font-size:13px;">📍 محافظة توصيل الهدية</strong>
+<div id="giftGovernorateList"></div>
+</div>
+<div id="giftShippingPrice" class="shipping-price-line"></div>
+</div>
 </div>
 </div>
 
 <div class="shipping-choice">
-<h3>🚚 اختاري طريقة الشحن</h3>
+<h3>🚚 شحن طلبك الخاص</h3>
 <label class="shipping-method">
 <input type="radio" name="shippingMethod" value="البريد المصري" onchange="showGovernorates()">
 📮 البريد المصري
@@ -486,10 +547,10 @@ section{padding:40px 5%}
 <h3>📍 اختاري محافظتك</h3>
 <div id="governorateList"></div>
 </div>
-<div id="shippingPrice"></div>
+<div id="shippingPrice" class="shipping-price-line"></div>
 </div>
 <button class="checkout-btn" onclick="checkoutOrder(event)">تأكيد الطلب عبر واتساب</button>
-<p class="checkout-note">سيتم فتح واتساب برسالة تحتوي على رقم الطلب والكتب والكميات والإجمالي.</p>
+<p class="checkout-note">سيتم فتح واتساب برسالة تحتوي على رقم الطلب والكتب وشحنك وشحن الهدية (إن وُجدت) والإجمالي.</p>
 </div>
 </div>
 
@@ -641,7 +702,7 @@ const books=[
 {isNew:true,title:"مملكة المرعبين - الجزء الثاني",author:"كيري مانيسكالكو (Kerri Maniscalco)",categories:["الكتب المترجمة"],price:95,series:"سلسلة مملكة الأشرار",image:"https://cdn.salla.sa/mDXeN/2ad0443e-9e19-4c5e-8289-59b046473cde-1000x1000-bbis7F4JKvkrbaOuqIAsM5j5k909tteW7VO2RoM0.jpg",warning:"⚠️ يجب شراء السلسلة كاملة بأجزائها الثلاثة معًا.",description:"تتعمق التحالفات الهشة داخل الممالك السبع وتتصاعد المواجهات مع انكشاف أسرار العرش."},
 {isNew:true,title:"مملكة الملعونين - الجزء الثالث",author:"كيري مانيسكالكو (Kerri Maniscalco)",categories:["الكتب المترجمة"],price:95,series:"سلسلة مملكة الأشرار",image:"https://cdn.salla.sa/nNyNe/5c225764-9a9d-4c30-a43a-567b2ead5404-1000x1000-AOzx1GR3FUJ2EN0wL3GpvXCyLdNatXUSMMHIUuLZ.jpg",warning:"⚠️ يجب شراء السلسلة كاملة بأجزائها الثلاثة معًا.",description:"تصل الحرب على العرش إلى ذروتها في مواجهة حاسمة تحدد مصير البشر والشياطين."},
 {isNew:true,title:"الشيطان والمياه المظلمة",author:"ستيوارت تورتون (Stuart Turton)",categories:["الكتب المترجمة"],price:115,image:"https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1703526771i/202507462.jpg",description:"على متن سفينة متجهة من باتافيا إلى أمستردام، تقع جرائم ووقائع غامضة يربطها البعض بلعنة بحرية قديمة."},
-{isNew:true,title:"كل أزرق سماء",author:"ميليسا دا كوستا (Mélissa Da Costa)",categories:["الكتب المترجمة"],price:115,image:"https://ainbookstore.com/image/cache/catalog/%D9%83%D9%84%20%D8%A3%D8%B2%D8%B1%D9%82%20%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D8%A1-502x800.jpg",description:"ينطلق شاب في رحلة برية أخيرة برفقة رفيقة غامضة، لتتحول الطرق المفتوحة إلى مساحة للتصالح والحب والذاكرة."},
+{isNew:true,title:"كل أزرق سماء",author:"ميليسا دا كوستا (Mélissa Da Costa)",categories:["الكتب المترجمة"],price:115,image:"https://ketabklbabk.com/wp-content/uploads/2025/06/%D9%83%D9%84-%D8%A3%D8%B2%D8%B1%D9%82-%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D8%A1%E2%80%8E.jpg.webp",description:"ينطلق شاب في رحلة برية أخيرة برفقة رفيقة غامضة، لتتحول الطرق المفتوحة إلى مساحة للتصالح والحب والذاكرة."},
 {isNew:true,title:"كل أزرق سماء - نسخة هارد كافر",author:"ميليسا دا كوستا (Mélissa Da Costa)",categories:["الكتب المترجمة"],price:135,image:"https://ketabklbabk.com/wp-content/uploads/2025/06/%D9%83%D9%84-%D8%A3%D8%B2%D8%B1%D9%82-%D8%A7%D9%84%D8%B3%D9%85%D8%A7%D8%A1%E2%80%8E.jpg.webp",description:"ينطلق شاب في رحلة برية أخيرة برفقة رفيقة غامضة، لتتحول الطرق المفتوحة إلى مساحة للتصالح والحب والذاكرة."},
 {isNew:true,title:"المنزل قبل الظلام",author:"رايلي ساجر (Riley Sager)",categories:["الكتب المترجمة"],price:100,image:"https://d11v1jq8owgw3u.cloudfront.net/wp-content/uploads/2024/09/02100927/WhatsApp-Image-2024-09-01-at-6.19.14-AM-674x1024.jpeg",description:"ترث امرأة منزلًا قديمًا يلاحقه ماضٍ دموي، لتجد نفسها مضطرة لمواجهة ما إذا كانت ذكريات عائلتها حقيقة أم وهماً."},
 {isNew:true,title:"النزيل",author:"سيباستيان فيتزيك (Sebastian Fitzek)",categories:["الكتب المترجمة"],price:95,image:"https://media.zid.store/thumbs/6e6836fc-e53d-41e4-899b-5ed9a4473aa1/55afb770-8e13-4c83-83d1-983047b1ad8e-thumbnail-770x770-70.jpg",description:"يدخل أب مصحة نفسية متخفيًا للبحث عن ابنه المختفي، ليكتشف أن الخروج منها قد يكون أصعب من الدخول."},
@@ -753,11 +814,11 @@ const bookPublicationData={
 "أنت كل أشيائي الجميلة - الجزء الثاني":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"220–222 صفحة بحسب الطبعة"},
 "ردني إليك - الجزء الثالث":{publisher:"مركز الأدب العربي للنشر والتوزيع",pages:"293–296 صفحة بحسب الطبعة"},
 "ست الحسن - الجزء الأول":{publisher:"دار الكرمة",pages:"304 صفحات"},
-"لوز مر - الجزء الثاني":{publisher:"دار الكرمة",pages:"312 صفحة"},
-"عنب الثعلب - الجزء الثالث":{publisher:"دار الكرمة",pages:"264 صفحة"},
+"لوز مر - الجزء الثاني":{publisher:"دار الكرمة",pages:"312 صفحات"},
+"عنب الثعلب - الجزء الثالث":{publisher:"دار الكرمة",pages:"264 صفحات"},
 "ذيل القط - الجزء الرابع":{publisher:"دار الكرمة",pages:"304 صفحات"},
-"مخالب القط - الجزء الخامس":{publisher:"دار الكرمة",pages:"352 صفحة"},
-"قضية السنوات السبع - الجزء السادس":{publisher:"دار الكرمة",pages:"352 صفحة"},
+"مخالب القط - الجزء الخامس":{publisher:"دار الكرمة",pages:"352 صفحات"},
+"قضية السنوات السبع - الجزء السادس":{publisher:"دار الكرمة",pages:"352 صفحات"},
 "صديقي السيكوباتي":{publisher:"دار الكرمة",pages:"336 صفحة"},
 "جاز و روك":{publisher:"دار الكرمة",pages:"360 صفحة"},
 "دليل جدتي لقتل الأوغاد":{publisher:"دار الكرمة",pages:"248 صفحة"},
@@ -794,7 +855,6 @@ const maxPriceInput=document.getElementById("maxPriceInput");
 const libraryTitle=document.getElementById("libraryTitle");
 const emptyMessage=document.getElementById("emptyMessage");
 
-// الوضع الليلي والنهاري
 function applySavedTheme(){
 const saved=localStorage.getItem("novellaTheme")||"light";
 const isDark=saved==="dark";
@@ -811,7 +871,6 @@ localStorage.setItem("novellaTheme",next);
 applySavedTheme();
 }
 
-// ومضة يومية ثابتة طوال اليوم
 function renderDailySpark(){
 const dayIndex=Math.floor(Date.now()/86400000);
 const sparks=[
@@ -1030,13 +1089,15 @@ document.getElementById("seriesDetail").style.display="none";
 document.getElementById("seriesGrid").style.display="grid";
 }
 
-// السلة وحفظها
 let cart={};
 try{cart=JSON.parse(localStorage.getItem("novellaCart")||"{}")}catch(e){cart={}}
+let giftSelections={};
+try{giftSelections=JSON.parse(localStorage.getItem("novellaGiftSelections")||"{}")}catch(e){giftSelections={}}
 let cartToastTimer;
 
 function saveCart(){
 localStorage.setItem("novellaCart",JSON.stringify(cart));
+localStorage.setItem("novellaGiftSelections",JSON.stringify(giftSelections));
 updateCartCount();
 }
 function updateCartCount(){
@@ -1060,35 +1121,197 @@ cartToastTimer=setTimeout(()=>{toast.style.display="none";},2200);
 function changeQuantity(title,amount){
 if(!cart[title])return;
 cart[title].quantity+=amount;
-if(cart[title].quantity<=0)delete cart[title];
+if(cart[title].quantity<=0){
+delete cart[title];
+delete giftSelections[title];
+}else if(giftSelections[title]>cart[title].quantity){
+giftSelections[title]=cart[title].quantity;
+}
 saveCart();
 renderCart();
 }
 function removeFromCart(title){
 delete cart[title];
+delete giftSelections[title];
 saveCart();
 renderCart();
 }
 
-function syncGiftBookSelect(items){
-const select=document.getElementById("giftBookSelect");
-if(!select)return;
-const options=['<option value="كل الكتب في الطلب">كل الكتب في الطلب</option>'];
+function isFullOrderGift(){
+const checked=document.querySelector('input[name="giftMode"]:checked');
+return checked && checked.value==="full";
+}
+
+function setGiftMode(mode){
+const checklist=document.getElementById("giftBooksChecklist");
+const hint=document.getElementById("giftModeHint");
+if(mode==="full"){
+if(checklist)checklist.style.display="none";
+if(hint)hint.textContent="تم اختيار الأوردر بالكامل كهدية — كل الكتب والكميات في السلة هتروح لصاحب الهدية.";
+}else{
+if(checklist)checklist.style.display="grid";
+if(hint)hint.textContent="اختاري بعلامة صح الكتب اللي عايزاها هدية من السلة (والباقي هيفضل ليكي)، ولو فيه كتاب أكتر من نسخة تقدري تحددي عدد نسخ الهدية.";
+}
+syncGiftChecklist(Object.values(cart));
+}
+
+function getGiftItems(items){
+if(isFullOrderGift()){
+return items.map(item=>({title:item.title,price:item.price,quantity:item.quantity,maxQuantity:item.quantity}));
+}
+const result=[];
 items.forEach(item=>{
-options.push(`<option value="${item.title}">${item.title} (${item.quantity})</option>`);
+const raw=giftSelections[item.title]||0;
+const qty=Math.min(Math.max(0,Number(raw)||0),item.quantity);
+if(qty>0){
+result.push({title:item.title,price:item.price,quantity:qty,maxQuantity:item.quantity});
+}
 });
-select.innerHTML=options.join("");
+return result;
+}
+
+function syncGiftChecklist(items){
+const list=document.getElementById("giftBooksChecklist");
+const summary=document.getElementById("giftSelectionSummary");
+if(!list||!summary)return;
+
+Object.keys(giftSelections).forEach(title=>{
+if(!cart[title])delete giftSelections[title];
+else if(giftSelections[title]>cart[title].quantity)giftSelections[title]=cart[title].quantity;
+});
+
+if(items.length===0){
+list.innerHTML='<p class="gift-hint">السلة فارغة؛ أضيفي كتبًا أولًا لتحديد الهدايا.</p>';
+summary.textContent="لم يتم تحديد كتب هدية بعد.";
+return;
+}
+
+list.innerHTML=items.map(item=>{
+const currentGiftQty=Math.min(Math.max(0,Number(giftSelections[item.title])||0),item.quantity);
+const checked=currentGiftQty>0;
+let qtyOptions="";
+for(let q=1;q<=item.quantity;q++){
+qtyOptions+=`<option value="${q}" ${q===currentGiftQty?"selected":""}>${q}</option>`;
+}
+return `
+<div class="gift-book-row ${checked?"selected":""}">
+<label class="gift-book-check" data-title="${encodeURIComponent(item.title)}">
+<input type="checkbox" ${checked?"checked":""} onchange="toggleGiftBook(decodeURIComponent(this.closest('.gift-book-check').dataset.title),this.checked)">
+<span>${item.title} <small>(في السلة: ${item.quantity})</small></span>
+</label>
+${item.quantity>1?`
+<div class="gift-qty-wrap" data-title="${encodeURIComponent(item.title)}">
+<span>نسخ الهدية:</span>
+<select class="gift-qty-select" ${checked?"":"disabled"} onchange="changeGiftBookQty(decodeURIComponent(this.closest('.gift-qty-wrap').dataset.title),this.value)">
+${qtyOptions}
+</select>
+</div>`:""}
+</div>`;
+}).join("");
+
+const giftItems=getGiftItems(items);
+const totalGiftCopies=giftItems.reduce((sum,g)=>sum+g.quantity,0);
+const totalCartCopies=items.reduce((sum,i)=>sum+i.quantity,0);
+if(isFullOrderGift()){
+summary.textContent=`الأوردر بالكامل هدية: ${totalGiftCopies} نسخة (${giftItems.map(g=>`${g.title} ×${g.quantity}`).join("، ")}) — المتبقي ليكِ: 0 نسخة.`;
+}else if(totalGiftCopies===0){
+summary.textContent="لم يتم تحديد كتب هدية بعد — كل الكتب ستُحسب لطلبك الخاص.";
+}else{
+const selfCopies=Math.max(0,totalCartCopies-totalGiftCopies);
+summary.textContent=`محدد كهدية: ${totalGiftCopies} نسخة (${giftItems.map(g=>`${g.title} ×${g.quantity}`).join("، ")}) — المتبقي ليكِ: ${selfCopies} نسخة.`;
+}
+}
+
+function toggleGiftBook(title,checked){
+const item=cart[title];
+if(!item)return;
+if(checked)giftSelections[title]=giftSelections[title]||1;
+else delete giftSelections[title];
+localStorage.setItem("novellaGiftSelections",JSON.stringify(giftSelections));
+syncGiftChecklist(Object.values(cart));
+}
+
+function changeGiftBookQty(title,qty){
+const item=cart[title];
+if(!item)return;
+const parsed=Math.min(Math.max(1,Number(qty)||1),item.quantity);
+giftSelections[title]=parsed;
+localStorage.setItem("novellaGiftSelections",JSON.stringify(giftSelections));
+syncGiftChecklist(Object.values(cart));
 }
 
 function toggleGiftFields(){
 const checked=document.getElementById("isGiftCheckbox").checked;
 document.getElementById("giftFields").style.display=checked?"grid":"none";
+if(checked){
+const mode=document.querySelector('input[name="giftMode"]:checked')?.value||"partial";
+setGiftMode(mode);
+}
+renderCart();
+}
+
+const shippingPrices={
+"أسوان":105,"أسيوط":105,"الإسكندرية":85,"الإسماعيلية":85,"الأقصر":105,
+"البحر الأحمر":135,"البحيرة":85,"الجيزة":70,"الدقهلية":85,"السويس":85,
+"الشرقية":85,"الغربية":85,"الفيوم":105,"القاهرة":70,"القليوبية":85,
+"المنوفية":85,"المنيا":105,"الوادي الجديد":135,"بني سويف":105,
+"بورسعيد":85,"جنوب سيناء":145,"دمياط":85,"سوهاج":105,
+"شمال سيناء":null,"قنا":105,"كفر الشيخ":85,"مطروح":145
+};
+const governorates=Object.keys(shippingPrices);
+
+function renderGovOptions(listEl,radioName,methodValue,onChangeExpr){
+listEl.innerHTML=governorates.map(gov=>{
+const price=methodValue==="البريد المصري"?65:shippingPrices[gov];
+if(price===null)return `<label class="governorate-option"><input type="radio" disabled><span>${gov}</span><small>غير متاح</small></label>`;
+return `<label class="governorate-option"><input type="radio" name="${radioName}" value="${gov}" onchange="${onChangeExpr}"><span>${gov}</span><strong>${price} جنيه</strong></label>`;
+}).join("");
+}
+
+function showGovernorates(){
+const method=document.querySelector('input[name="shippingMethod"]:checked');
+const section=document.getElementById("governorateSection");
+const list=document.getElementById("governorateList");
+const priceBox=document.getElementById("shippingPrice");
+if(!method)return;
+section.style.display="block";
+priceBox.textContent="";
+renderGovOptions(list,"customerGovernorate",method.value,"updateShippingPrice();renderCart()");
+}
+
+function showGiftGovernorates(){
+const method=document.querySelector('input[name="giftShippingMethod"]:checked');
+const section=document.getElementById("giftGovernorateSection");
+const list=document.getElementById("giftGovernorateList");
+const priceBox=document.getElementById("giftShippingPrice");
+if(!method)return;
+section.style.display="block";
+priceBox.textContent="";
+renderGovOptions(list,"giftGovernorate",method.value,"updateGiftShippingPrice();renderCart()");
+}
+
+function updateShippingPrice(){
+const method=document.querySelector('input[name="shippingMethod"]:checked');
+const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
+const priceBox=document.getElementById("shippingPrice");
+if(!method||!governorate){priceBox.textContent="";return;}
+const price=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
+priceBox.textContent="سعر شحن طلبك: "+price+" جنيه";
+}
+
+function updateGiftShippingPrice(){
+const method=document.querySelector('input[name="giftShippingMethod"]:checked');
+const governorate=document.querySelector('input[name="giftGovernorate"]:checked');
+const priceBox=document.getElementById("giftShippingPrice");
+if(!method||!governorate){priceBox.textContent="";return;}
+const price=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
+priceBox.textContent="سعر شحن الهدية: "+price+" جنيه";
 }
 
 function renderCart(){
 const container=document.getElementById("cartItems");
 const items=Object.values(cart);
-syncGiftBookSelect(items);
+syncGiftChecklist(items);
 if(items.length===0){
 container.innerHTML='<p class="cart-empty">السلة فارغة حاليًا، اختاري الكتب اللي بتحبيها أولًا ❤️</p>';
 }else{
@@ -1114,49 +1337,32 @@ if(method&&governorate){
 shippingCost=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
 shippingText=shippingCost+" جنيه";
 }
+
+const isGift=document.getElementById("isGiftCheckbox").checked;
+const giftRow=document.getElementById("giftShippingSummaryRow");
+let giftShippingCost=0,giftShippingText="لم يتم الاختيار";
+if(isGift){
+giftRow.style.display="flex";
+const gMethod=document.querySelector('input[name="giftShippingMethod"]:checked');
+const gGov=document.querySelector('input[name="giftGovernorate"]:checked');
+if(gMethod&&gGov){
+giftShippingCost=gMethod.value==="البريد المصري"?65:shippingPrices[gGov.value];
+giftShippingText=giftShippingCost+" جنيه";
+}
+document.getElementById("giftCartShipping").textContent=giftShippingText;
+}else{
+giftRow.style.display="none";
+}
+
 document.getElementById("booksTotal").textContent=booksTotal+" جنيه";
 document.getElementById("cartShipping").textContent=shippingText;
-document.getElementById("cartTotal").textContent=(booksTotal+shippingCost)+" جنيه";
+document.getElementById("cartTotal").textContent=(booksTotal+shippingCost+giftShippingCost)+" جنيه";
 updateCartCount();
 }
 
 function openCart(){renderCart();document.getElementById("cartOverlay").style.display="flex";}
 function closeCart(){document.getElementById("cartOverlay").style.display="none";}
 function closeCartOnBackdrop(e){if(e.target.id==="cartOverlay")closeCart();}
-
-const shippingPrices={
-"أسوان":105,"أسيوط":105,"الإسكندرية":85,"الإسماعيلية":85,"الأقصر":105,
-"البحر الأحمر":135,"البحيرة":85,"الجيزة":70,"الدقهلية":85,"السويس":85,
-"الشرقية":85,"الغربية":85,"الفيوم":105,"القاهرة":70,"القليوبية":85,
-"المنوفية":85,"المنيا":105,"الوادي الجديد":135,"بني سويف":105,
-"بورسعيد":85,"جنوب سيناء":145,"دمياط":85,"سوهاج":105,
-"شمال سيناء":null,"قنا":105,"كفر الشيخ":85,"مطروح":145
-};
-const governorates=Object.keys(shippingPrices);
-
-function showGovernorates(){
-const method=document.querySelector('input[name="shippingMethod"]:checked');
-const section=document.getElementById("governorateSection");
-const list=document.getElementById("governorateList");
-const priceBox=document.getElementById("shippingPrice");
-if(!method)return;
-section.style.display="block";
-priceBox.textContent="";
-list.innerHTML=governorates.map(gov=>{
-const price=method.value==="البريد المصري"?65:shippingPrices[gov];
-if(price===null)return `<label class="governorate-option"><input type="radio" disabled><span>${gov}</span><small>غير متاح</small></label>`;
-return `<label class="governorate-option"><input type="radio" name="customerGovernorate" value="${gov}" onchange="updateShippingPrice();renderCart()"><span>${gov}</span><strong>${price} جنيه</strong></label>`;
-}).join("");
-}
-
-function updateShippingPrice(){
-const method=document.querySelector('input[name="shippingMethod"]:checked');
-const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
-const priceBox=document.getElementById("shippingPrice");
-if(!method||!governorate){priceBox.textContent="";renderCart();return;}
-const price=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
-priceBox.textContent="سعر الشحن: "+price+" جنيه";
-}
 
 function generateOrderCode(){
 const num=Math.floor(1000+Math.random()*9000);
@@ -1177,32 +1383,90 @@ if(!shippingMethod||!selectedGovernorate){alert("من فضلك اختاري طر
 if(!name||!phone||!address){alert("من فضلك اكتبي اسمك ورقم هاتفك الأساسي وعنوان التوصيل.");return;}
 
 const isGift=document.getElementById("isGiftCheckbox").checked;
-const giftBook=document.getElementById("giftBookSelect").value;
+const giftItems=isGift?getGiftItems(items):[];
+const giftRecipientName=document.getElementById("giftRecipientName").value.trim();
+const giftRecipientPhone=document.getElementById("giftRecipientPhone").value.trim();
+const giftRecipientAddress=document.getElementById("giftRecipientAddress").value.trim();
+const giftRevealName=document.getElementById("giftRevealName").value;
 const giftMsg=document.getElementById("giftMessage").value.trim();
+const giftShippingMethod=document.querySelector('input[name="giftShippingMethod"]:checked');
+const giftGovernorate=document.querySelector('input[name="giftGovernorate"]:checked');
+
+let giftShippingCost=0;
+if(isGift){
+if(giftItems.length===0){
+alert("من فضلك اختاري كتابًا واحدًا على الأقل كهدية بعلامة صح.");
+return;
+}
+if(!giftRecipientName||!giftRecipientPhone||!giftRecipientAddress){
+alert("من فضلك أكملي بيانات الهدية: اسم صاحب الهدية، رقمه، وعنوانه.");
+return;
+}
+if(!giftShippingMethod||!giftGovernorate){
+alert("من فضلك اختاري طريقة شحن ومحافظة توصيل الهدية.");
+return;
+}
+giftShippingCost=giftShippingMethod.value==="البريد المصري"?65:shippingPrices[giftGovernorate.value];
+}
 
 const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 const shippingCost=shippingMethod.value==="البريد المصري"?65:shippingPrices[selectedGovernorate.value];
-const total=booksTotal+shippingCost;
+const total=booksTotal+shippingCost+giftShippingCost;
 const orderCode=generateOrderCode();
 
+const giftBooksText=giftItems.map(g=>`${g.title} (${g.quantity})`).join("، ");
 const orderRecord={
 code:orderCode,name,phone,phone2,address,
 shippingMethod:shippingMethod.value,
 governorate:selectedGovernorate.value,
-total,isGift,giftBook,giftMsg,
+shippingCost,
+total,isGift,isFullOrderGift:isGift&&isFullOrderGift(),giftItems,giftBook:giftBooksText,giftRecipientName,giftRecipientPhone,giftRecipientAddress,giftRevealName,giftMsg,
+giftShippingMethod:isGift?giftShippingMethod.value:"",
+giftGovernorate:isGift?giftGovernorate.value:"",
+giftShippingCost,
 createdAt:new Date().toISOString()
 };
 localStorage.setItem("novellaLastOrder",JSON.stringify(orderRecord));
 
-let message=`مرحبًا NOVELLA، أريد تأكيد الطلب التالي:\nرقم الطلب: ${orderCode}\n\n`;
+let message=`مرحبًا NOVELLA، أريد تأكيد الطلب التالي:
+رقم الطلب: ${orderCode}
+
+`;
 items.forEach((item,i)=>{
-message+=`${i+1}- ${item.title} — الكمية: ${item.quantity} — ${item.price*item.quantity} جنيه\n`;
+const fullGift=isGift&&isFullOrderGift();
+const gQty=isGift?(fullGift?item.quantity:Math.min(Math.max(0,Number(giftSelections[item.title])||0),item.quantity)):0;
+const tag=gQty>0?(gQty===item.quantity?" [هدية]":" [منها "+gQty+" هدية]"):(isGift?" [للطالب]":"");
+message+=`${i+1}- ${item.title}${tag} — الكمية: ${item.quantity} — ${item.price*item.quantity} جنيه
+`;
 });
-message+=`\nإجمالي الكتب: ${booksTotal} جنيه\nطريقة الشحن: ${shippingMethod.value}\nالمحافظة: ${selectedGovernorate.value}\nسعر الشحن: ${shippingCost} جنيه\nالإجمالي شامل الشحن: ${total} جنيه\n`;
+message+=`
+إجمالي الكتب: ${booksTotal} جنيه
+شحن طلبك: ${shippingMethod.value} (${selectedGovernorate.value}) — ${shippingCost} جنيه
+`;
 if(isGift){
-message+=`\n🎁 الطلب هدية\nالكتاب المهدى: ${giftBook}\nرسالة الهدية: ${giftMsg||"بدون رسالة"}\n`;
+message+=`شحن الهدية: ${giftShippingMethod.value} (${giftGovernorate.value}) — ${giftShippingCost} جنيه
+`;
 }
-message+=`\nالاسم: ${name}\nرقم الهاتف الأساسي: ${phone}\nرقم الهاتف الآخر: ${phone2||"غير متوفر"}\nعنوان التوصيل: ${address}`;
+message+=`الإجمالي الكلي شامل الشحن: ${total} جنيه
+`;
+if(isGift){
+message+=`
+🎁 بيانات الهدية
+الكتب المهداة: ${giftBooksText}
+اسم صاحب الهدية: ${giftRecipientName}
+رقمه: ${giftRecipientPhone}
+عنوانه: ${giftRecipientAddress}
+محافظة الهدية: ${giftGovernorate.value} (${giftShippingMethod.value})
+إفشاء الاسم: ${giftRevealName}
+رسالة الهدية: ${giftMsg||"بدون رسالة"}
+`;
+}
+message+=`
+بيانات العميل:
+الاسم: ${name}
+رقم الهاتف الأساسي: ${phone}
+رقم الهاتف الآخر: ${phone2||"غير متوفر"}
+عنوان التوصيل: ${address}`;
 
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
 closeCart();
@@ -1222,16 +1486,21 @@ document.getElementById("thankYouContent").innerHTML=`
 <p style="margin-top:10px;color:var(--body-copy)">سعداء باختيارك عالمنا من الحكايات</p>
 <div class="order-code-box">${order.code}</div>
 <p style="color:var(--muted);font-size:13px">احتفظي برقم الطلب لمتابعته.</p>
-${order.isGift?`<p style="margin-top:12px;color:var(--burgundy)">🎁 هدية: ${order.giftBook} — "${order.giftMsg||""}"</p>`:""}
+${order.isGift?`
+<div style="margin-top:16px;text-align:right;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13px;line-height:2">
+<strong style="color:var(--burgundy)">🎁 تفاصيل الهدية:</strong><br>
+الكتب المهداة: ${order.giftBook}<br>
+صاحب الهدية: ${order.giftRecipientName} — ${order.giftRecipientPhone}<br>
+عنوان الهدية: ${order.giftRecipientAddress}<br>
+شحن الهدية: ${order.giftShippingMethod} (${order.giftGovernorate}) — ${order.giftShippingCost} جنيه<br>
+إفشاء الاسم: ${order.giftRevealName}<br>
+${order.giftMsg?`الرسالة: "${order.giftMsg}"`:""}
+</div>`:""}
 <button class="all-books-btn" style="margin-top:20px" onclick="restoreMainPage()">العودة للمتجر</button>
 `;
 }
 
-// آراء العملاء
-const defaultReviews=[
-{name:"سارة محمود",rating:5,text:"التغليف ممتاز والكتب وصلت بحالة رائعة وفي الموعد."},
-{name:"منة الله طارق",rating:5,text:"تنوع السلاسل والترجمة مريح جدًا والأسعار مناسبة."}
-];
+const defaultReviews=[];
 let reviews=[];
 try{reviews=JSON.parse(localStorage.getItem("novellaReviews")||"null")||defaultReviews;}catch(e){reviews=defaultReviews;}
 
@@ -1258,7 +1527,6 @@ renderReviews();
 e.target.reset();
 }
 
-// تفاصيل الكتاب
 function openBookDetails(title,source="library"){
 const book=books.find(b=>b.title===title);
 if(!book)return;
