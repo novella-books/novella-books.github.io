@@ -237,7 +237,6 @@ color:#8c7779;
 font-size:12px;
 line-height:1.9;
 }
-
 .series-open-btn{
 margin-top:12px;
 width:100%;
@@ -265,31 +264,6 @@ font-family:inherit;
 font-weight:800;
 cursor:pointer;
 margin-bottom:25px;
-}
-
-.series-detail-head{
-text-align:center;
-margin-bottom:30px;
-}
-
-.series-detail-head h2{
-color:var(--burgundy);
-font-size:25px;
-margin-bottom:10px;
-}
-
-.series-detail-head p{
-color:#76666a;
-line-height:2;
-font-size:14px;
-max-width:700px;
-margin:auto;
-}
-
-.series-books-grid{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:20px;
 }
 
 .series-detail-head{
@@ -503,6 +477,146 @@ transition:0.3s;
 }
 
 .details-fav-btn.active{
+background:#681d35 !important;
+color:#ffffff !important;
+border:2px solid #681d35 !important;
+}
+
+.details-warning{
+margin-top:15px;
+}
+
+@media(max-width:650px){
+.book-details-card{
+grid-template-columns:1fr;
+padding:18px;
+gap:20px;
+}
+
+.details-cover{
+width:min(100%,280px);
+height:350px;
+margin:auto;
+}
+
+.details-info h2{
+font-size:22px;
+}
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+للطلب والاستفسار تواصلوا معنا عبر واتساب:
+<a href="https://wa.me/201145049326" target="_blank">01145049326</a>
+</div>
+
+<header>
+<a href="#" class="logo">NOVELLA</a>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#library">المكتبة</a>
+<a href="#about">عن المتجر</a>
+</nav>
+<button class="cart-toggle" onclick="openCart()">🛒 السلة <span id="cartCount">0</span></button>
+<button class="top-favorites-btn" onclick="showFavorites()">
+<span class="top-fav-heart">♡</span><span>مفضلتي</span><span id="favoritesCount">0</span>
+</button>
+</header>
+
+<section class="hero" id="home">
+<h1>NOVELLA</h1>
+<div class="gold-line"></div>
+<p>كل كتاب حكاية، وكل حكاية عالم جديد ينتظرك.</p>
+<p>اكتشف روايتك القادمة بين صفحاتنا.</p>
+</section>
+
+<section id="categories">
+<h2 class="section-title">تصفّح الأقسام</h2>
+<p class="section-subtitle">اختار القسم اللي بتحبه واكتشف حكايات جديدة</p>
+
+<div class="new-arrivals-wrapper">
+<button class="category new-arrivals-category" onclick="showNewArrivals(this)">✦ وصل حديثًا ✦</button>
+</div>
+
+<div class="categories">
+<button class="category" onclick="filterCategory('فانتازيا',this)">فانتازيا</button>
+<button class="category" onclick="filterCategory('رعب',this)">رعب</button>
+<button class="category" onclick="filterCategory('دارك رومانس',this)">دارك رومانس</button>
+<button class="category" onclick="filterCategory('رومانس',this)">رومانس</button>
+<button class="category" onclick="filterCategory('كتب دينية',this)">كتب دينية</button>
+<button class="category" onclick="filterCategory('English Books',this)">English Books</button>
+<button class="category" onclick="filterCategory('تطوير الذات',this)">تطوير الذات</button>
+<button class="category" onclick="filterCategory('جريمة وتحقيق',this)">جريمة وتحقيق</button>
+<button class="category" onclick="filterCategory('كتب مترجمة',this)">كتب مترجمة</button>
+</div>
+
+<button class="all-books-btn" onclick="showAllBooks()">عرض كل الكتب</button>
+
+<button class="series-main-btn" onclick="showSeriesPage()">
+سلاسل الروايات ✦
+</button>
+</section>
+
+<section id="seriesPage" class="series-page" style="display:none;">
+
+    <button class="series-back-btn" onclick="restoreMainPage()">
+← العودة للمتجر
+</button>
+
+<h2 class="section-title">سلاسل الروايات</h2>
+<p class="section-subtitle">رحلات طويلة وحكايات لا تنتهي بين أجزاء السلاسل المفضلة</p>
+
+<div id="seriesGrid" class="series-grid"></div>
+
+<div id="seriesDetail" style="display:none;">
+<button class="series-back-btn" onclick="backToSeries()">← العودة إلى السلاسل</button>
+
+<div id="seriesDetailContent"></div>
+</div>
+
+</section>
+
+<section id="bookDetailsPage" class="book-details-page" style="display:none;">
+
+    <button class="details-back-btn" onclick="closeBookDetails()">
+        ← العودة
+    </button>
+
+    <div id="bookDetailsContent"></div>
+
+</section>
+
+<section class="library" id="library">
+<h2 class="section-title" id="libraryTitle">مكتبة NOVELLA</h2>
+<p class="section-subtitle">اختار كتابك القادم واستعد لرحلة مختلفة</p>
+<input class="search-box" id="searchInput" type="text" placeholder="ابحث عن اسم الكتاب أو المؤلف..." oninput="searchBooks()">
+<div class="books-grid" id="booksGrid"></div>
+<p class="empty-message" id="emptyMessage">مفيش كتب مطابقة للبحث.</p>
+</section>
+
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite">تمت الإضافة إلى السلة بنجاح ✓</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCartOnBackdrop(event)">
+<div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+<div class="cart-head">
+<h2 id="cartTitle">🛒 سلة مشترياتك</h2>
+<button class="cart-close" onclick="closeCart()" aria-label="إغلاق">×</button>
+</div>
+<div id="cartItems"></div>
+<div class="cart-summary">
+<div class="cart-total"><span>إجمالي الكتب</span><span id="booksTotal">0 جنيه</span></div>
+<div class="cart-total"><span>سعر التوصيل</span><span id="cartShipping">لم يتم الاختيار</span></div>
+<div class="cart-total final-total"><strong>الإجمالي الكلي</strong><strong id="cartTotal">0 جنيه</strong></div>
+</div>
+<div class="checkout-fields">
+<input id="customerName" type="text" placeholder="اسمك بالكامل *">
+<input id="customerPhone" type="tel" placeholder="رقم الهاتف الأساسي *" required>
 background:#681d35 !important;
 color:#ffffff !important;
 border:2px solid #681d35 !important;
@@ -884,6 +998,233 @@ title:"عرين الأسد",author:"أسامة المسلم",categories:["فان
 image:"https://www.virginmegastore.qa/medias/808392-main.jpg?context=bWFzdGVyfHJvb3R8MTU1NjU1fGltYWdlL2pwZWd8YURGa0wyZzROUzh4TURBMU5EVTJOVEV6TkRNMk5pODRNRGd6T1RKZlgyMWhhVzR1YW5CbnxmOGQ0YmJlNDljMmIwY2Q3YWM2ZTI0YWEyMDlmYTk1ODE5ODk4MWRmZWM2NjYwMTQwYmI3OWM5YjdlMmE2MjU5",
 description:"في الجزء الختامي من الملحمة، تنطلق أنمار في رحلة محفوفة بالمخاطر بحثًا عن دعجاء، مدفوعة برغبة الانتقام. تتقاطع الطرق وتقترب المواجهات من نهايتها، لتُحسم مصائر الشخصيات في الفصل الأخير من حرب الساحرات."
 }
+,
+// الكتب الجديدة - ديسمبر 2026
+{
+isNew:true,
+title:"بيت الخناس - الجزء الأول",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:85,series:"سلسلة بيت الخناس",
+image:"https://www.shoroukbookstores.com/images/Books/original/9786038437247.jpg",
+description:"تبدأ الحكاية خلف جدران بيت غامض، حيث تتشابك جرائم مروعة مع طلاسم وأسرار مشفرة. ومع كل محاولة لكشف هوية المجرم، تقود الأحداث إلى طبقة جديدة من الغموض والخطر.",
+},
+{
+isNew:true,
+title:"بيت الخناس - الجزء الثاني",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:115,series:"سلسلة بيت الخناس",
+image:"https://cdn.salla.sa/nNyNe/3a9b7b68-f9f7-44f0-ba8a-1ee9d53ce399-919.5530726257x1000-DMNDGMbMZx4Z56eKr6zptOXUoAcZQW9DQ4MRrX3B.jpg",
+description:"بعد نجاح المحقق مروان في القبض على الساحر وكتابة رواية تكشف أحداث الجزء الأول، يثير ذلك غضب الشياطين فتبدأ رحلة انتقام جديدة. تتشابك الأسئلة حول أرض نوباتيا ونهر النيل وعودة الشر من جديد.",
+},
+{
+isNew:true,
+title:"بيت الخناس - الجزء الثالث",author:"معن بن هلال الهنائي",categories:["جريمة وتحقيق","رعب"],price:75,series:"سلسلة بيت الخناس",
+image:"https://cdn.aseeralkotb.com/storage/media/619176/conversions/%D8%A8%D9%8A%D8%AA-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D8%B3-%D8%A7%D9%84%D8%AC%D8%B2%D8%A1-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-72109-250x375-webp.webp",
+description:"بعد سنوات من أحداث الطفل المعجزة، يواجه المحقق سيف مصيرًا يشبه ما حدث لمروان، ثم تنتقل العدوى الشيطانية إلى المحقق نايف، لتبدأ مواجهة جديدة مع أسرار السلسلة.",
+},
+{
+isNew:true,
+title:"قصاص",author:"منى محمد جان",categories:["رعب"],price:85,
+image:"https://www.neelwafurat.com/images/sa/abookstore/covers/normal/41/41544.jpg",
+description:"حين يشتد الخوف والقهر وتغيب الرحمة، تستيقظ رغبة الانتقام من الجراح القديمة. رواية عن الوحش الكامن داخل الإنسان، وعن القصاص الذي قد يحوّل الضحية إلى مصدر للرعب.",
+},
+{
+isNew:true,
+title:"العوسج - الجزء الأول",author:"الجوهرة رمال",categories:["فانتازيا","رعب"],price:75,series:"سلسلة العوسج",
+image:"https://aafaqbookstore.com/cdn/shop/files/Untitleddesign-2023-08-16T083534.959.png?v=1692164150",
+description:"يعيش جبران تحت لعنة أرق لا تنتهي، ولا ينال نومًا هادئًا إلا بعد اختيار ضحية. وعندما تظهر كمد، الجنية من قبيلة غيلان، تدله على شجرة العوسج في محاولة للتخلص من اللعنة التي تربط الماضي بالحاضر.",
+},
+{
+isNew:true,
+title:"العوسج - الجزء الثاني (ملحمة العالم السفلي)",author:"الجوهرة رمال",categories:["فانتازيا","رعب"],price:70,series:"سلسلة العوسج",
+image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/ae3c14e4-3f9c-49cb-94b6-3fb73c34b6c6.jpg",
+description:"بعد مرور الأعوام، يجد البطل نفسه محاصرًا بعوالم لا يعرفها، وتتحول لعنة قديمة إلى كابوس يجرّه إلى صراع مع عوالم أخرى، في ملحمة تتسع أسرارها ومخاطرها.",
+},
+{
+isNew:true,
+title:"العرين",author:"دعاء الجدعاني",categories:["رعب"],price:85,
+image:"https://cdn.salla.sa/nNyNe/rGl4ZgzgnM2w1YlEZMsYAY4BESfjE0bMCm2GLxh0.jpg",
+description:"تبدأ الحكاية بمجموعة أطفال في مدينة صغيرة يسعون إلى العلم، فيلجؤون إلى شيخ منبوذ يسمعون منه القصص ويتعلمون. لكن خلف لطف الشيخ حكايات غريبة وشيئًا خفيًا يتربص بهم، حتى يصبح بطل القصة في مواجهة المجهول.",
+},
+{
+isNew:true,
+title:"جمرة",author:"دعاء الجدعاني",categories:["رعب"],price:85,
+image:"https://cdn.salla.sa/mDXeN/cU56r1IBAYrJBWso9ObgPu2zQ5N7gRgLBSRThuyh.jpg",
+description:"تنشأ جمرة وسط معاملة قاسية بسبب اتهام أمها بممارسة السحر. ومنذ طفولتها تشهد طقوسًا ومخلوقات مرعبة وجلسات لصرف الجن، في رحلة تكشف أثر الخوف والوصمة على حياة طفلة.",
+},
+{
+isNew:true,
+title:"بين الأساطير",author:"دعاء الجدعاني",categories:["فانتازيا"],price:75,
+image:"https://cdn.salla.sa/QlObr/dc96d147-223f-4e20-a698-54cb8f1fe864-1000x1000-vofxUERTE5cBieno3uBHeQVFQDSFXGRVOg9xeBKZ.jpg",
+description:"في زمن اندثر، يحاول رجل استعادة جسد ابنته بمساعدة شيطانه، لكن المقابل الذي تطلبه منه يكاد يكون مستحيلًا. حكاية فانتازية عن الأبوة والعهود والثمن الذي قد يفرضه العالم الخفي.",
+},
+{
+isNew:true,
+title:"ساحرة آدغشتري",author:"دعاء الجدعاني",categories:["فانتازيا"],price:100,
+image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1733073997i/222129645.jpg",
+description:"في عالم البحار والقراصنة والسحر، تتشابك مصائر شخصيات تقودها الأسرار والصراعات، وتظهر ساحرة آدغشتري في حكاية تجمع المغامرة والمخلوقات الغامضة والمواجهات البحرية.",
+},
+{
+isNew:true,
+title:"دمو",author:"نجاح سلامة",categories:["جريمة وتحقيق"],price:75,
+image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/24ad5d1a-1033-4efa-9431-99320572a033-thumbnail-770x770-70.jpg",
+description:"يحاول شاب ترك ماضيه الدموي والعيش بهدوء، لكن مقتل أخته الوحيدة يعيده إلى طريق الانتقام. وفي الوقت نفسه تقع جرائم تستهدف فتيات من دول مختلفة، فيلتقي بإحدى الناجيات ويحاول إنقاذها وسط شبكة من الأسرار.",
+},
+{
+isNew:true,
+title:"قوت",author:"نجاح سلامة",categories:["فانتازيا"],price:95,
+image:"https://cdn.salla.sa/nNyNe/be5c2db3-0456-4975-abf7-a9719334d7c9-665x1000-VRpalgW7b0BPjM9PPbUimmZXFZBfTqU5c6ohBx8u.jpg",
+description:"في عالم تتشابك فيه أساطير المحيط مع البشر، تبدأ الأحداث بجريمة غامضة وهروب شاب فاقد الذاكرة وفتاة أسيرة. وتدخل قوت، الحورية الحارسة لقلب الجواهر، في صراع يكشف أسرارًا عن عالم البحر وتجارب خفية ومصائر متشابكة.",
+},
+{
+isNew:true,
+title:"العين الحمراء",author:"ندى سمير شريف",categories:["فانتازيا"],price:75,
+image:"https://www.jarir.com/cdn-cgi/image/fit%3Dcontain%2Cwidth%3D380%2Cheight%3D380%2Cquality%3D100%2Cmetadata%3Dnone/https%3A/ak-asset.jarir.com/akeneo-prod/asset/5/1/5/3/5153b80d3e596cb7f7ea89d5af1f49a37a0dbb0b_634273.jpg",
+description:"ستة رفاق أنهكتهم الحياة يحصلون على فرصة للانتقال إلى عالم تتحقق فيه الأمنيات. لكن تحقيق ما تمنوه لا يضمن سعادتهم، فلكل أمنية ثمن، وفي عالم لا حياة فيه ولا موت يصبح البؤس أكثر تعقيدًا.",
+},
+{
+isNew:true,
+title:"الصدف السوداء",author:"ندى سمير شريف",categories:["فانتازيا"],price:75,
+image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/85db7e12-7bfd-4d61-9be3-cb868fc77762-thumbnail-770x770-70.jpg",
+description:"تأخذ الرواية القارئ إلى عالم تتداخل فيه الأسرار والمخاطر، حيث تتحول الصدف إلى بداية لأحداث غير متوقعة، وتظهر قوى غامضة تجعل النجاة مرتبطة بكشف ما تخفيه العتمة.",
+},
+{
+isNew:true,
+title:"مدينة الموتى - الجزء الأول",author:"حسن الجندي",categories:["رعب"],price:70,series:"سلسلة مخطوطة بن إسحاق",
+image:"https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/d3/9b/0b/d39b0b6e-9725-7bc8-3924-71958b79a222/1051745170.jpg/1200x1200wy.jpg",
+description:"تبدأ ثلاثية مخطوطة بن إسحاق برحلة إلى عالم المخطوطات والرموز والطقوس الغامضة، حيث تقود الأسرار القديمة أبطال الرواية إلى وقائع مرعبة تتجاوز المألوف.",
+},
+{
+isNew:true,
+title:"المرتد - الجزء الثاني",author:"حسن الجندي",categories:["رعب"],price:70,series:"سلسلة مخطوطة بن إسحاق",
+image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/73048a18-1592-4789-b65f-9eb205ec75fd-thumbnail-1000x1000-70.jpg",
+description:"تستكمل الرواية عالم مخطوطة بن إسحاق، وتعود الأصوات والرموز الغامضة لتطارد الشخصيات، في تصاعد من الرعب النفسي والأحداث التي يصعب تفسيرها.",
+},
+{
+    isNew:true,
+title:"العائد - الجزء الثالث",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة مخطوطة بن إسحاق",
+image:"https://www.neelwafurat.com/images/eg/abookstore/covers/normal/208/208300.jpg",
+description:"يختتم العائد ثلاثية مخطوطة بن إسحاق، في مواجهة أخيرة مع الأصوات والأسرار التي رافقت رحلة الكتابة والمخطوطات، حيث يحاول البطل فهم ما يحدث وإيقاف ما يطارده.",
+},
+{
+isNew:true,
+title:"الجزار",author:"حسن الجندي",categories:["رعب"],price:75,
+image:"https://cdn.salla.sa/wWNZgn/40c08b0a-3d5f-47d2-b524-7bd83b0d6f6b-691.89453125x1000-LdtOlTJkHeFJZUjBmcUSaCFJZoZvfKgvw5vMyF3j.jpg",
+description:"رواية رعب عن طريق يختاره الإنسان بإرادته، ثم يكتشف أنه فقد القدرة على الرجوع عنه. تتصاعد الأحداث في أجواء دموية ونفسية تكشف الوجه المظلم للاختيارات والعواقب.",
+},
+{
+isNew:true,
+title:"ابتسم فأنت ميت",author:"حسن الجندي",categories:["رعب"],price:75,
+image:"https://cdn.salla.sa/ywmwO/6VbefIvuohE6Jc1h30TkRCh3ej8ZipawgYDglBek.jpg",
+description:"مجموعة من الحكايات المرعبة التي تضع الشخصيات أمام مواقف يتداخل فيها الخوف مع الموت، وتترك القارئ أمام حقيقة قاسية: أحيانًا تكون الابتسامة الأخيرة هي الأكثر رعبًا.",
+},
+{
+isNew:true,
+title:"أذكار الموت",author:"حسن الجندي",categories:["رعب"],price:70,
+image:"https://cdn.salla.sa/NZBGr/7em4Ko739aNEja5GCo90APrP8HcCY0esuxPMsnTd.png",
+description:"تبدأ الأحداث بجلسة لتحضير الأرواح، ثم نتابع حياة الروائي داود حسن داود الذي يواجه مرضًا خطيرًا واضطرابات نوم موروثة، بينما تتداخل حياته مع حكاية قاتل متسلسل يعرف عنه أكثر مما ينبغي.",
+},
+{
+isNew:true,
+title:"منزل أبو خطوة - الجزء الأول",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",
+image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/314760c9-466d-4c10-b2e5-93f4188222e1.jpg",
+description:"منذ طفولته يمر الراوي بمنزل يخشاه أهل المنطقة، ويظل الفضول يطارده لمعرفة سره. وعندما يجرؤ أخيرًا على الاقتراب واكتشاف الحقيقة، يندم ويقرر الكتابة عما رآه.",
+},
+{
+isNew:true,
+title:"الرصد - الجزء الثاني",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",
+image:"https://media.zid.store/fe383165-6e0a-4ae0-b974-3e5cff958567/2818a253-fc1e-4a71-b90f-ac81e0baaf51.jpg",
+description:"في الجزء الثاني من ليلة في جهنم، تتكشف وقائع لا تبدو كما يراها الناس، ويقود الرصد إلى مواجهة مع حقائق مرعبة تختبئ خلف المظاهر.",
+},
+{
+isNew:true,
+title:"أيام الباشا - الجزء الثالث",author:"حسن الجندي",categories:["رعب"],price:75,series:"سلسلة ليلة في جهنم",
+image:"https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1579558272i/50607589.jpg",
+description:"تختلط الحقيقة بالخيال في حكاية تستدعي الماضي وأجواء مصرية غامضة، وتضع القارئ أمام أحداث لا يمكن تفسيرها إلا إذا صدّق ما ينكره عقله.",
+},
+{
+isNew:true,
+title:"نوح المذبوح",author:"حسن الجندي",categories:["رعب"],price:75,
+image:"https://cdn.salla.sa/wWNZgn/f4811767-b83e-4c5b-96a7-2e8af50e4cd5-692.3828125x1000-kYtup3f7w4bcFiZ5Vrwt56dJX2ImQJ1JweG3YAUT.jpg",
+description:"في قرية مصرية مقام قديم لرجل اسمه نوح، يقال إنه ذُبح على يد أعدائه لكنه لم يمت، بل عاد ليلًا لينتقم من الظالمين. وتجد عزيزة وعائلتها نفسيهما أمام أسئلة عن حقيقة المقام وما يخفيه الماضي.",
+},
+{
+isNew:true,
+title:"مخلوقات الليل - الجزء الأول",author:"فجر سليمان",categories:["فانتازيا"],price:75,series:"سلسلة مخلوقات الليل",
+warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",
+image:"https://cdn.abjjad.com/pub/10ac375b-184b-4ebf-90ca-c1b449a9cd75.jpg",
+description:"في الغابات والكهوف والأماكن التي لا تصلها الشمس، تختبئ كائنات أسطورية أطلق عليها البشر اسم مخلوقات الليل. تفتح الرواية بابًا إلى عالم مظلم من الأساطير والوحوش والأسرار.",
+},
+{
+isNew:true,
+title:"مخلوقات الليل - الجزء الثاني",author:"فجر سليمان",categories:["فانتازيا"],price:110,series:"سلسلة مخلوقات الليل",
+warning:"⚠️ عند الشراء يجب شراء السلسلة كاملة بالجزأين.",
+image:"https://bookfanar.com/cdn/shop/files/34faf7cf-a740-4b1e-b461-c2b164dd779a-thumbnail-1000x1000-70.jpg?v=1729057949",
+description:"تتسع حكاية مخلوقات الليل لتشمل صراعات أوسع في المملكة، وتتكشف أسرار أبناء القمر وأبناء الشمس مع انتقال الشخصيات من الطفولة إلى مرحلة الشباب.",
+},
+{
+isNew:true,
+title:"أبابيل - الجزء الأول",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",
+image:"https://i0.wp.com/ketabklbabk.com/wp-content/uploads/2020/04/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A3%D8%A8%D8%A7%D8%A8%D9%8A%D9%84.png?fit=510%2C510&ssl=1",
+description:"تدور الأحداث بين قبائل الجن وتنظيم الجاثوم، حول حب جمانة، ابنة ملك الجن، لبحر الإنسان. ينتج عن هذا الحب طفل هجين، وتبدأ حروب وتضحيات وصراعات لحماية العائلة والحب.",
+},
+{
+isNew:true,
+title:"الجساسة - الجزء الثاني",author:"أحمد آل حمدان",categories:["فانتازيا"],price:75,series:"ملحمة الطين والنار",
+image:"https://media.zid.store/thumbs/fe383165-6e0a-4ae0-b974-3e5cff958567/040faf06-9080-4efe-8eaa-e081e602634f-thumbnail-770x770-70.jpg",
+description:"في قرية الجساسة يولد طفل غير عادي، ثم يجد الملك عاصف نفسه في مواجهة عدو خفي ومعارك تهدد مملكته وأسرته. رواية عن صراع السلطة والواجب والمعركة التي يخوضها الإنسان مع ذاته.",
+},
+{
+isNew:true,
+title:"جومانا - الجزء الثالث",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",
+image:"https://ketabklbabk.com/wp-content/uploads/2022/10/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%AC%D9%88%D9%85%D8%A7%D9%86%D8%A7-510x510.png.webp",
+description:"تحكي الرواية قصة جومانا، أميرة الجن، وبحر الإنسان، وكيف تتخلى عن قوتها الخارقة لتختار الحب. وتكشف الأحداث ما يترتب على هذا القرار من تضحيات وصراعات بين عالمين.",
+},
+{
+isNew:true,
+title:"السجيل - الجزء الرابع",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,series:"ملحمة الطين والنار",
+image:"https://bookfanar.com/cdn/shop/files/WhatsAppImage2024-01-20at20.41.jpg?v=1707052099",
+description:"تتواصل الملحمة مع سر غامض رأته إحدى الشخصيات في البرزخ، سر قد يغير تاريخ الأرض إلى الأبد، وتتشابك المصائر مع اقتراب المواجهة الكبرى.",
+},
+{
+isNew:true,
+title:"الزمهرير - الجزء الخامس",author:"أحمد آل حمدان",categories:["فانتازيا"],price:95,series:"ملحمة الطين والنار",
+image:"https://ketabklbabk.com/wp-content/uploads/2026/01/%D8%B1%D9%88%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%B2%D9%85%D9%87%D8%B1%D9%8A%D8%B1-247x296.png.webp",
+description:"تبدأ فصول هذا الجزء بلحظة تكشف ملامح ملكة أبابيل القادمة، فتستيقظ أسرار قديمة وتعود لتطالب بثمنها، وتدخل المملكة في طرق جديدة من الصراع والقدر.",
+},
+{
+isNew:true,
+title:"آزر",author:"أحمد آل حمدان",categories:["فانتازيا"],price:80,
+image:"https://media.zid.store/a566986d-766f-4ac7-a4b3-73dbab7ca6d2/61da1cac-037a-47b8-80f0-c73f6cf149e7.png",
+description:"تأخذ الرواية القارئ إلى زمن الجاهلية في حكاية فانتازية تاريخية عن آزر، ابن ذئبة الوادي، حيث يتقاطع المجد مع الألم وتتشكل المصائر وسط عالم الجزيرة العربية.",
+},
+{
+isNew:true,
+title:"آرسس - الجزء الأول",author:"أحمد آل حمدان",categories:["فانتازيا"],price:70,series:"سلسلة آرسس",
+image:"https://cdn.ysk-book.com/books/images/Rb7INMUZFyYr8i1qAvcUczh9HKc7ofxR3mdbVy82.jpg",
+description:"يرصد قسم أبحاث سري جسمًا غريبًا في السماء، فيرسل فريقًا علميًا لاستكشافه. لكن المهمة تكشف مفاجآت وأسرارًا تتجاوز حدود المعرفة، وتضع المشاركين أمام تهديد غير مألوف.",
+},
+{
+isNew:true,
+title:"آرسس - الجزء الثاني",author:"أحمد آل حمدان",categories:["فانتازيا"],price:70,series:"سلسلة آرسس",
+image:"https://cdn.salla.sa/mQOoE/ef9bf961-8701-4991-bfc6-e754ef59b27f-1000x1000-ULDlQoqLCgY1IIV1csHJuq9AmwM8crJ9LQ0lBJKO.png",
+description:"تعود الأبحاث السرية لاستكشاف الجسم الغريب، وتتعمق الأسرار حول أصل الحكاية. يواجه الفريق تحديات جديدة، بينما تتشابك المصالح العلمية والسياسية في رحلة البحث عن الحقيقة.",
+},
+{
+isNew:true,
+title:"مدينة الحب لا يسكنها العقلاء - الجزء الأول",author:"أحمد آل حمدان",categories:["رومانس"],price:65,series:"سلسلة مدينة الحب لا يسكنها العقلاء",
+image:"https://www.shoroukbookstores.com/images/Books/original/9786030248407.jpg",
+description:"كتاب وجداني عن الحب والفراق، يكتب فيه البطل رسائل إلى امرأة غابت عنه، محاولًا الوصول إليها بالكلمات بعدما عجز عن الوصول إليها في الواقع. حكاية عن الحنين والخذلان والذكريات.",
+},
+{
+isNew:true,
+title:"أنت كل أشيائي الجميلة - الجزء الثاني",author:"أحمد آل حمدان",categories:["رومانس"],price:70,series:"سلسلة مدينة الحب لا يسكنها العقلاء",
+image:"https://onsbookstore.com/cdn/shop/files/IMG-6307.jpg?v=1758369045&width=533",
+description:"عمل عاطفي عن التفاصيل الصغيرة والذكريات التي تمنح الحياة معناها، وعن شخص يجد في محبوبته سندًا وجمالًا وسط عالم يخذل الجميع. الجزء الثاني من ثلاثية مدينة الحب لا يسكنها العقلاء.",
+},
+{
+isNew:true,
+title:"ردني إليك - الجزء الثالث",author:"أحمد آل حمدان",categories:["رومانس"],price:75,series:"سلسلة مدينة الحب لا يسكنها العقلاء",
+image:"https://cdn.abjjad.com/pub/f82f117f-b93d-4331-834d-c4de0bf51049.png",
+description:"رسائل واعترافات ومذكرات عن علاقة تجمع أحمد وغيمة، بين جدة والرياض، وبين الحنين والانكسار. يحاول البطل الوصول إلى من فقدها، فيكتب لها كتابًا على أمل أن تقع عينها عليه يومًا.",
+}
+
 ];
 
 // بيانات سلاسل الروايات
@@ -943,6 +1284,48 @@ description:"ملحمة فانتازيا عربية تدور حول الساحر
 seriesName:"من سلسلة بساتين عربستان"
 }
 
+,
+{
+name:"سلسلة بيت الخناس",author:"معن بن هلال الهنائي",
+description:"ثلاثة أجزاء تمزج الرعب بالجريمة والتحقيق، وتدور حول محققين وسحرة وأسرار تقود إلى أحداث شيطانية متتابعة.",
+seriesName:"سلسلة بيت الخناس"
+},
+{
+name:"سلسلة العوسج",author:"الجوهرة رمال",
+description:"رحلة فانتازيا ورعب تبدأ بلعنة وشجرة غامضة، ثم تتسع إلى عوالم أخرى وملحمة في العالم السفلي.",
+seriesName:"سلسلة العوسج"
+},
+{
+name:"مخطوطة بن إسحاق",author:"حسن الجندي",
+description:"ثلاثية رعب وغموض تدور حول المخطوطات والرموز والطقوس والأصوات التي تطارد أبطالها.",
+seriesName:"سلسلة مخطوطة بن إسحاق"
+},
+{
+name:"ليلة في جهنم",author:"حسن الجندي",
+description:"ثلاث روايات رعب تتنقل بين منزل غامض ووقائع لا تبدو كما نراها وحكايات يختلط فيها الواقع بالخيال.",
+seriesName:"سلسلة ليلة في جهنم"
+},
+{
+name:"سلسلة مخلوقات الليل",author:"فجر سليمان",
+description:"جزآن من الفانتازيا عن كائنات أسطورية وممالك وصراعات بين أبناء القمر وأبناء الشمس. يجب شراء الجزأين معًا.",
+seriesName:"سلسلة مخلوقات الليل"
+},
+{
+name:"ملحمة الطين والنار",author:"أحمد آل حمدان",
+description:"ملحمة فانتازيا عربية تمتد عبر خمسة أجزاء، وتتشابك فيها عوالم الإنس والجن والحروب والعهود والحب والتضحيات.",
+seriesName:"ملحمة الطين والنار"
+},
+{
+name:"سلسلة آرسس",author:"أحمد آل حمدان",
+description:"روايتان من الخيال العلمي والتشويق، تنطلقان من اكتشاف جسم غريب في السماء ومهمة بحث سرية تكشف أسرارًا جديدة.",
+seriesName:"سلسلة آرسس"
+},
+{
+name:"سلسلة مدينة الحب لا يسكنها العقلاء",author:"أحمد آل حمدان",
+description:"ثلاثية رومانسية وجدانية عن الحب والغياب والرسائل والذكريات، وما يتركه الفراق في القلب.",
+seriesName:"سلسلة مدينة الحب لا يسكنها العقلاء"
+}
+
 ];
 
 // جلب كتب كل سلسلة
@@ -955,7 +1338,6 @@ return books.filter(book=>book.series===series.seriesName);
 return books.filter(book=>series.bookTitles.includes(book.title));
 
 }
-
 const bookPublicationData = {
     "إنني أتعفن رعبًا": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "655 صفحة" },
     "أكتب حتى لا يأكلني الشيطان": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "482 صفحة" },
@@ -991,7 +1373,44 @@ const bookPublicationData = {
     "رياح هجر": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "573 صفحة" },
     "العرجاء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "509–512 صفحة (بحسب الطبعة)" },
     "الساحرة الهجينة": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "464–528 صفحة (بحسب الطبعة)" },
-    "عرين الأسد": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "655–656 صفحة (بحسب الطبعة)" }
+    "عرين الأسد": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "655–656 صفحة (بحسب الطبعة)" },
+    "بيت الخناس - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "382 صفحة" },
+    "بيت الخناس - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "606 صفحة" },
+    "بيت الخناس - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "191 صفحة" },
+    "قصاص": { publisher: "دار الأدب العربي للنشر والتوزيع", pages: "332 صفحة" },
+    "العوسج - الجزء الأول": { publisher: "مركز الأدب العربي للنشر", pages: "279 صفحة" },
+    "العوسج - الجزء الثاني (ملحمة العالم السفلي)": { publisher: "مركز الأدب العربي للنشر", pages: "159 صفحة" },
+    "العرين": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "443 صفحة" },
+    "جمرة": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "349 صفحة" },
+    "بين الأساطير": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "239–240 صفحة بحسب الطبعة" },
+    "ساحرة آدغشتري": { publisher: "دار صفحات كتاب للنشر والتوزيع", pages: "467 صفحة" },
+    "دمو": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "270–272 صفحة بحسب الطبعة" },
+    "قوت": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "384 صفحة" },
+    "العين الحمراء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "258 صفحة" },
+    "الصدف السوداء": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "328 صفحة" },
+    "مدينة الموتى - الجزء الأول": { publisher: "دارك للنشر والتوزيع", pages: "192 صفحة" },
+    "المرتد - الجزء الثاني": { publisher: "دارك للنشر والتوزيع", pages: "253 صفحة" },
+    "العائد - الجزء الثالث": { publisher: "دارك للنشر والتوزيع", pages: "304 صفحة" },
+    "الجزار": { publisher: "دارك للنشر والتوزيع", pages: "249 صفحة" },
+    "ابتسم فأنت ميت": { publisher: "دارك للنشر والتوزيع", pages: "277–280 صفحة بحسب الطبعة" },
+    "أذكار الموت": { publisher: "دارك للنشر والتوزيع", pages: "251–256 صفحة بحسب الطبعة" },
+    "منزل أبو خطوة - الجزء الأول": { publisher: "دارك للنشر والتوزيع", pages: "248 صفحة" },
+    "الرصد - الجزء الثاني": { publisher: "دارك للنشر والتوزيع", pages: "311–312 صفحة بحسب الطبعة" },
+    "أيام الباشا - الجزء الثالث": { publisher: "دارك للنشر والتوزيع", pages: "248–317 صفحة بحسب الطبعة" },
+    "نوح المذبوح": { publisher: "دارك للنشر والتوزيع", pages: "288 صفحة" },
+    "مخلوقات الليل - الجزء الأول": { publisher: "نوفا بلس للنشر والتوزيع", pages: "364 صفحة" },
+    "مخلوقات الليل - الجزء الثاني": { publisher: "نوفا بلس للنشر والتوزيع", pages: "496 صفحة" },
+    "أبابيل - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "404 صفحة" },
+    "الجساسة - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "340 صفحة" },
+    "جومانا - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "331 صفحة" },
+    "السجيل - الجزء الرابع": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "356–358 صفحة بحسب الطبعة" },
+    "الزمهرير - الجزء الخامس": { publisher: "دار إرفاء للنشر والتوزيع", pages: "373 صفحة" },
+    "آزر": { publisher: "دار إرفاء للنشر والتوزيع", pages: "420 صفحة" },
+    "آرسس - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "227 صفحة" },
+    "آرسس - الجزء الثاني": { publisher: "دار إرفاء للنشر والتوزيع", pages: "249 صفحة" },
+    "مدينة الحب لا يسكنها العقلاء - الجزء الأول": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "144 صفحة" },
+    "أنت كل أشيائي الجميلة - الجزء الثاني": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "220–222 صفحة بحسب الطبعة" },
+    "ردني إليك - الجزء الثالث": { publisher: "مركز الأدب العربي للنشر والتوزيع", pages: "293–296 صفحة بحسب الطبعة" }
 };
 
 // عناصر الصفحة
@@ -1062,6 +1481,7 @@ libraryTitle.textContent="♡ ركن حكاياتي المفضلة";
 renderBooks(books.filter(book=>isFavorite(book.title)));
 document.getElementById("library").scrollIntoView({behavior:"smooth"});
 }
+
 // عرض الكتب
 function renderBooks(list){
 currentBooks=list;
@@ -1166,7 +1586,6 @@ grid.appendChild(card);
 });
 
 }
-
 // فتح تفاصيل سلسلة
 function openSeries(index){
 
@@ -1243,6 +1662,7 @@ document.getElementById("seriesDetailContent").innerHTML=content;
 document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
 
 }
+
 // العودة لقائمة السلاسل
 function backToSeries(){
 
@@ -1271,12 +1691,10 @@ document.getElementById("library").scrollIntoView({behavior:"smooth"});
 // عرض كل الكتب
 function showAllBooks(){
 
-    // إظهار الصفحة الرئيسية والمكتبة
     document.getElementById("categories").style.display="";
     document.getElementById("library").style.display="";
     document.getElementById("seriesPage").style.display="none";
 
-    // إظهار الكتب كلها
     booksGrid.classList.remove("favorites-mode");
     showingFavorites=false;
 
@@ -1284,18 +1702,18 @@ function showAllBooks(){
     libraryTitle.textContent="مكتبة NOVELLA";
     emptyMessage.textContent="مفيش كتب مطابقة للبحث.";
 
-    // إلغاء تحديد أي قسم
     document.querySelectorAll(".category").forEach(button=>{
         button.classList.remove("active");
     });
 
-    // عرض كل الكتب
     renderBooks(books);
 
     document.getElementById("library").scrollIntoView({
         behavior:"smooth"
     });
 }
+
+// تصفية الكتب حسب القسم
 function filterCategory(category,button){
 restoreMainPage();
 booksGrid.classList.remove("favorites-mode");
@@ -1310,6 +1728,7 @@ renderBooks(filtered);
 document.getElementById("library").scrollIntoView({behavior:"smooth"});
 }
 
+// البحث
 function searchBooks(){
 restoreMainPage();
 booksGrid.classList.remove("favorites-mode");
@@ -1321,7 +1740,8 @@ emptyMessage.textContent="مفيش كتب مطابقة للبحث.";
 const filtered=books.filter(book=>
 book.title.toLowerCase().includes(query)||
 book.author.toLowerCase().includes(query)||
-book.categories.some(category=>category.toLowerCase().includes(query))|| (book.series&&book.series.toLowerCase().includes(query))
+book.categories.some(category=>category.toLowerCase().includes(query))||
+(book.series&&book.series.toLowerCase().includes(query))
 );
 renderBooks(filtered);
 }
@@ -1384,6 +1804,7 @@ saveCart();
 renderCart();
 }
 
+// تحديث محتويات السلة
 function renderCart(){
 const container=document.getElementById("cartItems");
 const items=Object.values(cart);
@@ -1424,6 +1845,7 @@ document.getElementById("cartTotal").textContent=total+" جنيه";
 updateCartCount();
 }
 
+// فتح وإغلاق السلة
 function openCart(){
 renderCart();
 document.getElementById("cartOverlay").style.display="flex";
@@ -1448,6 +1870,7 @@ const governorates=[
 "بورسعيد","جنوب سيناء","دمياط","سوهاج","شمال سيناء","قنا","كفر الشيخ","مطروح"
 ];
 
+// إظهار المحافظات حسب طريقة الشحن
 function showGovernorates(){
 const method=document.querySelector('input[name="shippingMethod"]:checked');
 const section=document.getElementById("governorateSection");
@@ -1469,6 +1892,7 @@ return `<label class="governorate-option">
 }).join("");
 }
 
+// تحديث سعر الشحن
 function updateShippingPrice(){
 const method=document.querySelector('input[name="shippingMethod"]:checked');
 const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
@@ -1500,6 +1924,7 @@ const total=booksTotal+price;
 document.getElementById("cartTotal").textContent=total+" جنيه";
 }
 
+// تأكيد الطلب عبر واتساب
 function checkoutOrder(event){
 if(event)event.preventDefault();
 const items=Object.values(cart);
@@ -1563,6 +1988,7 @@ renderBooks(books);
 let detailsReturnTo = "library";
 let lastOpenedSeriesIndex = null;
 
+// فتح تفاصيل الكتاب
 function openBookDetails(title, source = "library") {
     const book = books.find(b => b.title === title);
 
@@ -1627,6 +2053,7 @@ function openBookDetails(title, source = "library") {
     `;
 }
 
+// إغلاق تفاصيل الكتاب
 function closeBookDetails() {
     document.getElementById("bookDetailsPage").style.display = "none";
 
