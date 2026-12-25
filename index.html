@@ -858,9 +858,9 @@ const bookPublicationData={
 "ذيل القط - الجزء الرابع":{publisher:"دار الكرمة",pages:"304 صفحات"},
 "مخالب القط - الجزء الخامس":{publisher:"دار الكرمة",pages:"352 صفحات"},
 "قضية السنوات السبع - الجزء السادس":{publisher:"دار الكرمة",pages:"352 صفحات"},
-"صديقي السيكوباتي":{publisher:"دار الكرمة",pages:"336 صفحة"},
-"جاز و روك":{publisher:"دار الكرمة",pages:"360 صفحة"},
-"دليل جدتي لقتل الأوغاد":{publisher:"دار الكرمة",pages:"248 صفحة"},
+"صديقي السيكوباتي":{publisher:"دار الكرمة",pages:"336 صفحات"},
+"جاز و روك":{publisher:"دار الكرمة",pages:"360 صفحات"},
+"دليل جدتي لقتل الأوغاد":{publisher:"دار الكرمة",pages:"248 صفحات"},
 "سفاح الأزقة":{publisher:"مركز الأدب العربي",pages:"240 صفحة"},
 "طائفة الشعيبة":{publisher:"مركز الأدب العربي",pages:"248 صفحة"},
 "طائرة 3:15 فجراً":{publisher:"مركز الأدب العربي",pages:"223 صفحة"},
@@ -1477,6 +1477,10 @@ saveOrderHistory();
 function sendOrderToSheet(orderRecord,items){
 if(!REVIEWS_API_URL||REVIEWS_API_URL.includes("PASTE_YOUR_EXEC_URL_HERE"))return;
 const itemsSummary=(items||[]).map(i=>`${i.title} ×${i.quantity}`).join("، ");
+const totalShippingCost=(Number(orderRecord.shippingCost)||0)+(orderRecord.isGift?(Number(orderRecord.giftShippingCost)||0):0);
+const shippingMethodText=orderRecord.isGift&&orderRecord.giftShippingMethod
+?`${orderRecord.shippingMethod || ""} (هدية: ${orderRecord.giftShippingMethod})`
+:(orderRecord.shippingMethod || "");
 fetch(REVIEWS_API_URL,{
 method:"POST",
 mode:"no-cors",
@@ -1488,6 +1492,8 @@ total:orderRecord.total,
 name:orderRecord.name,
 phone:orderRecord.phone,
 governorate:orderRecord.governorate,
+shippingMethod:shippingMethodText,
+shippingCost:totalShippingCost,
 itemsSummary
 })
 }).catch(()=>{});
@@ -1921,3 +1927,4 @@ syncOrderStatusesFromSheet();
 </script>
 </body>
 </html>
+```[cite: 10]
