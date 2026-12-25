@@ -339,6 +339,32 @@ font-size:26px;font-weight:800;letter-spacing:2px;
 @media(max-width:650px){
 .book-details-card{grid-template-columns:1fr;padding:18px;gap:20px}
 }
+.orders-list{display:grid;gap:12px}
+.order-card{
+background:var(--surface-alt);border:1px solid var(--border);
+border-radius:12px;padding:14px;display:grid;gap:10px;
+}
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.order-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.order-step{
+font-size:11px;font-weight:800;text-align:center;padding:6px 4px;
+border-radius:8px;background:var(--white);color:var(--muted);border:1px solid var(--border);
+}
+.order-step.done{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+.order-status-select{
+padding:7px 10px;border-radius:8px;border:1px solid var(--border);
+background:var(--white);color:var(--text);font-family:inherit;font-size:12px;font-weight:700;
+}
+.review-reminder{
+background:#eefaf2;border:1px solid #9fd6b4;color:#145c34;
+border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;
+display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+body.dark-mode .review-reminder{background:#183625;border-color:#2d6a47;color:#b7f0cc}
+.review-reminder button{
+background:#168447;color:#fff;border:0;border-radius:7px;padding:6px 12px;
+font-family:inherit;font-weight:800;cursor:pointer;font-size:12px;
+}
 @media(max-width:600px){
 header{justify-content:space-between;text-align:right;padding:10px 4%}
 nav{display:none}
@@ -354,6 +380,7 @@ section{padding:40px 5%}
 .category:last-child{grid-column:1/3;width:85%;justify-self:center}
 .books-grid,.series-books-grid,.series-grid,.reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .book-cover{height:190px}
+.order-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -379,6 +406,9 @@ section{padding:40px 5%}
 <button class="cart-toggle" onclick="openCart()">🛒 السلة <span id="cartCount">0</span></button>
 <button class="top-favorites-btn" onclick="showFavorites()">
 <span class="top-fav-heart">♡</span><span>مفضلتي</span><span id="favoritesCount">0</span>
+</button>
+<button type="button" class="top-favorites-btn" onclick="openMyOrders()">
+<span>📦</span><span>طلباتي</span><span id="ordersCount">0</span>
 </button>
 <a class="sticky-wa-btn" href="https://wa.me/201145049326" target="_blank" rel="noopener">
 <span>💬 WhatsApp</span>
@@ -587,6 +617,15 @@ NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 وغيرها، علشان تلاقي الحكاية اللي تشبه ذوقك.
 </p>
 </section>
+<div class="cart-overlay" id="ordersOverlay" onclick="closeOrdersOnBackdrop(event)">
+<div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+<div class="cart-head">
+<h2 id="ordersTitle">📦 طلباتي (آخر 3 طلبات)</h2>
+<button class="cart-close" onclick="closeOrders()" aria-label="إغلاق">×</button>
+</div>
+<div id="ordersList" class="orders-list"></div>
+</div>
+</div>
 
 <footer>
 <div><span>NOVELLA</span> — كل كتاب بداية حكاية جديدة.</div>
@@ -1408,6 +1447,103 @@ function generateOrderCode(){
 const num=Math.floor(1000+Math.random()*9000);
 return "NV_"+num;
 }
+const ORDER_STATUSES=[
+"في حالة التجهيز",
+"تم التجهيز",
+"تم الشحن",
+"تم الاستلام"
+];
+
+let orderHistory=[];
+try{orderHistory=JSON.parse(localStorage.getItem("novellaOrderHistory")||"[]");}catch(e){orderHistory=[];}
+
+function saveOrderHistory(){
+orderHistory=orderHistory.slice(0,3);
+localStorage.setItem("novellaOrderHistory",JSON.stringify(orderHistory));
+updateOrdersCount();
+}
+
+function updateOrdersCount(){
+const el=document.getElementById("ordersCount");
+if(el)el.textContent=orderHistory.length;
+}
+
+function recordOrderInHistory(orderRecord){
+const entry={
+...orderRecord,
+items:Object.values(cart).map(i=>({title:i.title,quantity:i.quantity,price:i.price})),
+status:orderRecord.status||"في حالة التجهيز"
+};
+orderHistory=[entry,...orderHistory.filter(o=>o.code!==entry.code)].slice(0,3);
+saveOrderHistory();
+}
+
+function updateOrderStatus(code,newStatus){
+orderHistory=orderHistory.map(o=>o.code===code?{...o,status:newStatus}:o);
+saveOrderHistory();
+renderOrdersList();
+const lastOrder=JSON.parse(localStorage.getItem("novellaLastOrder")||"null");
+if(lastOrder&&lastOrder.code===code){
+localStorage.setItem("novellaLastOrder",JSON.stringify({...lastOrder,status:newStatus}));
+if(document.getElementById("thankYouPage").style.display==="block"){
+showThankYouPage({...lastOrder,status:newStatus});
+}
+}
+}
+
+function renderOrderStatusBlock(order){
+const currentIdx=Math.max(0,ORDER_STATUSES.indexOf(order.status||"في حالة التجهيز"));
+const stepsHtml=ORDER_STATUSES.map((st,idx)=>`<div class="order-step ${idx<=currentIdx?"done":""}">${escapeHtml(st)}</div>`).join("");
+const isDelivered=(order.status==="تم الاستلام");
+const optionsHtml=ORDER_STATUSES.map(st=>`<option value="${escapeHtml(st)}" ${st===(order.status||"في حالة التجهيز")?"selected":""}>${escapeHtml(st)}</option>`).join("");
+
+return `
+<div class="order-steps">${stepsHtml}</div>
+<div class="order-head">
+<small style="color:var(--muted)">تحديث الحالة (للمراجعة):</small>
+<select class="order-status-select" data-code="${escapeHtml(order.code)}" onchange="updateOrderStatus(this.dataset.code,this.value)">
+${optionsHtml}
+</select>
+</div>
+${isDelivered?`
+<div class="review-reminder">
+<span>متنساش تكتب رأيك في طلبك وتجربتك مع NOVELLA ⭐</span>
+<button type="button" onclick="goToReviewForm()">اكتب رأيك</button>
+</div>`:""}`;
+}
+
+function renderOrdersList(){
+const list=document.getElementById("ordersList");
+if(!list)return;
+if(!orderHistory.length){
+list.innerHTML='<p class="cart-empty">مفيش طلبات مسجلة على المتصفح ده لسه.</p>';
+return;
+}
+list.innerHTML=orderHistory.map(o=>`
+<div class="order-card">
+<div class="order-head">
+<strong style="color:var(--burgundy)">رقم الطلب: ${escapeHtml(o.code)}</strong>
+<strong>${escapeHtml(String(o.total))} جنيه</strong>
+</div>
+<div style="font-size:12px;color:var(--body-copy)">
+${(o.items||[]).map(i=>`${escapeHtml(i.title)} ×${i.quantity}`).join("، ")||"تفاصيل الكتب محفوظة في واتساب"}
+</div>
+${renderOrderStatusBlock(o)}
+</div>`).join("");
+}
+
+function openMyOrders(){renderOrdersList();document.getElementById("ordersOverlay").style.display="flex";}
+function closeOrders(){document.getElementById("ordersOverlay").style.display="none";}
+function closeOrdersOnBackdrop(e){if(e.target.id==="ordersOverlay")closeOrders();}
+
+function goToReviewForm(){
+closeOrders();
+restoreMainPage();
+const sec=document.getElementById("reviewsSection");
+if(sec)sec.scrollIntoView({behavior:"smooth"});
+const nameInput=document.getElementById("reviewerName");
+if(nameInput)nameInput.focus();
+}
 
 function checkoutOrder(event){
 if(event)event.preventDefault();
@@ -1516,6 +1652,7 @@ message+=`
 
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank","noopener");
 closeCart();
+recordOrderInHistory(orderRecord);
 showThankYouPage(orderRecord);
 }
 
@@ -1531,6 +1668,7 @@ document.getElementById("thankYouContent").innerHTML=`
 <h2 style="color:var(--burgundy)">شكرًا لطلبك من NOVELLA ❤️</h2>
 <p style="margin-top:10px;color:var(--body-copy)">سعداء باختيارك عالمنا من الحكايات</p>
 <div class="order-code-box">${escapeHtml(order.code)}</div>
+${renderOrderStatusBlock(order)}
 <p style="color:var(--muted);font-size:13px">احتفظي برقم الطلب لمتابعته.</p>
 ${order.isGift?`
 <div style="margin-top:16px;text-align:right;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13px;line-height:2">
@@ -1719,7 +1857,7 @@ restoreMainPage();
 applySavedTheme();
 renderDailySpark();
 updateCartCount();
-updateFavoritesCount();
+updateFavoritesCount(); updateOrdersCount();
 renderBooks(books);
 renderReviews();
 fetchReviewsFromSheet();
