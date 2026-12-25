@@ -351,10 +351,6 @@ font-size:11px;font-weight:800;text-align:center;padding:6px 4px;
 border-radius:8px;background:var(--white);color:var(--muted);border:1px solid var(--border);
 }
 .order-step.done{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
-.order-status-select{
-padding:7px 10px;border-radius:8px;border:1px solid var(--border);
-background:var(--white);color:var(--text);font-family:inherit;font-size:12px;font-weight:700;
-}
 .review-reminder{
 background:#eefaf2;border:1px solid #9fd6b4;color:#145c34;
 border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;
@@ -1478,32 +1474,86 @@ orderHistory=[entry,...orderHistory.filter(o=>o.code!==entry.code)].slice(0,3);
 saveOrderHistory();
 }
 
-function updateOrderStatus(code,newStatus){
-orderHistory=orderHistory.map(o=>o.code===code?{...o,status:newStatus}:o);
+function sendOrderToSheet(orderRecord,items){
+if(!REVIEWS_API_URL||REVIEWS_API_URL.includes("PASTE_YOUR_EXEC_URL_HERE"))return;
+const itemsSummary=(items||[]).map(i=>`${i.title} ×${i.quantity}`).join("، ");
+fetch(REVIEWS_API_URL,{
+method:"POST",
+mode:"no-cors",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify({
+type:"order",
+orderCode:orderRecord.code,
+total:orderRecord.total,
+name:orderRecord.name,
+phone:orderRecord.phone,
+governorate:orderRecord.governorate,
+itemsSummary
+})
+}).catch(()=>{});
+}
+
+function syncOrderStatusesFromSheet(){
+if(!REVIEWS_API_URL||REVIEWS_API_URL.includes("PASTE_YOUR_EXEC_URL_HERE"))return;
+const lastOrder=JSON.parse(localStorage.getItem("novellaLastOrder")||"null");
+const codesSet=new Set(orderHistory.map(o=>o.code).filter(Boolean));
+if(lastOrder&&lastOrder.code)codesSet.add(lastOrder.code);
+const codes=Array.from(codesSet);
+if(!codes.length)return;
+
+const cbName="novellaOrdersCb_"+Date.now()+"_"+Math.floor(Math.random()*1000);
+const script=document.createElement("script");
+const cleanup=()=>{
+try{delete window[cbName];}catch(e){window[cbName]=undefined;}
+if(script.parentNode)script.parentNode.removeChild(script);
+};
+const timer=setTimeout(cleanup,8000);
+
+window[cbName]=(data)=>{
+clearTimeout(timer);
+cleanup();
+const map=(data&&data.orders)||{};
+let changed=false;
+
+orderHistory=orderHistory.map(o=>{
+const remote=map[o.code];
+if(remote&&remote.status&&ORDER_STATUSES.includes(remote.status)&&remote.status!==o.status){
+changed=true;
+return {...o,status:remote.status};
+}
+return o;
+});
+
+if(changed){
 saveOrderHistory();
 renderOrdersList();
-const lastOrder=JSON.parse(localStorage.getItem("novellaLastOrder")||"null");
-if(lastOrder&&lastOrder.code===code){
-localStorage.setItem("novellaLastOrder",JSON.stringify({...lastOrder,status:newStatus}));
+}
+
+const currentLast=JSON.parse(localStorage.getItem("novellaLastOrder")||"null");
+if(currentLast&&map[currentLast.code]&&ORDER_STATUSES.includes(map[currentLast.code].status)&&map[currentLast.code].status!==currentLast.status){
+const updatedLast={...currentLast,status:map[currentLast.code].status};
+localStorage.setItem("novellaLastOrder",JSON.stringify(updatedLast));
 if(document.getElementById("thankYouPage").style.display==="block"){
-showThankYouPage({...lastOrder,status:newStatus});
+showThankYouPage(updatedLast,false);
 }
 }
+};
+
+script.src=`${REVIEWS_API_URL}?type=orders&codes=${encodeURIComponent(codes.join(","))}&callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
+script.onerror=cleanup;
+document.body.appendChild(script);
 }
 
 function renderOrderStatusBlock(order){
-const currentIdx=Math.max(0,ORDER_STATUSES.indexOf(order.status||"في حالة التجهيز"));
+const status=ORDER_STATUSES.includes(order.status)?order.status:"في حالة التجهيز";
+const currentIdx=Math.max(0,ORDER_STATUSES.indexOf(status));
 const stepsHtml=ORDER_STATUSES.map((st,idx)=>`<div class="order-step ${idx<=currentIdx?"done":""}">${escapeHtml(st)}</div>`).join("");
-const isDelivered=(order.status==="تم الاستلام");
-const optionsHtml=ORDER_STATUSES.map(st=>`<option value="${escapeHtml(st)}" ${st===(order.status||"في حالة التجهيز")?"selected":""}>${escapeHtml(st)}</option>`).join("");
+const isDelivered=(status==="تم الاستلام");
 
 return `
 <div class="order-steps">${stepsHtml}</div>
 <div class="order-head">
-<small style="color:var(--muted)">تحديث الحالة (للمراجعة):</small>
-<select class="order-status-select" data-code="${escapeHtml(order.code)}" onchange="updateOrderStatus(this.dataset.code,this.value)">
-${optionsHtml}
-</select>
+<small style="color:var(--muted)">الحالة الحالية (يتم تحديثها من الإدارة): <strong>${escapeHtml(status)}</strong></small>
 </div>
 ${isDelivered?`
 <div class="review-reminder">
@@ -1532,7 +1582,11 @@ ${renderOrderStatusBlock(o)}
 </div>`).join("");
 }
 
-function openMyOrders(){renderOrdersList();document.getElementById("ordersOverlay").style.display="flex";}
+function openMyOrders(){
+renderOrdersList();
+document.getElementById("ordersOverlay").style.display="flex";
+syncOrderStatusesFromSheet();
+}
 function closeOrders(){document.getElementById("ordersOverlay").style.display="none";}
 function closeOrdersOnBackdrop(e){if(e.target.id==="ordersOverlay")closeOrders();}
 
@@ -1602,7 +1656,7 @@ code:orderCode,name,phone,phone2,address,
 shippingMethod:shippingMethod.value,
 governorate:selectedGovernorate.value,
 shippingCost,
-total,isGift,isFullOrderGift:isGift&&isFullOrderGift(),giftItems,giftBook:giftBooksText,giftRecipientName,giftRecipientPhone,giftRecipientAddress,giftRevealName,giftMsg,
+total,status:"في حالة التجهيز",isGift,isFullOrderGift:isGift&&isFullOrderGift(),giftItems,giftBook:giftBooksText,giftRecipientName,giftRecipientPhone,giftRecipientAddress,giftRevealName,giftMsg,
 giftShippingMethod:isGift?giftShippingMethod.value:"",
 giftGovernorate:isGift?giftGovernorate.value:"",
 giftShippingCost,
@@ -1653,10 +1707,11 @@ message+=`
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank","noopener");
 closeCart();
 recordOrderInHistory(orderRecord);
+sendOrderToSheet(orderRecord,items);
 showThankYouPage(orderRecord);
 }
 
-function showThankYouPage(order){
+function showThankYouPage(order,shouldSync=true){
 document.getElementById("categories").style.display="none";
 document.getElementById("library").style.display="none";
 document.getElementById("reviewsSection").style.display="none";
@@ -1682,6 +1737,7 @@ ${order.giftMsg?`الرسالة: "${escapeHtml(order.giftMsg)}"`:""}
 </div>`:""}
 <button class="all-books-btn" style="margin-top:20px" onclick="restoreMainPage()">العودة للمتجر</button>
 `;
+if(shouldSync)syncOrderStatusesFromSheet();
 }
 
 let reviews=[];
@@ -1861,6 +1917,7 @@ updateFavoritesCount(); updateOrdersCount();
 renderBooks(books);
 renderReviews();
 fetchReviewsFromSheet();
+syncOrderStatusesFromSheet();
 </script>
 </body>
 </html>
