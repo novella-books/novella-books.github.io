@@ -575,7 +575,7 @@ NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 
 <script>
 const whatsappNumber="201145049326";
-const REVIEWS_API_URL="https://script.google.com/macros/s/AKfycbxqQ_UCWLcVW_Sc-f4Ctgb8OOwIgitGkeQMwq3D65zLohKuyrqUn6pcowM8SEn4pgTj0g/exec";
+const REVIEWS_API_URL="https://script.google.com/macros/s/AKfycbxqQ_UCWLcVW_Sc-f4Ctgb8O0wlgitGkeQMwq3D65zLohKuyrqUn6pcowM8SEn4pgTj0g/exec";
 
 function escapeHtml(str){
 return String(str??"")
@@ -1516,20 +1516,41 @@ return `
 }).join("");
 }
 
-async function fetchReviewsFromSheet(){
-if(!REVIEWS_API_URL||REVIEWS_API_URL.includes("PASTE_YOUR_EXEC_URL_HERE"))return;
-try{
-const res=await fetch(REVIEWS_API_URL,{cache:"no-store"});
-if(!res.ok)return;
-const data=await res.json();
-if(Array.isArray(data)){
-reviews=data;
+function fetchReviewsFromSheet(){
+return new Promise((resolve)=>{
+if(!REVIEWS_API_URL||REVIEWS_API_URL.includes("PASTE_YOUR_EXEC_URL_HERE")){
+resolve([]);
+return;
+}
+const cbName="novellaReviewsCb_"+Date.now()+"_"+Math.floor(Math.random()*1000);
+const script=document.createElement("script");
+const cleanup=()=>{
+try{delete window[cbName];}catch(e){window[cbName]=undefined;}
+if(script.parentNode)script.parentNode.removeChild(script);
+};
+const timer=setTimeout(()=>{
+cleanup();
+resolve([]);
+},8000);
+
+window[cbName]=(data)=>{
+clearTimeout(timer);
+cleanup();
+const list=Array.isArray(data)?data:(data&&Array.isArray(data.reviews)?data.reviews:[]);
+reviews=list;
 localStorage.setItem("novellaReviews",JSON.stringify(reviews));
 renderReviews();
-}
-}catch(err){
-console.warn("تعذر تحميل التقييمات من Google Sheets:",err);
-}
+resolve(list);
+};
+
+script.src=`${REVIEWS_API_URL}?callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
+script.onerror=()=>{
+clearTimeout(timer);
+cleanup();
+resolve([]);
+};
+document.body.appendChild(script);
+});
 }
 
 async function addReview(e){
@@ -1557,10 +1578,11 @@ submitBtn.textContent="جاري النشر...";
 try{
 await fetch(REVIEWS_API_URL,{
 method:"POST",
+mode:"no-cors",
 headers:{"Content-Type":"text/plain;charset=utf-8"},
 body:JSON.stringify({name,rating,text})
 });
-await fetchReviewsFromSheet();
+setTimeout(()=>{fetchReviewsFromSheet();},1500);
 }catch(err){
 console.warn("تعذر حفظ التقييم في Google Sheets:",err);
 }finally{
