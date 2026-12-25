@@ -1114,14 +1114,8 @@ function updateCartCount(){
 const count=Object.values(cart).reduce((sum,item)=>sum+item.quantity,0);
 document.getElementById("cartCount").textContent=count;
 }
-function addToCart(title){
-const book=books.find(item=>item.title===title);
-if(!book)return;
-if(cart[title])cart[title].quantity+=1;
-else cart[title]={title:book.title,price:book.price,quantity:1};
-saveCart();
 function getCartSeriesWarnings(items){
-return items
+return (items||[])
 .map(item=>{
 const book=books.find(b=>b.title===item.title);
 if(!book||!book.warning)return null;
@@ -1129,6 +1123,12 @@ return {title:book.title,warning:book.warning};
 })
 .filter(Boolean);
 }
+function addToCart(title){
+const book=books.find(item=>item.title===title);
+if(!book)return;
+if(cart[title])cart[title].quantity+=1;
+else cart[title]={title:book.title,price:book.price,quantity:1};
+saveCart();
 renderCart();
 const toast=document.getElementById("cartToast");
 if(toast){
