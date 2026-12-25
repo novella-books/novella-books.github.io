@@ -575,6 +575,7 @@ NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 
 <script>
 const whatsappNumber="201145049326";
+const REVIEWS_API_URL="https://script.google.com/macros/s/AKfycbxqQ_UCWLcVW_Sc-f4Ctgb8OOwIgitGkeQMwq3D65zLohKuyrqUn6pcowM8SEn4pgTj0g/exec";
 
 function escapeHtml(str){
 return String(str??"")
@@ -1492,12 +1493,16 @@ ${order.giftMsg?`الرسالة: "${escapeHtml(order.giftMsg)}"`:""}
 `;
 }
 
-const defaultReviews=[];
 let reviews=[];
-try{reviews=JSON.parse(localStorage.getItem("novellaReviews")||"null")||defaultReviews;}catch(e){reviews=defaultReviews;}
+try{reviews=JSON.parse(localStorage.getItem("novellaReviews")||"[]");}catch(e){reviews=[];}
 
 function renderReviews(){
 const grid=document.getElementById("reviewsGrid");
+if(!grid)return;
+if(!reviews.length){
+grid.innerHTML='<p class="empty-message" style="display:block;grid-column:1/-1;">لا توجد تقييمات بعد — كوني أول من يشارك رأيه!</p>';
+return;
+}
 grid.innerHTML=reviews.map(r=>{
 const rating=Math.min(5,Math.max(1,Number(r.rating)||5));
 return `
@@ -1510,16 +1515,60 @@ return `
 </article>`;
 }).join("");
 }
-function addReview(e){
+
+async function fetchReviewsFromSheet(){
+if(!REVIEWS_API_URL||REVIEWS_API_URL.includes("PASTE_YOUR_EXEC_URL_HERE"))return;
+try{
+const res=await fetch(REVIEWS_API_URL,{cache:"no-store"});
+if(!res.ok)return;
+const data=await res.json();
+if(Array.isArray(data)){
+reviews=data;
+localStorage.setItem("novellaReviews",JSON.stringify(reviews));
+renderReviews();
+}
+}catch(err){
+console.warn("تعذر تحميل التقييمات من Google Sheets:",err);
+}
+}
+
+async function addReview(e){
 e.preventDefault();
+const form=e.target;
+const submitBtn=form.querySelector('button[type="submit"]');
 const name=document.getElementById("reviewerName").value.trim();
 const rating=Number(document.getElementById("reviewRating").value);
 const text=document.getElementById("reviewText").value.trim();
 if(!name||!text)return;
-reviews.unshift({name,rating,text});
+
+const newReview={name,rating,text,createdAt:new Date().toISOString()};
+reviews.unshift(newReview);
 localStorage.setItem("novellaReviews",JSON.stringify(reviews));
 renderReviews();
-e.target.reset();
+form.reset();
+
+if(!REVIEWS_API_URL||REVIEWS_API_URL.includes("PASTE_YOUR_EXEC_URL_HERE"))return;
+
+if(submitBtn){
+submitBtn.disabled=true;
+submitBtn.textContent="جاري النشر...";
+}
+
+try{
+await fetch(REVIEWS_API_URL,{
+method:"POST",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body:JSON.stringify({name,rating,text})
+});
+await fetchReviewsFromSheet();
+}catch(err){
+console.warn("تعذر حفظ التقييم في Google Sheets:",err);
+}finally{
+if(submitBtn){
+submitBtn.disabled=false;
+submitBtn.textContent="نشر التقييم";
+}
+}
 }
 
 function openBookDetails(title,source="library"){
@@ -1575,6 +1624,7 @@ updateCartCount();
 updateFavoritesCount();
 renderBooks(books);
 renderReviews();
+fetchReviewsFromSheet();
 </script>
 </body>
 </html>
