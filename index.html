@@ -671,9 +671,18 @@ section{padding:40px 5%}
 🏠 شركة الشحن
 <small>توصيل الطلب لحد باب البيت</small>
 </label>
+<label class="shipping-method">
+<input type="radio" name="shippingMethod" value="هستلم منك" onchange="showPickupPoints()">
+🤝 هستلم منك
+<small>الاستلام من فرغلي (الشارع الجديد)، أو الملف، أو صيدلية العزبي عند ميدان بهتيم • 25 جنيه</small>
+</label>
 <div id="governorateSection" style="display:none;">
 <h3>📍 اختاري محافظتك</h3>
 <div id="governorateList"></div>
+</div>
+<div id="pickupSection" style="display:none;">
+<h3>📍 اختاري مكان الاستلام</h3>
+<div id="pickupList"></div>
 </div>
 <div id="shippingPrice" class="shipping-price-line"></div>
 </div>
@@ -1513,6 +1522,26 @@ const shippingPrices={
 };
 const governorates=Object.keys(shippingPrices);
 
+const PICKUP_FEE=25;
+const pickupPoints=["فرغلي - الشارع الجديد","الملف","صيدلية العزبي - ميدان بهتيم"];
+
+function renderPickupOptions(){
+const list=document.getElementById("pickupList");
+if(!list)return;
+list.innerHTML=pickupPoints.map(p=>`<label class="governorate-option"><input type="radio" name="customerPickup" value="${escapeHtml(p)}" onchange="updateShippingPrice();renderCart()"><span>${escapeHtml(p)}</span><strong>${PICKUP_FEE} جنيه</strong></label>`).join("");
+}
+
+function showPickupPoints(){
+const govSection=document.getElementById("governorateSection");
+const pickupSection=document.getElementById("pickupSection");
+const priceBox=document.getElementById("shippingPrice");
+if(govSection)govSection.style.display="none";
+if(pickupSection)pickupSection.style.display="block";
+if(priceBox)priceBox.textContent="";
+renderPickupOptions();
+renderCart();
+}
+
 function renderGovOptions(listEl,radioName,methodValue,onChangeExpr){
 listEl.innerHTML=governorates.map(gov=>{
 const price=methodValue==="البريد المصري"?65:shippingPrices[gov];
@@ -1527,6 +1556,8 @@ const section=document.getElementById("governorateSection");
 const list=document.getElementById("governorateList");
 const priceBox=document.getElementById("shippingPrice");
 if(!method)return;
+const pickupSectionEl=document.getElementById("pickupSection");
+if(pickupSectionEl)pickupSectionEl.style.display="none";
 section.style.display="block";
 priceBox.textContent="";
 renderGovOptions(list,"customerGovernorate",method.value,"updateShippingPrice();renderCart()");
@@ -1546,8 +1577,11 @@ renderGovOptions(list,"giftGovernorate",method.value,"updateGiftShippingPrice();
 function updateShippingPrice(){
 const method=document.querySelector('input[name="shippingMethod"]:checked');
 const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
+const pickup=document.querySelector('input[name="customerPickup"]:checked');
 const priceBox=document.getElementById("shippingPrice");
-if(!method||!governorate){priceBox.textContent="";return;}
+if(!method){priceBox.textContent="";return;}
+if(method.value==="هستلم منك"){priceBox.textContent=pickup?"سعر الاستلام: "+PICKUP_FEE+" جنيه":"";return;}
+if(!governorate){priceBox.textContent="";return;}
 const price=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
 priceBox.textContent="سعر شحن طلبك: "+price+" جنيه";
 }
@@ -1588,8 +1622,12 @@ return `
 const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
 const method=document.querySelector('input[name="shippingMethod"]:checked');
 const governorate=document.querySelector('input[name="customerGovernorate"]:checked');
+const pickup=document.querySelector('input[name="customerPickup"]:checked');
 let shippingCost=0,shippingText="لم يتم الاختيار";
-if(method&&governorate){
+if(method&&method.value==="هستلم منك"&&pickup){
+shippingCost=PICKUP_FEE;
+shippingText=PICKUP_FEE+" جنيه";
+}else if(method&&governorate){
 shippingCost=method.value==="البريد المصري"?65:shippingPrices[governorate.value];
 shippingText=shippingCost+" جنيه";
 }
@@ -1819,8 +1857,10 @@ const phone2=document.getElementById("customerPhone2").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
 const shippingMethod=document.querySelector('input[name="shippingMethod"]:checked');
 const selectedGovernorate=document.querySelector('input[name="customerGovernorate"]:checked');
-if(!shippingMethod||!selectedGovernorate){alert("من فضلك اختاري طريقة الشحن ومحافظتك.");return;}
-if(!name||!phone||!address){alert("من فضلك اكتبي اسمك ورقم هاتفك الأساسي وعنوان التوصيل.");return;}
+const selectedPickup=document.querySelector('input[name="customerPickup"]:checked');
+const isPickup=!!shippingMethod&&shippingMethod.value==="هستلم منك";
+if(!shippingMethod||(isPickup?!selectedPickup:!selectedGovernorate)){alert(isPickup?"من فضلك اختاري مكان الاستلام.":"من فضلك اختاري طريقة الشحن ومحافظتك.");return;}
+if(!name||!phone||(!isPickup&&!address)){alert("من فضلك اكتبي اسمك ورقم هاتفك الأساسي"+(isPickup?".":" وعنوان التوصيل."));return;}
 
 const isGift=document.getElementById("isGiftCheckbox").checked;
 const giftItems=isGift?getGiftItems(items):[];
@@ -1850,7 +1890,7 @@ giftShippingCost=giftShippingMethod.value==="البريد المصري"?65:shipp
 }
 
 const booksTotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
-const shippingCost=shippingMethod.value==="البريد المصري"?65:shippingPrices[selectedGovernorate.value];
+const shippingCost=isPickup?PICKUP_FEE:(shippingMethod.value==="البريد المصري"?65:shippingPrices[selectedGovernorate.value]);
 const total=booksTotal+shippingCost+giftShippingCost;
 const orderCode=generateOrderCode();
 
@@ -1858,7 +1898,8 @@ const giftBooksText=giftItems.map(g=>`${g.title} (${g.quantity})`).join("، ");
 const orderRecord={
 code:orderCode,name,phone,phone2,address,
 shippingMethod:shippingMethod.value,
-governorate:selectedGovernorate.value,
+governorate:isPickup?selectedPickup.value:selectedGovernorate.value,
+pickupPoint:isPickup?selectedPickup.value:"",
 shippingCost,
 total,status:"في حالة التجهيز",isGift,isFullOrderGift:isGift&&isFullOrderGift(),giftItems,giftBook:giftBooksText,giftRecipientName,giftRecipientPhone,giftRecipientAddress,giftRevealName,giftMsg,
 giftShippingMethod:isGift?giftShippingMethod.value:"",
@@ -1881,7 +1922,7 @@ message+=`${i+1}- ${item.title}${tag} — الكمية: ${item.quantity} — ${i
 });
 message+=`
 إجمالي الكتب: ${booksTotal} جنيه
-شحن طلبك: ${shippingMethod.value} (${selectedGovernorate.value}) — ${shippingCost} جنيه
+شحن طلبك: ${shippingMethod.value}${isPickup?" ("+selectedPickup.value+")":" ("+selectedGovernorate.value+")"} — ${shippingCost} جنيه
 `;
 if(isGift){
 message+=`شحن الهدية: ${giftShippingMethod.value} (${giftGovernorate.value}) — ${giftShippingCost} جنيه
@@ -1906,7 +1947,7 @@ message+=`
 الاسم: ${name}
 رقم الهاتف الأساسي: ${phone}
 رقم الهاتف الآخر: ${phone2||"غير متوفر"}
-عنوان التوصيل: ${address}`;
+${isPickup?"مكان الاستلام: "+selectedPickup.value:"عنوان التوصيل: "+address}`;
 
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank","noopener");
 closeCart();
