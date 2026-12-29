@@ -5319,7 +5319,7 @@ booksGrid.appendChild(card);
 }
 
 function applyFilters(shouldScroll=false){
-let base=books;
+let base=books.slice().sort((a,b)=>((a.categories||[]).includes("English Books")?1:0)-((b.categories||[]).includes("English Books")?1:0));
 if(showingFavorites)base=base.filter(b=>isFavorite(b.title));
 else if(showingNewArrivals)base=base.filter(b=>b.isNew===true);
 else if(activeCategory)base=base.filter(b=>b.categories.includes(activeCategory));
