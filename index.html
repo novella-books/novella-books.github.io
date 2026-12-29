@@ -438,6 +438,21 @@ section{padding:40px 5%}
 .order-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+
+<style>
+.author-filter-wrap{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.author-filter-btn{padding:12px 16px;border-radius:9px;border:1px solid var(--burgundy);background:var(--burgundy);color:#fff;font-family:inherit;font-weight:700;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.author-filter-btn.active{background:#5e1730}
+.author-panel{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:80;width:min(88vw,320px);max-height:380px;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:10px;text-align:right}
+.author-panel.open{display:block}
+.author-search{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;margin-bottom:8px;background:var(--white);color:var(--text);outline:none}
+.author-list{max-height:290px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.author-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border-radius:8px;border:0;background:transparent;color:var(--text);font-family:inherit;font-size:13px;cursor:pointer;text-align:right;width:100%}
+.author-item:hover{background:rgba(122,31,61,.09)}
+.author-item.active{background:rgba(122,31,61,.16);font-weight:700}
+.author-count{font-size:11px;opacity:.6;flex:0 0 auto}
+@media(max-width:700px){.author-panel{max-height:60vh}}
+</style>
 </head>
 
 <body>
@@ -607,6 +622,14 @@ section{padding:40px 5%}
 <div class="price-filter-wrap">
 <input class="price-input" id="maxPriceInput" type="number" min="0" placeholder="أقصى سعر (جنيه)" oninput="applyFilters()">
 <button type="button" class="price-clear-btn" onclick="clearPriceFilter()">إلغاء فلتر السعر</button>
+</div>
+<div class="author-filter-wrap">
+<button type="button" class="author-filter-btn" id="authorFilterBtn" onclick="toggleAuthorPanel(event)">فلتر الكُتاب</button>
+<button type="button" class="price-clear-btn" id="authorClearBtn" onclick="clearAuthorFilter()" style="display:none;">إلغاء فلتر الكُتاب</button>
+<div class="author-panel" id="authorPanel">
+<input class="author-search" id="authorSearch" type="text" placeholder="ابحث عن كاتب..." oninput="renderAuthorList()">
+<div class="author-list" id="authorList"></div>
+</div>
 </div>
 </div>
 
@@ -5224,7 +5247,7 @@ restoreMainPage();
 showingFavorites=true;
 showingNewArrivals=false;
 activeCategory=null;
-searchInput.value="";
+searchInput.value="";resetAuthorUI();
 document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
 libraryTitle.textContent="♡ ركن حكاياتي المفضلة";
 applyFilters(true);
@@ -5274,6 +5297,8 @@ b.categories.some(c=>c.toLowerCase().includes(q))||
 );
 }
 
+if(activeAuthor)base=base.filter(b=>normalizeAuthor(b.author)===activeAuthor);
+
 const maxPrice=Number(maxPriceInput.value);
 if(maxPriceInput.value.trim()!==""&&!Number.isNaN(maxPrice)){
 base=base.filter(b=>b.price!=null&&b.price<=maxPrice);
@@ -5284,12 +5309,84 @@ if(shouldScroll)document.getElementById("library").scrollIntoView({behavior:"smo
 }
 
 function clearPriceFilter(){maxPriceInput.value="";applyFilters();}
+let activeAuthor=null;
+let authorIndex=null;
+function normalizeAuthor(a){
+return String(a||"").replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim()||"غير معروف";
+}
+function buildAuthorIndex(){
+if(authorIndex)return authorIndex;
+const m=new Map();
+books.forEach(b=>{const k=normalizeAuthor(b.author);m.set(k,(m.get(k)||0)+1);});
+authorIndex=Array.from(m.entries()).sort((a,b)=>a[0].localeCompare(b[0],"ar"));
+return authorIndex;
+}
+function toggleAuthorPanel(ev){
+if(ev)ev.stopPropagation();
+const p=document.getElementById("authorPanel");
+if(p.classList.contains("open")){p.classList.remove("open");return;}
+const inp=document.getElementById("authorSearch");
+inp.value="";
+renderAuthorList();
+p.classList.add("open");
+inp.focus();
+}
+function renderAuthorList(){
+const list=document.getElementById("authorList");
+if(!list)return;
+const q=(document.getElementById("authorSearch").value||"").trim().toLowerCase();
+const items=buildAuthorIndex().filter(it=>!q||it[0].toLowerCase().includes(q));
+list.innerHTML="";
+if(!items.length){list.innerHTML='<p style="padding:10px;font-size:13px;opacity:.7">مفيش كاتب بالاسم ده.</p>';return;}
+items.forEach(it=>{
+const name=it[0],count=it[1];
+const btn=document.createElement("button");
+btn.type="button";
+btn.className="author-item"+(activeAuthor===name?" active":"");
+btn.innerHTML='<span>'+escapeHtml(name)+'</span><span class="author-count">'+count+'</span>';
+btn.onclick=()=>filterAuthor(name);
+list.appendChild(btn);
+});
+}
+function resetAuthorUI(){
+activeAuthor=null;
+const b=document.getElementById("authorFilterBtn");
+if(b){b.textContent="فلتر الكُتاب";b.classList.remove("active");}
+const c=document.getElementById("authorClearBtn");
+if(c)c.style.display="none";
+const p=document.getElementById("authorPanel");
+if(p)p.classList.remove("open");
+}
+function filterAuthor(name){
+activeAuthor=name;
+const p=document.getElementById("authorPanel");
+if(p)p.classList.remove("open");
+const b=document.getElementById("authorFilterBtn");
+b.textContent="الكاتب: "+name;
+b.classList.add("active");
+document.getElementById("authorClearBtn").style.display="inline-block";
+restoreMainPage();
+showingFavorites=false;showingNewArrivals=false;activeCategory=null;
+document.querySelectorAll(".category").forEach(i=>i.classList.remove("active"));
+libraryTitle.textContent="كتب "+name;
+applyFilters(true);
+}
+function clearAuthorFilter(){
+resetAuthorUI();
+libraryTitle.textContent="مكتبة NOVELLA";
+applyFilters();
+}
+document.addEventListener("click",function(e){
+const w=document.querySelector(".author-filter-wrap");
+if(w&&!w.contains(e.target)){const p=document.getElementById("authorPanel");if(p)p.classList.remove("open");}
+});
+
 function searchBooks(){applyFilters(false);}
 
 function showNewArrivals(button){
 restoreMainPage();
 showingFavorites=false;showingNewArrivals=true;activeCategory=null;
-searchInput.value="";
+searchInput.value="";resetAuthorUI();
 document.querySelectorAll(".category").forEach(i=>i.classList.remove("active"));
 button.classList.add("active");
 libraryTitle.textContent="✦ وصل حديثًا ✦";
@@ -5299,7 +5396,7 @@ applyFilters(true);
 function showAllBooks(){
 restoreMainPage();
 showingFavorites=false;showingNewArrivals=false;activeCategory=null;
-searchInput.value="";
+searchInput.value="";resetAuthorUI();
 libraryTitle.textContent="مكتبة NOVELLA";
 document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
 applyFilters(true);
@@ -5308,7 +5405,7 @@ applyFilters(true);
 function filterCategory(category,button){
 restoreMainPage();
 showingFavorites=false;showingNewArrivals=false;activeCategory=category;
-searchInput.value="";
+searchInput.value="";resetAuthorUI();
 document.querySelectorAll(".category").forEach(i=>i.classList.remove("active"));
 button.classList.add("active");
 libraryTitle.textContent="قسم "+category;
