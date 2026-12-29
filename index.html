@@ -6401,5 +6401,112 @@ window.setTimeout(function(){openBookDetails(wanted);},400);
 })();
 </script>
 
+
+<script>
+/* NOVELLA — السايت بيقرأ الكتب من جوجل شيت */
+(function(){
+  var DATA_URL = "https://docs.google.com/spreadsheets/d/1pAkKoY3jobjEHn5akm3OnW2x9UhoXjtPPHhhtVSn2Mk/gviz/tq?tqx=out:json&sheet=Books";
+  var LS_KEY = "novella_sheet_v3";
+  var LS_TTL = 1000*60*20;
+
+  function parseGViz(txt){
+    if(!txt) return [];
+    var a=txt.indexOf("{"), b=txt.lastIndexOf("}");
+    if(a<0||b<0) return [];
+    var o;
+    try{ o=JSON.parse(txt.slice(a,b+1)); }catch(e){ return []; }
+    if(!o || !o.table || !o.table.rows) return [];
+    var t=o.table;
+    var labels=t.cols.map(function(c){return String(c.label||c.id||"").trim().toLowerCase();});
+    function idx(n){return labels.indexOf(n);}
+    var iT=idx("title"),iP=idx("price"),iA=idx("author"),iD=idx("description"),
+        iPa=idx("pages"),iPu=idx("publisher"),iC=idx("categories"),iI=idx("image"),
+        iS=idx("series"),iN=idx("isnew");
+    var out=[];
+    for(var r=0;r<t.rows.length;r++){
+      var cells=(t.rows[r]&&t.rows[r].c)||[];
+      function val(i){ if(i<0||!cells[i]) return null; var v=cells[i].v; return (v===null||v===undefined)?null:v; }
+      var title=val(iT); if(!title) continue;
+      title=String(title).trim(); if(!title) continue;
+      var price=val(iP);
+      price=(price===null||price==="")?null:Number(price);
+      if(price!==null && !isFinite(price)) price=null;
+      var cats=String(val(iC)||"").split("/").map(function(s){return s.trim();}).filter(Boolean);
+      var b={
+        title:title,
+        author:String(val(iA)||"").trim()||"غير معروف",
+        price:price,
+        categories:cats.length?cats:["عام"],
+        description:String(val(iD)||"").trim(),
+        image:String(val(iI)||"").trim()
+      };
+      var se=String(val(iS)||"").trim();
+      if(se) b.series=se;
+      if(val(iN)===true) b.isNew=true;
+      out.push(b);
+      if(iPa>=0||iPu>=0){
+        try{ bookPublicationData[title]={
+          publisher:String(val(iPu)||"").trim()||"غير محددة",
+          pages:String(val(iPa)||"").trim()||"غير محدد"
+        };}catch(e){}
+      }
+    }
+    return out;
+  }
+
+  function apply(newBooks){
+    if(!newBooks || newBooks.length<50) return false;
+    var byTitle={};
+    for(var i=0;i<books.length;i++) byTitle[books[i].title]=books[i];
+    for(var j=0;j<newBooks.length;j++){
+      var nb=newBooks[j], old=byTitle[nb.title];
+      if(old){
+        if(old.warning && !nb.warning) nb.warning=old.warning;
+        if(old.series && !nb.series) nb.series=old.series;
+      }
+    }
+    books.length=0;
+    for(var k=0;k<newBooks.length;k++) books.push(newBooks[k]);
+    try{ buildAuthorIndex(); }catch(e){}
+    try{ renderAuthorList(); }catch(e){}
+    try{ applyFilters(); }catch(e){}
+    return true;
+  }
+
+  function cached(){
+    try{
+      var raw=localStorage.getItem(LS_KEY);
+      if(!raw) return null;
+      var o=JSON.parse(raw);
+      if(!o||!o.books||!o.books.length) return null;
+      return o;
+    }catch(e){ return null; }
+  }
+  function save(arr){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify({ts:Date.now(),books:arr})); }catch(e){}
+  }
+
+  function refresh(){
+    fetch(DATA_URL+(DATA_URL.indexOf("?")<0?"?":"&")+"_="+Date.now(),{cache:"no-store",credentials:"omit"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+      .then(function(txt){
+        var nb=parseGViz(txt);
+        if(nb.length<50) throw new Error("too few rows");
+        if(apply(nb)) save(nb);
+      })
+      .catch(function(){ /* نكمل بالبيانات الموجودة */ });
+  }
+
+  var c=cached();
+  if(c){
+    apply(c.books);
+    setTimeout(refresh, (Date.now()-c.ts<LS_TTL)?1500:60);
+  } else {
+    setTimeout(refresh, 40);
+  }
+  window.novellaRefreshBooks=refresh;
+})();
+
+</script>
 </body>
 </html>
