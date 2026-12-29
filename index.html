@@ -1713,7 +1713,7 @@ const books=[
 {"title": "فن الإغواء", "author": "روبرت غرين", "categories": ["تطوير الذات"], "price": null, "image": "", "isNew": true, "description": "يستكشف ديناميكيات التأثير النفسي والاجتماعي والجاذبية بوصفها شكلًا من أشكال القوة الناعمة، ويصنّف تسعة أنماط من «المُغوين» وثمانية عشر نمطًا من الضحايا، مستعرضًا أربعًا وعشرين استراتيجية نفسية مدعومة بقصص تاريخية."}
 ];
 
-const seriesData=[{name:"أكتب حتى لا يأكلني الشيطان",author:"مريم الحيسي",description:"ثلاثية دارك رومانس عن ماريان، كاتبة روايات الرعب التي وجدت نفسها داخل ما كانت تكتبه.",seriesName:"سلسلة أكتب حتى لا يأكلني الشيطان"},
+const seriesData=[{name:"أكتب حتى لا يأكلني الشيطان",author:"مريم الحيسي",description:"ثلاثية دارك رومانس عن ماريان، كاتبة روايات الرعب التي وجدت نفسها داخل ما كانت تكتبه.",seriesName:"أكتب حتى لا يأكلني الشيطان"},
 
 {"name":"Windy City","author":"Liz Tomforde","description":"سلسلة رومانسية تتابع أبطالًا يعيشون في شيكاغو، حيث تبدأ كل رواية بعلاقة لا تشبه ما كان متوقعًا.","bookTitles":["Mile High - الجزء الأول","The Right Move - الجزء الثاني","Caught Up - الجزء الثالث","Play Along - الجزء الرابع","Rewind It Back - الجزء الخامس"]},
 {"name":"The Prison Healer","author":"Lynette Noni","description":"ثلاثية فانتازية تبدأ من داخل سجن لا يخرج منه أحد وتنتهي بصراع على العرش.","bookTitles":["The Prison Healer - الجزء الأول","The Gilded Cage - الجزء الثاني","The Blood Traitor - الجزء الثالث"]},
@@ -1788,7 +1788,12 @@ const seriesData=[{name:"أكتب حتى لا يأكلني الشيطان",autho
 {name:"سلسلة متلازمة فريجولي",author:"منال معشي",description:"ثلاثية نفسية عن معالج نفسي ومراهق بأندر الاضطرابات، من متلازمة فريجولي إلى حقل التفاح ثم مئة وتسعة 109.",seriesName:"سلسلة متلازمة فريجولي"},
 {name:"سلسلة أنا هي الحرب",author:"سما سامي",description:"سلسلة دارك رومانس عن كيارا وعالم مصاصي الدماء، من لأنها كيارا إلى لحن الخوف والصمت.",seriesName:"سلسلة أنا هي الحرب"},
 {name:"سلسلة سكوربيوس",author:"شهد قربان",description:"جزآن من الفانتازيا المظلمة عن ملك الشياطين سكوربيوس ودارلين. ⚠️ يجب شراء الجزأين معًا.",seriesName:"سلسلة سكوربيوس"},
-{name:"سلسلة جريمة في القصر الملكي",author:"زينب محمد طه",description:"جزآن بوليسيان داخل قصر ملكي لا تُقال أسراره. ⚠️ يجب شراء الجزأين معًا.",seriesName:"سلسلة جريمة في القصر الملكي"}
+{name:"سلسلة جريمة في القصر الملكي",author:"زينب محمد طه",description:"جزآن بوليسيان داخل قصر ملكي لا تُقال أسراره. ⚠️ يجب شراء الجزأين معًا.",seriesName:"سلسلة جريمة في القصر الملكي"},
+{name:"سلسلة شيرلوك هولمز",author:"جوانا كامبل سلان وكيه. جيه. لوتون",description:"مغامرات بوليسية جديدة لشيرلوك هولمز والدكتور واطسون، تمزج الجريمة بالتاريخ والمؤامرات السياسية.",seriesName:"سلسلة شيرلوك هولمز"},
+{name:"سلسلة مكتبة موريساكي",author:"ساتوشي ياجيساوا",description:"ثنائية يابانية دافئة عن مكتبة كتب مستعملة في طوكيو ورحلة تعافٍ وسط الكتب.",seriesName:"سلسلة مكتبة موريساكي"},
+{name:"سلسلة XOXO",author:"أكسي أوه",description:"سلسلة رومانسية كورية عن نجوم الكيبوب والحب تحت الأضواء.",seriesName:"سلسلة XOXO"},
+{name:"سلسلة المملكة المتشابكة",author:"طاهرة مافي",description:"فانتازيا مستوحاة من الأساطير الفارسية عن وريثة عرش الجنّ وولي عهد مملكة بشرية.",seriesName:"سلسلة المملكة المتشابكة"},
+{name:"سلسلة أمير الشر",author:"هولي بلاك",description:"ثلاثية فانتازيا مظلمة ورومانسية في بلاط الجانّ. ⚠️ السلسلة بتتباع كاملة على بعضها.",seriesName:"سلسلة أمير الشر"}
 
 ];
 
@@ -5467,10 +5472,14 @@ renderSeries();
 document.getElementById("seriesPage").scrollIntoView({behavior:"smooth"});
 }
 
+let renderedSeries=[];
+function isArabicScript(s){return /[\u0600-\u06FF]/.test(String(s||""));}
 function renderSeries(){
 const grid=document.getElementById("seriesGrid");
 grid.innerHTML="";
-seriesData.forEach((series,index)=>{
+renderedSeries=seriesData.filter(s=>getSeriesBooks(s).length>0);
+renderedSeries.sort((a,b)=>(isArabicScript(a.author)?0:1)-(isArabicScript(b.author)?0:1));
+renderedSeries.forEach((series,index)=>{
 const seriesBooks=getSeriesBooks(series);
 const cover=seriesBooks.length?seriesBooks[0].image:"";
 const card=document.createElement("div");
@@ -5489,7 +5498,7 @@ grid.appendChild(card);
 
 function openSeries(index){
 lastOpenedSeriesIndex=index;
-const series=seriesData[index];
+const series=renderedSeries[index];
 if(!series)return;
 const seriesBooks=getSeriesBooks(series);
 document.getElementById("seriesGrid").style.display="none";
