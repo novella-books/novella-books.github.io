@@ -245,6 +245,19 @@ footer span{color:#e4c18a}
 .offer-card p{margin:0 0 18px;color:var(--body-copy);font-size:14px;line-height:2}
 .offer-cta{display:inline-block;background:var(--burgundy);color:#fff;border:0;border-radius:8px;padding:13px 26px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .offer-cta:hover{background:var(--dark)}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:1080px;margin:0 auto}
+.offer-pack{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(61,21,37,.07);display:flex;flex-direction:column;text-align:right}
+.offer-pack-img{width:100%;height:auto;display:block}
+.offer-pack-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.offer-pack-title{margin:0 0 6px;color:var(--dark);font-size:17px;font-weight:800;line-height:1.6}
+.offer-pack-books{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.8}
+.offer-prices{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:auto 0 14px}
+.offer-old{color:var(--muted);text-decoration:line-through;font-size:14px}
+.offer-new{color:var(--burgundy);font-size:21px;font-weight:900}
+.offer-save{background:var(--gold);color:#3d1525;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+.offer-pack .offer-cta{width:100%;display:block}
+body.dark-mode .offer-pack-title{color:#f3d8a8}
+body.dark-mode .offer-new{color:#e8b98a}
 
 .details-share-btn{background:#f0e3d8;color:var(--burgundy)}
 .details-share-btn:hover{background:#e6d3c4}
@@ -475,7 +488,7 @@ section{padding:40px 5%}
 <a href="#library">المكتبة</a>
 <a href="#reviewsSection">آراء عملائنا</a>
 <a href="#about">عن المتجر</a>
-<a href="#offers" id="offersNavLink" style="display:none">العروض</a>
+<a href="#offers" id="offersNavLink" style="display:none">عروض الجمعة</a>
 </nav>
 <div class="header-actions">
 <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
@@ -529,6 +542,10 @@ section{padding:40px 5%}
   background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;
   padding:7px 14px;line-height:1.45;
 }
+.nv-hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.nv-hero .nv-cta-offers{background:#c6a36a;color:#3d1525;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.nv-hero .nv-cta-offers:hover{background:#e0c391;color:#3d1525}
+#offers{scroll-margin-top:84px}
 @media(max-width:520px){
   .nv-hero{padding:26px 16px 26px}
   .nv-hero h1{font-size:28px;letter-spacing:3px;margin-bottom:6px}
@@ -548,7 +565,10 @@ section{padding:40px 5%}
   <p class="nv-lead">روايات وكتب عربية في الرعب والفانتازيا والدارك رومانس والجريمة، بأسعار من 65 جنيه.</p>
   <p class="nv-sub">توصيل لكل محافظات مصر بالبريد المصري أو شركة شحن لحد باب البيت.</p>
 
+  <div class="nv-hero-actions">
+  <a class="nv-cta nv-cta-offers" id="offersHeroBtn" href="#offers" style="display:none">عروض الجمعة</a>
   <a class="nv-cta" href="#library">اتفرّج على الكتب</a>
+  </div>
 
   <ul class="nv-trust">
     <li>الشحن من 65 جنيه</li>
@@ -611,9 +631,9 @@ section{padding:40px 5%}
 </section>
 
 <section class="offers" id="offers" style="display:none;">
-<h2 class="section-title">العروض</h2>
-<p class="section-subtitle">عرض جديد كل جمعة</p>
-<div class="offer-card" id="offerCard"></div>
+<h2 class="section-title">عروض الجمعة</h2>
+<p class="section-subtitle">باقات مختارة بأسعار أقل — العرض متاح لفترة محدودة</p>
+<div class="offers-grid" id="offersGrid"></div>
 </section>
 
 <section class="library" id="library">
@@ -816,31 +836,50 @@ NOVELLA مساحة لكل محبي القراءة وعشاق الروايات.
 const whatsappNumber="201145049326";
 // ==== العرض الأسبوعي ====
 // لتغيير العرض: عدّل القيم دي بس، وخلي active:true. لو active:false القسم والزر بيختفوا.
-const weeklyOffer={
-active:false,
-badge:"عرض الجمعة",
-title:"",
-text:"",
-ctaText:"اطلبي العرض على واتساب",
-ctaMessage:""
+// ==== عروض الجمعة ====
+// لتغيير العروض: عدّلي المصفوفة دي بس، وخلي active:true. لو active:false القسم والزر بيختفوا.
+const weeklyOffers={
+active:true,
+items:[
+{title:"باقة الرعب — سلسلة «خوف» كاملة",books:"٣ أجزاء · أسامة المسلم",image:"offers/friday-horror.webp",oldPrice:225,price:170,save:55},
+{title:"باقة الفانتازيا — ملحمة الطين والنار",books:"٥ أجزاء · أحمد آل حمدان",image:"offers/friday-fantasy.webp",oldPrice:410,price:325,save:85},
+{title:"باقة كراڤال — السلسلة كاملة",books:"٣ أجزاء · ستيفاني جاربر",image:"offers/friday-craval.webp",oldPrice:330,price:275,save:55},
+{title:"باقة الميكس — ٣ كتب",books:"وتلك الأيام · المخ السعيد · الكل هنا يكذب",image:"offers/friday-mix3.webp",oldPrice:250,price:195,save:55},
+{title:"باقة الميكس الكبيرة — ٥ كتب",books:"جمرة · حلوى الليمون السحرية · جثتان والثالثة عند قدمي · حديث الصباح · آزر",image:"offers/friday-mix5.webp",oldPrice:420,price:330,save:90},
+{title:"باقة الرومانس — ٣ روايات",books:"لحن الخوف و الصمت · صوفي الرائعة · سأكون هناك",image:"offers/friday-romance.webp",oldPrice:310,price:255,save:55}
+]
 };
 
 function renderWeeklyOffer(){
-if(!weeklyOffer||!weeklyOffer.active)return;
+var cfg=weeklyOffers;
 var sec=document.getElementById("offers");
 var link=document.getElementById("offersNavLink");
-var card=document.getElementById("offerCard");
-if(!sec||!card)return;
-card.innerHTML='<div class="offer-badge">'+escapeHtml(weeklyOffer.badge||"عرض الجمعة")+'</div>'+
-'<h3>'+escapeHtml(weeklyOffer.title||"")+'</h3>'+
-'<p>'+escapeHtml(weeklyOffer.text||"")+'</p>'+
-'<button class="offer-cta" onclick="offerWhatsApp()">'+escapeHtml(weeklyOffer.ctaText||"اطلبي العرض على واتساب")+'</button>';
+var grid=document.getElementById("offersGrid");
+if(!cfg||!cfg.active||!sec||!grid||!cfg.items||!cfg.items.length)return;
+grid.innerHTML=cfg.items.map(function(it,i){
+return '<article class="offer-pack">'+
+'<img class="offer-pack-img" src="'+escapeHtml(it.image)+'" alt="'+escapeHtml(it.title)+'" width="1080" height="1080" loading="lazy" decoding="async">'+
+'<div class="offer-pack-body">'+
+'<h3 class="offer-pack-title">'+escapeHtml(it.title)+'</h3>'+
+'<p class="offer-pack-books">'+escapeHtml(it.books||"")+'</p>'+
+'<div class="offer-prices">'+
+'<span class="offer-old">'+escapeHtml(it.oldPrice)+' جنيه</span>'+
+'<span class="offer-new">'+escapeHtml(it.price)+' جنيه</span>'+
+'<span class="offer-save">وفري '+escapeHtml(it.save)+' جنيه</span>'+
+'</div>'+
+'<button type="button" class="offer-cta" onclick="offerWhatsApp('+i+')">اطلبي الباقة على واتساب</button>'+
+'</div></article>';
+}).join("");
 sec.style.display="block";
 if(link)link.style.display="";
+var heroBtn=document.getElementById("offersHeroBtn");
+if(heroBtn)heroBtn.style.display="";
 }
 
-function offerWhatsApp(){
-var msg=(weeklyOffer&&weeklyOffer.ctaMessage)?weeklyOffer.ctaMessage:("عايزة أطلب عرض: "+((weeklyOffer&&weeklyOffer.title)||""));
+function offerWhatsApp(i){
+var it=(weeklyOffers&&weeklyOffers.items&&weeklyOffers.items[i])||null;
+if(!it)return;
+var msg="عايزة أطلب "+it.title+" — "+it.price+" جنيه";
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(msg),"_blank");
 }
 
